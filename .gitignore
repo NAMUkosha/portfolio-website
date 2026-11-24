@@ -147,3 +147,9 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Project-local skills and installation records travel with the repository.
+!/.agents/
+!/.agents/**
+# Machine-specific engines are downloaded by the pinned launcher when needed.
+/.agents/skills/impeccable/scripts/bin/

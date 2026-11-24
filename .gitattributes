@@ -1,0 +1,4 @@
+# Preserve vendored skill bytes (including fonts and upstream Windows scripts).
+# This keeps skills.lock.json checksums stable with any core.autocrlf setting.
+# Keep upstream whitespace as-is; project-authored files retain normal checks.
+/.agents/skills/** -text -whitespace

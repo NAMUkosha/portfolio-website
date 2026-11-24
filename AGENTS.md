@@ -1,5 +1,11 @@
 # Agent 交接说明
 
+## 项目内技能（2026-11-23）
+
+- `.agents/skills/` 已安装 `canvas-design`、`apple-design`、`impeccable` 及其官方 `critique` 快捷入口。仅在对应任务中使用；本项目既有约束和用户明确要求优先。
+- 安装来源、固定版本、许可证与跨电脑使用说明见 `.agents/README.md`；文件校验清单见 `.agents/skills.lock.json`。拉取后运行 `python3 .agents/verify_skills.py` 可检查完整性及 Git 忽略规则。
+- 保留完整字体、参考文件、启动器和许可证；更新技能时同步安装记录及校验清单，不提交机器专属引擎缓存。
+
 更新：2026-10-26。请先读本文件，再修改项目；用户在新对话中的明确要求优先。
 
 ## 项目与启动
