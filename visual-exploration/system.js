@@ -153,11 +153,13 @@
   const motion = $('#c-motion');
   const replay = $('#c-replay');
   if (motion && replay) {
+    let previewAnimation;
     replay.addEventListener('click', () => {
-      motion.classList.remove('is-replaying');
-      void motion.offsetWidth;
-      motion.classList.add('is-replaying');
-      setTimeout(() => motion.classList.remove('is-replaying'), 1200);
+      previewAnimation?.cancel();
+      previewAnimation = WenjiaMotion.content(motion.querySelector('span'), { role: 'surface' });
+    });
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) previewAnimation?.cancel();
     });
   }
 

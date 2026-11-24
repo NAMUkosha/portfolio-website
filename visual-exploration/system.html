@@ -6,11 +6,12 @@
 <title>Components — Wenjia Space</title>
 <meta name="description" content="The components, tokens and motion behind wenjia.space.">
 <link rel="preload" href="assets/fonts/google-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=2">
+<link rel="stylesheet" href="tokens.css?v=87">
 <link rel="stylesheet" href="typography.css?v=67">
 
-<link rel="stylesheet" href="system.css?v=74">
-<link rel="stylesheet" href="ui.css?v=4"><link rel="stylesheet" href="site-components.css?v=10"><script src="ui-motion.js?v=2"></script></head>
+<link rel="stylesheet" href="system.css?v=87">
+<link rel="stylesheet" href="opening.css?v=87">
+<link rel="stylesheet" href="ui.css?v=86"><link rel="stylesheet" href="site-components.css?v=86"><script src="ui-motion.js?v=85"></script></head>
 <body>
 <a class="c-skip" href="#main">Skip to content</a>
 
@@ -104,7 +105,7 @@
     <div class="c-grid" id="c-grid">
 
       <!-- TYPE -->
-      <article class="c-card" data-id="display-1" data-cat="type" data-name="Display" data-desc="One fluid display style for greetings and case openings. Legacy display names are aliases." data-tokens="--ds-type-display-1 --ds-leading-display --ds-tracking-display" data-used="hero-stories.css · opening.css">
+      <article class="c-card" data-id="display-1" data-cat="type" data-name="Display" data-desc="One fluid display style for greetings and case openings. Legacy display names are aliases." data-tokens="--ds-type-display-1 --ds-leading-display --ds-tracking-display" data-used="hero-stories.css">
         <div class="c-stage c-stage--short"><p class="d-display-1">Aa</p><p class="d-spec">36–48 · 1.12 · −.055</p></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="display-1"><span>Display</span></button></h2>
       </article>
@@ -150,7 +151,7 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="lines"><span>Lines</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="accent" data-cat="colour" data-name="Accent" data-desc="The only hue: warm amber for personal marks and focus." data-tokens="--ds-accent --ds-accent-soft" data-used="hero-stories.css · opening.css">
+      <article class="c-card" data-id="accent" data-cat="colour" data-name="Accent" data-desc="Warm amber for personal marks; the opening has its own blue-violet focus token." data-tokens="--ds-accent --ds-accent-soft" data-used="hero-stories.css">
         <div class="c-stage"><span class="d-accent"></span><p class="d-spec">#b87940 · #d48a48</p></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="accent"><span>Accent</span></button></h2>
       </article>
@@ -188,13 +189,13 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="duration"><span>Duration</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="settle" data-cat="motion" data-name="Settle" data-desc="A 550ms surface entrance using the shared ease-out curve." data-tokens="--ds-dur-surface --ds-ease-out" data-used="portfolio-motion.css">
+      <article class="c-card" data-id="settle" data-cat="motion" data-name="Content reveal" data-desc="Replay uses the greeting preset: 550ms, 8px up to rest, and shared ease-out. With reduced motion the content stays visible." data-tokens="--ds-dur-surface --ds-space-4 --ds-ease-out" data-used="ui-motion.js · hero-stories.js · portfolio-motion.js">
         <div class="c-stage"><div class="d-motion" id="c-motion"><span></span></div><button class="d-replay" type="button" id="c-replay">Replay</button></div>
-        <h2 class="c-meta"><button class="c-open" type="button" data-open="settle"><span>Settle</span></button></h2>
+        <h2 class="c-meta"><button class="c-open" type="button" data-open="settle"><span>Content reveal</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="reduced" data-cat="motion" data-name="Reduced motion" data-desc="Every duration collapses and movement stops." data-tokens="--ds-dur-micro --ds-dur-surface --ds-dur-transition" data-used="site-wide">
-        <div class="c-stage"><div class="d-reduced"><span></span></div><p class="d-spec">1ms · no animation</p></div>
+      <article class="c-card" data-id="reduced" data-cat="motion" data-name="Reduced motion" data-desc="Shared control transitions stop. Content reveals snap to their destination. The opening keeps its short fade." data-tokens="--ds-dur-micro --ds-dur-surface --ds-dur-transition" data-used="site-wide">
+        <div class="c-stage"><div class="d-reduced"><span></span></div><p class="d-spec">Static controls · short opening fade</p></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="reduced"><span>Reduced motion</span></button></h2>
       </article>
 
@@ -204,7 +205,7 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="access"><span>Access button</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="secondary" data-cat="buttons" data-name="Secondary button" data-desc="One secondary action for both buttons and links, using the same 40px height and 13px label. Replaces the duplicate light and glass button types." data-tokens="--ds-glass-surface --ds-glass-shadow --ds-control-height --ds-type-ui" data-used="ui.css · site-components.css" data-code="&lt;button class=&quot;ui-btn ui-btn--secondary&quot;&gt;Secondary&lt;/button&gt;">
+      <article class="c-card" data-id="secondary" data-cat="buttons" data-name="Secondary button" data-desc="A 40px glass action with a 13px label. Press for an immediate solid tint, or tab to see the dark focus ring." data-tokens="--ds-glass-surface --ds-glass-shadow --ds-control-height --ds-type-ui --ds-control-pressed-surface --ds-focus-ring-action" data-used="ui.css · site-components.css" data-code="&lt;button class=&quot;ui-btn ui-btn--secondary&quot;&gt;Secondary&lt;/button&gt;">
         <div class="c-stage"><button class="ui-btn ui-btn--secondary" type="button">Secondary</button></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="secondary"><span>Secondary button</span></button></h2>
       </article>
@@ -222,8 +223,8 @@
       </article>
 
       <!-- NAVIGATION -->
-      <article class="c-card c-card--wide" data-id="nav" data-cat="navigation" data-name="Navigation" data-desc="Three destinations and one sliding selection. The items stay still." data-tokens="--ds-glass-tint --ds-glass-nav-border --ds-nav-selection" data-used="portfolio-motion.css · navigation.js" data-code="&lt;nav class=&quot;ui-nav&quot;&gt;&#10;  &lt;span class=&quot;ui-nav__selection&quot;&gt;&lt;/span&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot; aria-current=&quot;page&quot;&gt;Selected&lt;/a&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot;&gt;Archive&lt;/a&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot;&gt;About&lt;/a&gt;&#10;&lt;/nav&gt;">
-        <div class="c-stage"><div class="ui-nav" id="c-nav"><span class="ui-nav__selection" aria-hidden="true"></span><button class="ui-nav__item" type="button" aria-current="page">Selected</button><button class="ui-nav__item" type="button">Archive</button><button class="ui-nav__item" type="button">About</button></div></div>
+      <article class="c-card c-card--wide" data-id="nav" data-cat="navigation" data-name="Navigation" data-desc="Three destinations with a 350ms sliding selection. The stretch variant keeps destinations centered at the mobile breakpoint." data-tokens="--ds-glass-tint --ds-nav-radius --ds-nav-item-radius --ds-nav-item-color --ds-nav-selection --ds-dur-nav --ds-control-pressed-surface --ds-focus-ring-action" data-used="ui.css · navigation.js · site header" data-code="&lt;nav class=&quot;ui-nav ui-nav--stretch&quot;&gt;&#10;  &lt;span class=&quot;ui-nav__selection&quot;&gt;&lt;/span&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot; aria-current=&quot;page&quot;&gt;Selected&lt;/a&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot;&gt;Archive&lt;/a&gt;&#10;  &lt;a class=&quot;ui-nav__item&quot;&gt;About&lt;/a&gt;&#10;&lt;/nav&gt;">
+        <div class="c-stage"><div class="ui-nav ui-nav--stretch" id="c-nav"><span class="ui-nav__selection" aria-hidden="true"></span><button class="ui-nav__item" type="button" aria-current="page">Selected</button><button class="ui-nav__item" type="button">Archive</button><button class="ui-nav__item" type="button">About</button></div></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="nav"><span>Navigation</span></button></h2>
       </article>
 
@@ -232,7 +233,7 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="menu"><span>Menu</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="tools" data-cat="navigation" data-name="Page tools" data-desc="Two 48px glass circles: Menu and back to top." data-tokens="--ds-icon-button-size --ds-glass-surface" data-used="space.css · interface22.css">
+      <article class="c-card" data-id="tools" data-cat="navigation" data-name="Page tools" data-desc="Two 40px glass circles: Menu and back to top." data-tokens="--ds-control-height --ds-glass-surface" data-used="site-components.css · space.js">
         <div class="c-stage"><div class="d-tools"><button class="ui-icon-btn" type="button" aria-label="Page navigation"><span class="d-tool-word">Menu</span></button><button class="ui-icon-btn" type="button" aria-label="Back to top"><span>Top</span></button></div></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="tools"><span>Page tools</span></button></h2>
       </article>
@@ -254,7 +255,7 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="stack"><span>Paired stack</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="archive-row" data-cat="cards" data-name="Archive row" data-desc="The current project is ink and 600 weight; the rest are muted." data-tokens="--ds-ink --ds-muted --ds-line-soft" data-used="space.css · space.js">
+      <article class="c-card" data-id="archive-row" data-cat="cards" data-name="Archive row" data-desc="Illustration of the archive list. The centered project uses strong ink and other projects use readable secondary text." data-tokens="--ds-ink-strong --ds-text-secondary --ds-type-ui" data-used="portfolio-motion.js · portfolio-motion.css">
         <div class="c-stage"><div class="d-rows"><button type="button" aria-current="true">Stutter-Affirming Progress</button><button type="button">Future of Work</button><button type="button">Precision Management System</button><button type="button">The Lexicon of Wish</button></div></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="archive-row"><span>Archive row</span></button></h2>
       </article>
@@ -295,8 +296,8 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="greeting"><span>Greeting</span></button></h2>
       </article>
 
-      <article class="c-card c-card--wide" data-id="scene" data-cat="patterns" data-name="Project scene" data-desc="A scroll-driven sequence: the active project takes the centre." data-tokens="--ds-dur-scene --ds-ease-out --ds-page-gutter" data-used="portfolio-motion.js">
-        <div class="c-stage"><div class="d-scene"><span class="is-out">Unity</span><span class="is-in">Quipu</span><span class="is-out">Lexicon</span></div></div>
+      <article class="c-card c-card--wide" data-id="scene" data-cat="patterns" data-name="Project scene" data-desc="The active project takes the centre. Selected/Archive transitions use the destination spring directly, without arcs or stagger. Copy uses the shared 350ms upward content reveal. On phones, Intro, Previous and Next accompany the position counter." data-tokens="--ds-dur-control --ds-ease-out --ds-space-4 --ds-page-gutter --ds-icon-button-size" data-used="portfolio-motion.js · portfolio-motion.css · ui-motion.js · site-components.css">
+        <div class="c-stage"><div class="d-scene"><span class="is-out">Unity</span><span class="is-in">Quipu</span><span class="is-out">Lexicon</span></div><div class="d-selected-controls" aria-label="Mobile controls example"><span class="ui-btn ui-btn--quiet ui-btn--touch">Intro</span><span class="ui-btn ui-btn--quiet ui-btn--touch">Previous</span><span>2 / 6</span><span class="ui-btn ui-btn--quiet ui-btn--touch">Next</span></div></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="scene"><span>Project scene</span></button></h2>
       </article>
 
@@ -305,8 +306,8 @@
         <h2 class="c-meta"><button class="c-open" type="button" data-open="orbit"><span>Archive orbit</span></button></h2>
       </article>
 
-      <article class="c-card" data-id="opening" data-cat="patterns" data-name="Opening" data-desc="A four-scene introduction: spark, focus, persistence, warmth. Hold E to skip; input reveals the hint." data-tokens="--ds-font-serif --ds-font-mono --ds-dur-cinematic" data-used="opening.css · opening.js">
-        <div class="c-stage"><div class="d-opening"><p>A <em>spark</em><br>is only the beginning.</p><span>Skip · 00:06</span></div></div>
+      <article class="c-card" data-id="opening" data-cat="patterns" data-name="Opening" data-desc="To the ideas that never took the stage. A single-line dedication on static pale gray-lilac haze. The prefix fades in over 450ms; blue-violet focus corners hold on ideas, move for 437ms, then the final phrase sharpens. After 2.85s the opening fades into Home over 450ms. No skip controls or shortcuts. Reduced motion shows a static dedication. Direct case links bypass the opening." data-tokens="--ds-font-sans --ds-opening-type --ds-opening-type-mobile --ds-opening-ink --ds-opening-haze --ds-opening-haze-opacity --ds-opening-focus-color --ds-opening-focus-glow --ds-opening-focus-corner --ds-opening-focus-stroke --ds-opening-focus-height --ds-opening-focus-pad --ds-opening-gap --ds-opening-phrase-pad --ds-opening-prefix-reveal --ds-opening-focus-duration --ds-opening-hold --ds-opening-exit --ds-opening-ease --ds-opening-focus-move-start --ds-opening-focus-move-end --ds-opening-reduced-hold --ds-opening-reduced-exit" data-used="tokens.css · opening.css · opening.js">
+        <div class="c-stage"><div class="d-opening"><div class="opening-haze" aria-hidden="true"></div><p class="opening-row"><span class="opening-prefix">To the ideas that</span><span class="opening-final">never took the stage.<span class="opening-focus" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></p></div></div>
         <h2 class="c-meta"><button class="c-open" type="button" data-open="opening"><span>Opening</span></button></h2>
       </article>
 
@@ -360,6 +361,6 @@
 </dialog>
 
 <div class="c-toast" id="c-toast" role="status" aria-live="polite"></div>
-<script src="system.js?v=73"></script><script src="interests.js?v=3"></script>
+<script src="system.js?v=85"></script><script src="interests.js?v=3"></script>
 </body>
 </html>

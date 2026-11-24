@@ -2,6 +2,19 @@
 const realDocument=window.document;
 const root=realDocument.createElement('section');root.id='portfolio-motion';root.setAttribute('aria-label','Selected work and archive');root.innerHTML="<main><div class=\"intro\" aria-live=\"polite\"><h1 id=\"home-title\"></h1><p id=\"home-description\"></p><p id=\"home-detail\"></p><div id=\"motion-logos\"></div></div><div class=\"archive-copy\" aria-live=\"polite\"><h2 id=\"title\"></h2><p id=\"description\"></p></div><div id=\"pm-orbit\"><div id=\"cards\" aria-label=\"Projects\"></div></div><button id=\"more\" aria-label=\"View more work in Archive\" hidden><span>More work</span></button><aside aria-label=\"Archive projects\" inert><div class=\"motion-year-filter\"><button id=\"motion-year\" type=\"button\" class=\"ui-btn ui-btn--secondary\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"motion-year-options\"><span>All years</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></button><div id=\"motion-year-options\" role=\"listbox\" aria-label=\"Filter archive by year\" hidden></div></div><div id=\"index\"></div></aside></main>\n";const hint=realDocument.createElement('button');hint.className='scroll-cue';hint.setAttribute('aria-label','Scroll down to selected projects');hint.innerHTML='<span>Scroll to explore</span>';hint.onclick=()=>choose(0);root.append(hint);realDocument.body.append(root);realDocument.body.classList.add('motion-live');
 const document={createElement:t=>realDocument.createElement(t),querySelector:s=>root.querySelector(s),querySelectorAll:s=>root.querySelectorAll(s),body:root,documentElement:realDocument.documentElement};
+const orbit = document.querySelector('#pm-orbit');
+orbit.insertAdjacentHTML('afterend', `
+ <div class="selected-controls" role="group" aria-label="Browse selected projects" hidden>
+  <button type="button" class="ui-btn ui-btn--quiet ui-btn--touch" data-selected-intro aria-label="Back to introduction">Intro</button>
+  <button type="button" class="ui-btn ui-btn--quiet ui-btn--touch" data-selected-previous aria-label="Previous project">Previous</button>
+  <span class="selected-position"></span>
+  <button type="button" class="ui-btn ui-btn--quiet ui-btn--touch" data-selected-next aria-label="Next project">Next</button>
+ </div>`);
+const selectedControls = document.querySelector('.selected-controls');
+const selectedPosition = selectedControls.querySelector('.selected-position');
+const selectedPrevious = selectedControls.querySelector('[data-selected-previous]');
+const selectedNext = selectedControls.querySelector('[data-selected-next]');
+
 const homeItems=[
  {id:'aimpower',group:'design',name:'A Zoom + Web System for Stutter-Affirming Progress',tag:'UI/UX & accessibility',line:'Connecting in-meeting support, personal reflection and therapy goals.',image:'assets/aimpower/cover.webp',detail:'Design lead · In collaboration with AImpower.org'},
  {id:'unity',group:'design',name:'Precision Management System for Shipbuilding',tag:'Industrial UI/UX · Confidential',line:'Connecting shipbuilding progress, 3D models and precision records in one workflow.',detail:'Sole UI/UX designer · Unity internship',private:true},
@@ -19,7 +32,7 @@ const selectedCopy=data;
 let selectedYear='all';
 const available=()=>mode==='home'?data.slice(0,featuredCount).map((_,i)=>i):data.map((_,i)=>i).filter(i=>selectedYear==='all'||projectEndYear(data[i])===selectedYear);
 const interactable=()=>!root.hidden&&!root.inert&&!realDocument.querySelector('dialog[open]');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const { reduced, content, springs } = WenjiaMotion;
 const mobileLayout=()=>matchMedia('(max-width:700px)').matches;
 let mode='home',active=-1,frame=0,flight=false,positions=[],wheelTotal=0,lastWheel=0,drag=null,copyAnimation=[];
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -79,20 +92,12 @@ function updateSceneControls(){
  root.style.setProperty('--greeting-cards-center',`${(left+right)/2}px`);
  root.style.setProperty('--greeting-cards-top',`${Math.min(...bounds.map(rect=>rect.top))}px`);
 }
-function animate(transition=false){
- if(!transition)return animateSpring();
- transitioning=true;cardVelocity=[];archiveVelocity=0;archiveCursor=null;
- cancelAnimationFrame(frame);document.querySelector('#more').hidden=true;
- const start=performance.now(),from=positions.map(p=>({...p})),to=targets(),duration=reduced.matches?0:transition?WenjiaMotion.duration('scene'):WenjiaMotion.duration('surface');flight=true;
- function tick(now){let done=true;positions=to.map((b,i)=>{const delay=transition?Math.min(3,Math.abs(i-active))*110:Math.min(2,Math.abs(i-active))*65,t=duration?clamp((now-start-delay)/duration,0,1):1;if(t<1)done=false;const e=(1-(1+8*t)*Math.exp(-8*t))/(1-9*Math.exp(-8)),a=from[i]||b,arc=transition?Math.sin(Math.PI*e):0;return{x:a.x+(b.x-a.x)*e+arc*(innerWidth<700?25:80),y:a.y+(b.y-a.y)*e-arc*(75+Math.abs(i-active)*18),s:a.s+(b.s-a.s)*e,r:a.r+(b.r-a.r)*e+arc*(mode==='archive'?-12:10),o:a.o+(b.o-a.o)*e};});draw();if(!done||(!reduced.matches&&now-start<duration+(transition?330:130)+70))frame=requestAnimationFrame(tick);else{frame=0;flight=false;transitioning=false;updateSceneControls();}}
- frame=requestAnimationFrame(tick);
-}
 function paintIndex(cursor){
  const list=document.querySelector('#index'),ids=available(),lo=clamp(Math.floor(cursor),0,ids.length-1),hi=clamp(Math.ceil(cursor),0,ids.length-1),buttons=[...list.children],a=buttons[ids[lo]],b=buttons[ids[hi]];if(!a||!b)return;
  const mobile=mobileLayout(),center=el=>mobile?el.offsetLeft+el.offsetWidth/2:el.offsetTop+el.offsetHeight/2;
  const offset=center(a)+(center(b)-center(a))*(cursor-lo)-(mobile?list.clientWidth:list.clientHeight)/2;
  if(mobile)list.scrollLeft=offset;else list.scrollTop=offset;
- buttons.forEach((el,i)=>{const distance=Math.abs(ids.indexOf(i)-cursor);el.style.color=distance<.55?'#282828':'#999';});
+ buttons.forEach((el,i)=>{const distance=Math.abs(ids.indexOf(i)-cursor);el.toggleAttribute('data-centered',distance<.55);});
 }
 function update(animateText=false){
  const copy=document.querySelector(mode==='home'?'.intro':'.archive-copy');
@@ -102,24 +107,27 @@ function update(animateText=false){
   const box=copy.getBoundingClientRect(),ghost=copy.cloneNode(true);
   ghost.removeAttribute('class');ghost.className=mode==='home'?'motion-copy-ghost':'archive-copy motion-copy-ghost';ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));ghost.setAttribute('aria-hidden','true');ghost.inert=true;
   Object.assign(ghost.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',bottom:'auto',transition:'none'});root.append(ghost);
-  ghost.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-9px)'}],{duration:WenjiaMotion.duration('control'),easing:WenjiaMotion.easing(),fill:'forwards'}).finished.then(()=>ghost.remove(),()=>ghost.remove());
+  content(ghost, { entering: false }).finished.then(() => ghost.remove(), () => ghost.remove());
  }
 
  document.querySelector('.intro').inert=mode!=='home';document.querySelector('.archive-copy').inert=mode!=='archive';document.querySelector('.intro').scrollTop=0;
  const d=data[Math.max(0,active)],greeting=mode==='home'&&active<0;
+ selectedControls.hidden = mode !== 'home' || greeting;
+ if (!selectedControls.hidden) {
+  selectedPosition.textContent = `${active + 1} / ${featuredCount}`;
+  selectedPrevious.setAttribute('aria-disabled', String(active === 0));
+  selectedNext.setAttribute('aria-disabled', String(active === featuredCount - 1));
+ }
  document.body.classList.toggle('is-greeting',greeting);
  if(mode==='home'){
   document.querySelector('#home-title').textContent=greeting?"Hi, I'm Wenjia Shi":d.title;document.querySelector('#home-description').textContent=greeting?'Designer & researcher at UX Spot.':stories[Math.max(0,Math.min(active,featuredCount-1))];document.querySelector('#home-detail').textContent=greeting?'Cornell graduate, bridging physical and digital experiences through design, research and AI-native practice.':selectedCopy[Math.max(0,Math.min(active,featuredCount-1))].detail;
-  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a href="#about">About me </a><a href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><a href="mailto:wenjiashi616@gmail.com">Email </a></div>`:`<div class="motion-meta">${(d.tag||d.type||'').split(/\s+(?:·|×|&)\s+/).filter(Boolean).map(tag=>`<span class="motion-tag">${tag}</span>`).join('')}<span class="motion-tag">${d.year}</span></div>`+({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
+  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a class="ui-btn ui-btn--secondary" href="#about">About me </a><a class="ui-btn ui-btn--secondary" href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><a class="ui-btn ui-btn--secondary" href="mailto:wenjiashi616@gmail.com">Email </a></div>`:`<div class="motion-meta">${(d.tag||d.type||'').split(/\s+(?:·|×|&)\s+/).filter(Boolean).map(tag=>`<span class="motion-tag">${tag}</span>`).join('')}<span class="ui-chip ui-chip--year">${d.year}</span></div>`+({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
  }else{
   document.querySelector('#title').textContent=d.title;document.querySelector('#description').textContent=d.description;
  }
  if(moveCopy){
   copyAnimation.forEach(animation=>animation.cancel());
-  copyAnimation=[...copy.children].map((el,i)=>el.animate(
-   [{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],
-   {duration:WenjiaMotion.duration('control'),delay:i*30,fill:'backwards',easing:WenjiaMotion.easing()}
-  ));
+  copyAnimation = [...copy.children].map((element, index) => content(element, { delay: index * 30 }));
  }
  const ids=available();
  document.querySelectorAll('#index button').forEach((b,i)=>{b.hidden=!ids.includes(i);b.setAttribute('aria-current',String(i===active));});
@@ -128,18 +136,20 @@ function update(animateText=false){
  if(mode==='archive'&&!animateText)paintIndex(ids.indexOf(active));
 }
 // Retarget springs from their current position and velocity, without restarting motion.
-function animateSpring(startIndex){
- cancelAnimationFrame(frame);flight=true;document.querySelector('#more').hidden=true;
- if(mode==='archive'&&archiveCursor===null)archiveCursor=startIndex??available().indexOf(active);
+function animateSpring(startIndex,layoutTransition=false){
+ cancelAnimationFrame(frame);flight=true;transitioning=layoutTransition;
+ if(layoutTransition){cardVelocity=[];archiveVelocity=0;archiveCursor=null;}
+ document.querySelector('#more').hidden=true;
+ if(mode==='archive'&&!layoutTransition&&archiveCursor===null)archiveCursor=startIndex??available().indexOf(active);
  const goal=targets(),endIndex=available().indexOf(active);let last=performance.now();
  function tick(now){
   const dt=Math.min((now-last)/1000,.032);last=now;let settled=true;
-  const stiffness=mode==='archive'?210:165,damping=mode==='archive'?25:22;
+  const { stiffness, damping } = springs[mode === 'archive' ? 'archive' : 'selected'];
   const advance=(value,velocity,target)=>{
    for(let n=0;n<4;n++){velocity+=(stiffness*(target-value)-damping*velocity)*dt/4;value+=velocity*dt/4;}
    return [value,velocity];
   };
-  if(mode==='archive'){
+  if(mode==='archive'&&!layoutTransition){
    [archiveCursor,archiveVelocity]=advance(archiveCursor,archiveVelocity,endIndex);
    settled=Math.abs(archiveCursor-endIndex)<.001&&Math.abs(archiveVelocity)<.015;
    if(reduced.matches||settled){archiveCursor=endIndex;archiveVelocity=0;settled=true;}
@@ -156,25 +166,65 @@ function animateSpring(startIndex){
     value.o=clamp(value.o,0,1);return value;
    });
   }
-  if(settled){positions=goal;archiveCursor=null;archiveVelocity=0;cardVelocity=[];frame=0;flight=false;}
+  if(settled){positions=goal;archiveCursor=null;archiveVelocity=0;cardVelocity=[];frame=0;flight=false;transitioning=false;}
   draw();if(!settled)frame=requestAnimationFrame(tick);else updateSceneControls();
  }
  frame=requestAnimationFrame(tick);
 }
 function choose(index){
- if(transitioning||!interactable()||(mobileLayout()&&flight))return;
+ if (!interactable() || (mode === 'archive' && (transitioning || (mobileLayout() && flight)))) return;
  const next=clamp(index,mode==='home'?-1:0,(mode==='home'?featuredCount:data.length)-1);
  if(next===active||(mode==='archive'&&!available().includes(next)))return;
  const previousIndex=available().indexOf(active);active=next;if(mode==='home')homeActive=active;
+ transitioning = false;
  update(true);animateSpring(previousIndex);
 }
-function setMode(next){if(next===mode)return;cancelAnimationFrame(frame);transitioning=false;root.querySelectorAll('.motion-copy-ghost').forEach(el=>el.remove());copyAnimation.forEach(a=>a.cancel());if(next==='home')active=homeActive;else active=Math.max(0,active);mode=next;if(mode==='archive'){selectedYear='all';syncYears();closeYears();}if(location.hash!=='#'+mode)location.hash=mode;document.body.classList.toggle('is-archive',mode==='archive');document.querySelector('aside').inert=mode!=='archive';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));wheelTotal=0;update(false);animate(true);}
+selectedPrevious.addEventListener('click', () => {
+ if (active > 0) choose(active - 1);
+});
+selectedNext.addEventListener('click', () => {
+ if (active < featuredCount - 1) choose(active + 1);
+});
+selectedControls.querySelector('[data-selected-intro]').addEventListener('click', () => {
+ choose(-1);
+ if (active !== -1) return;
+ requestAnimationFrame(() => {
+  if (mode === 'home' && active === -1) {
+   realDocument.querySelector('#personal-title')?.focus({ preventScroll: true });
+  }
+ });
+ scrollTo({ top: 0, behavior: 'instant' });
+});
+
+function setMode(next){
+ if(next===mode)return;
+ cancelAnimationFrame(frame);transitioning=false;
+ root.querySelectorAll('.motion-copy-ghost').forEach(el=>el.remove());
+ copyAnimation.forEach(animation=>animation.cancel());copyAnimation=[];
+ if(next==='home')active=homeActive;else active=Math.max(0,active);
+ mode=next;
+ if(mode==='archive'){selectedYear='all';syncYears();closeYears();}
+ if(location.hash!=='#'+mode)location.hash=mode;
+ document.body.classList.toggle('is-archive',mode==='archive');
+ document.querySelector('aside').inert=mode!=='archive';
+ document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===mode)));
+ wheelTotal=0;
+ update(false);
+ // The parent owns layout only; content uses the same entrance as project changes.
+ if(!reduced.matches){
+  const copy=document.querySelector(mode==='home'?'.intro':'.archive-copy');
+  copyAnimation=[...copy.children].map((element,index)=>content(element,{delay:index*30}));
+ }
+ // Interpolate geometry with the destination's existing spring, without arcs or stagger.
+ animateSpring(undefined,true);
+}
+
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setMode(b.dataset.view));document.querySelector('#more').onclick=()=>setMode('archive');
 addEventListener('wheel',e=>{
  if(!interactable()||e.ctrlKey||e.target.closest?.('nav,select,.motion-year-filter'))return;
  if(mobileLayout())return;
  const hero=e.target.closest?.('.personal-hero');if(hero&&hero.scrollHeight>hero.clientHeight+1&&((e.deltaY>0&&hero.scrollTop+hero.clientHeight<hero.scrollHeight-2)||(e.deltaY<0&&hero.scrollTop>0)))return;
- e.preventDefault();if(transitioning)return;
+ e.preventDefault();if(transitioning && mode === 'archive')return;
  const now=performance.now(),delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
  if(now-lastWheel>200||Math.sign(delta)!==Math.sign(wheelTotal))wheelTotal=0;
  wheelTotal+=delta;
@@ -195,7 +245,7 @@ deck.addEventListener('touchstart',e=>{
  if(!mobileLayout()||!interactable()||e.touches.length!==1){drag=null;return;}
  const t=e.touches[0];
  drag={id:t.identifier,x:t.clientX,y:t.clientY,at:performance.now(),active,mode,
-  blocked:flight||transitioning,axis:null,direction:0,moved:false,claimed:false,released:false};
+  blocked:mode === 'archive' && (flight || transitioning),axis:null,direction:0,moved:false,claimed:false,released:false};
 },{passive:true});
 deck.addEventListener('touchmove',e=>{
  if(!drag)return;
@@ -226,13 +276,19 @@ deck.addEventListener('touchend',e=>{
  const threshold=Math.max(36,Math.min(64,deck.clientWidth*.12));
  if(gesture.claimed&&!gesture.blocked&&!gesture.released&&elapsed<=600
   &&Math.abs(distance)>=threshold&&Math.sign(distance)===gesture.direction
-  &&gesture.active===active&&gesture.mode===mode&&!flight&&!transitioning&&canStep(gesture.direction))step(gesture.direction);
+  &&gesture.active===active&&gesture.mode===mode&&(mode==='home'||(!flight&&!transitioning))&&canStep(gesture.direction))step(gesture.direction);
 },{passive:true});
 deck.addEventListener('touchcancel',()=>{if(drag?.moved)suppressClickUntil=performance.now()+500;drag=null;},{passive:true});
 deck.addEventListener('click',e=>{
  if(e.detail!==0&&performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}
 },true);
-addEventListener('resize',()=>{document.querySelector('.intro').scrollTop=0;cancelAnimationFrame(frame);frame=0;flight=false;transitioning=false;archiveCursor=null;archiveVelocity=0;cardVelocity=[];positions=targets();draw();updateSceneControls();});reduced.addEventListener('change',()=>{cancelAnimationFrame(frame);frame=0;flight=false;transitioning=false;archiveCursor=null;archiveVelocity=0;cardVelocity=[];positions=targets();draw();updateSceneControls();});update();positions=targets();draw();updateSceneControls();
+addEventListener('resize',()=>{document.querySelector('.intro').scrollTop=0;cancelAnimationFrame(frame);frame=0;flight=false;transitioning=false;archiveCursor=null;archiveVelocity=0;cardVelocity=[];positions=targets();draw();updateSceneControls();});reduced.addEventListener('change',()=>{
+ if (reduced.matches) {
+  copyAnimation.forEach(animation => animation.cancel());
+  copyAnimation = [];
+  root.querySelectorAll('.motion-copy-ghost').forEach(ghost => ghost.remove());
+ }
+ cancelAnimationFrame(frame);frame=0;flight=false;transitioning=false;archiveCursor=null;archiveVelocity=0;cardVelocity=[];positions=targets();draw();updateSceneControls();});update();positions=targets();draw();updateSceneControls();
 
 function step(direction){if(mode==='home')return choose(active+direction);const ids=available();choose(ids[clamp(ids.indexOf(active)+direction,0,ids.length-1)]);}
 document.querySelector('#index').addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();step(e.key==='ArrowDown'?1:-1);}});
@@ -282,7 +338,7 @@ realDocument.addEventListener('click',e=>{
   if(page!=='home')showPage('home');else{active=-1;update(true);animateSpring();}
   if(location.hash!=='#home')location.hash='home';return;
  }
- if(link&&transitioning&&!mobileLayout()){e.preventDefault();e.stopImmediatePropagation();}
+
 },true);
 root.hidden=location.hash==='#about';refreshCovers();if(page==='archive')setMode('archive');
 })();

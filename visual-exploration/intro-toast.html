@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>To the ideas — Opening study</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="intro-toast.css?v=quiet-lilac-13">
+  <script src="intro-toast.js?v=quiet-lilac-13" defer></script>
+</head>
+<body class="final-only">
+  <div class="ambience" aria-hidden="true"></div>
+  <header class="study-header"><span>Wenjia SHI</span><span>Opening study <span class="edition">/ 01</span></span></header>
+  <main>
+    <section class="stage" aria-label="Opening animation">
+      <h1 class="sr-only">To the ideas that never took the stage.</h1>
+      <div class="toast" aria-hidden="true">
+        <p class="prefix">To the <span class="focus-origin">ideas</span> that</p>
+        <div class="phrase-window">
+          <p class="phrase darling" hidden>my unfinished darlings.</p>
+          <p class="phrase feral" hidden>too feral for the brief.</p>
+          <p class="phrase almost" hidden>always the almosts.</p>
+          <p class="phrase finale">never took the stage.</p>
+        </div>
+        <span class="focus-frame" hidden><i></i><i></i><i></i><i></i></span>
+      </div>
+    </section>
+  </main>
+  <footer class="study-controls">
+    <div class="playback">
+      <button id="replay" type="button">Replay <span aria-hidden="true">↻</span></button>
+      <button id="pause" type="button" aria-label="Pause animation">Pause</button>
+      <label class="speed-label flip-label">Flip <select id="flip-style" aria-label="Flip style"><option value="letters" selected>Letters</option><option value="phrase">Phrase</option></select></label>
+      <label class="speed-label">Speed <select id="speed"><option value="0.65">0.65×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label>
+    </div>
+    <nav class="chapters" aria-label="Preview each phrase">
+      <button type="button" data-scene="0" aria-label="Preview my unfinished darlings" aria-current="step"><span class="track"><i></i></span>01</button>
+      <button type="button" data-scene="1" aria-label="Preview too feral for the brief"><span class="track"><i></i></span>02</button>
+      <button type="button" data-scene="2" aria-label="Preview always the almosts"><span class="track"><i></i></span>03</button>
+      <button type="button" data-scene="3" aria-label="Preview never took the stage"><span class="track"><i></i></span>04</button>
+    </nav>
+    <p id="status" class="sr-only" role="status"></p>
+  </footer>
+</body>
+</html>

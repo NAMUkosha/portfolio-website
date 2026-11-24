@@ -352,3 +352,19 @@
 - 字体统一 Display / Heading / Subheading / Lead / Body / Supporting / Interface / Caption 八种用途；UI13、caption12，不再单列9px微字号。旧token名称部分保留为兼容别名。
 - 页面和组件库移除装饰及斜向箭头；翻页/回顶/解锁使用文字。案例原图不改，异步正文链接通过轻量 DOM 清理移除斜向字符，私密密文不改。
 - 保持现有导航、加密、项目卡片/阅读和开屏语义动效；普通 UI 动效用共用时长与 ease-out。未提交或发布。
+
+
+## 单句开屏接入（2026-11-24，revision=87）
+
+- 正式 `opening.js/css` 已替换旧四段 spark/curiosity/stubbornness/love 开屏。单行内容为 `To the ideas that [never took the stage.]`；前缀450ms渐显，对焦框先框住ideas，停至646ms，437ms移至后半句，停稳后817ms由模糊变清晰。总共2.85秒加450ms淡出，随后自动进入首页。
+- 静止浅灰紫弥散背景 #d1c9e4、opacity .25；对焦框亮蓝紫 #6535ff。仅字体、文案、背景和对焦框；无实验页角标/控制器、Skip按钮、E/Escape快进键、粒子canvas或旧白色bloom。
+- 生产参数归入 `tokens.css` 的 `--ds-opening-*`，组件库Opening卡与 `docs/design-system.md` 同步。首页 `index.html` 与 `space.html` 的tokens/opening资源版本均87。只使用已有Google Sans，不载入实验页的其他字体。
+- 保留 `opening:reveal` 与首页内容渐显的交接，清理时恢复原inert值与焦点。直达非首页路由不播开屏；页面隐藏、切路由和超时兜底清理。减少动效时展示静态文案700ms、160ms淡出。
+- 1440桌面及390手机已核对正式两入口的开屏、零控件、无横向溢出、自动进入首页、背景inert释放及无脚本错误；直达Archive不出现开屏。组件库Opening预览与token索引显示正常。`node --check opening.js`、`git diff --check`通过。减少动效分支已实现，本轮未在操作系统内实切。
+- `intro-toast.html/css/js` 保留为独立历史实验页，不由正式首页加载。未提交、推送或部署。预览 `http://127.0.0.1:4183/?revision=87#home`。
+
+## Selected / Archive 转场统一（2026-11-24，revision=88）
+
+- 移除跨页文案容器的1.6秒位移、图片绕弧线及错峰延迟。跨页图片从当前位置直接使用目标视图既有弹簧归位；文案统一使用项目切换的350ms轻微向上渐入，父容器仅负责布局。
+- 保留普通Archive连续轮盘、Selected浏览位置恢复及减少动效分支。两入口portfolio-motion资源版本同步88，组件库Project scene及设计规范同步说明。
+- 已检查1440桌面与390手机的双向切换、Selected项目恢复和无横向溢出、脚本错误；JS语法及git diff --check通过。未提交、推送或部署。

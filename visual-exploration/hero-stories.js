@@ -1,7 +1,7 @@
 (() => {
   const root = document.querySelector('#portfolio-motion');
   if (!root) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const { reduced, content } = WenjiaMotion;
   // Content and assets are independent of the interaction/animation implementation.
   const objects = [
     {id:'hair-tie', name:'Hair tie', title:'Hair up. Game on.'},
@@ -20,7 +20,7 @@
   };
   const hero = document.createElement('section');
   hero.className = 'personal-hero'; hero.setAttribute('aria-labelledby','personal-title');
-  hero.innerHTML = `<div class="hero-introduction"><h1 id="personal-title">Hi, I'm Wenjia Shi</h1><p class="hero-sentence"><span>a designer, ${inline('hair-tie')} curious ${inline('controller')} tinkerer,</span> <span>and occasional ${inline('coffee-tea')} overthinker who turns</span> <span>${inline('puzzle')} <span class="hero-keep">what-ifs</span> into experiences ${inline('knitting')} worth caring about.</span></p><div class="hero-credentials"><span>Information Science @ Cornell</span><span>UI/UX Designer &amp; Researcher @ UXSPOT</span></div></div><div class="hero-exhibition" id="hero-story" role="region" aria-label="Personal object story" aria-live="polite" aria-atomic="true"><div class="hero-display"></div><div class="hero-story-copy"><h2></h2></div></div>`;
+  hero.innerHTML = `<div class="hero-introduction"><h1 id="personal-title" tabindex="-1">Hi, I'm Wenjia Shi</h1><p class="hero-sentence"><span>a designer, ${inline('hair-tie')} curious ${inline('controller')} tinkerer,</span> <span>and occasional ${inline('coffee-tea')} overthinker who turns</span> <span>${inline('puzzle')} <span class="hero-keep">what-ifs</span> into experiences ${inline('knitting')} worth caring about.</span></p><div class="hero-credentials"><span class="ui-chip">Information Science @ Cornell</span><span class="ui-chip">UI/UX Designer &amp; Researcher @ UXSPOT</span></div></div><div class="hero-exhibition" id="hero-story" role="region" aria-label="Personal object story" aria-live="polite" aria-atomic="true"><div class="hero-display"></div><div class="hero-story-copy"><h2></h2></div></div>`;
   const scrollCue = root.querySelector('.scroll-cue');
   root.append(hero);
   const display = hero.querySelector('.hero-display'), copy = hero.querySelector('.hero-story-copy');
@@ -30,26 +30,47 @@
     const img = new Image(300,270); img.src=item.image; img.alt=item.name;
     img.dataset.object=item.id; img.hidden=true; display.append(img);
   });
-  let selected = null, transitions = [], entered = false, wasVisible = false, exitAnimation;
-  function select(id, animate=true) {
-    if (selected === id) return;
-    selected=id; hero.dataset.selected=id||'idle';
-    transitions.forEach(a=>a.cancel()); transitions=[];
-    const item=objects.find(o=>o.id===id);
-    hero.querySelector(".hero-exhibition").classList.toggle("is-active",!!item);
-    hero.querySelector(".hero-exhibition").setAttribute("aria-hidden",String(!item));
-    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.object===id)));
-    display.querySelectorAll('img').forEach(img=>{
-      const showing=img.dataset.object===id, outgoing=!img.hidden;
-      if(showing){img.hidden=false;img.removeAttribute('aria-hidden');}
-      else img.setAttribute('aria-hidden','true');
-      if(!animate||reduced.matches){img.hidden=!showing;return;}
-      if(showing) transitions.push(img.animate([{opacity:0,transform:'translateY(9px) scale(.96)'},{opacity:1,transform:'none'}],{duration:WenjiaMotion.duration('control'),easing:WenjiaMotion.easing()}));
-      else if(outgoing){const a=img.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px) scale(.98)'}],{duration:WenjiaMotion.duration('micro'),fill:'forwards'});transitions.push(a);a.onfinish=()=>{if(selected!==img.dataset.object)img.hidden=true;};}
-      else img.hidden=true;
-    });
-    copy.querySelector('h2').textContent=item?.title||'';
+  const images = [...display.querySelectorAll('img')];
+  const exhibition = hero.querySelector('.hero-exhibition');
+  const transitions = new Map();
+  let entrance = [], selected = null, entered = false, wasVisible = false, exitAnimation;
+  function finishStories() {
+    transitions.forEach(animation => animation.cancel());
+    transitions.clear();
+    images.forEach(img => { img.hidden = img.dataset.object !== selected; });
+  }
 
+  function select(id, animate = true) {
+    if (selected === id) return;
+    selected = id;
+    hero.dataset.selected = id || 'idle';
+    exhibition.classList.toggle('is-active', Boolean(id));
+    exhibition.setAttribute('aria-hidden', String(!id));
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.object === id)));
+    for (const img of images) {
+      const showing = img.dataset.object === id;
+      img.setAttribute('aria-hidden', String(!showing));
+      if (!animate || reduced.matches) continue;
+      if (!showing && img.hidden) continue;
+      const current = transitions.get(img);
+      let from;
+      if (current) {
+        const { opacity, transform } = getComputedStyle(img);
+        from = { opacity, transform };
+        current.cancel();
+      }
+      img.hidden = false;
+      const animation = content(img, { entering: showing, role: showing ? 'control' : 'micro', from });
+      transitions.set(img, animation);
+      animation.finished.then(() => {
+        if (transitions.get(img) !== animation) return;
+        img.hidden = img.dataset.object !== selected;
+        animation.cancel();
+        transitions.delete(img);
+      }).catch(() => {});
+    }
+    if (!animate || reduced.matches) finishStories();
+    copy.querySelector('h2').textContent = objects.find(item => item.id === id)?.title || '';
   }
   let hovered=null, focused=null, touchSelected=null;
   const refresh=()=>select(hovered||focused||touchSelected);
@@ -81,7 +102,7 @@
     if(!visible){hovered=null;focused=null;touchSelected=null;select(null,false);}
     if(visible){exitAnimation?.cancel();hero.hidden=false;}
     else if(wasVisible&&!reduced.matches&&!root.hidden){
-      exitAnimation=hero.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -12px'}],{duration:WenjiaMotion.duration('ui'),easing:'ease-out'});
+      exitAnimation = content(hero, { entering: false, role: 'ui' });
       exitAnimation.finished.then(()=>{if(!root.classList.contains('is-greeting'))hero.hidden=true;}).catch(()=>{});
     }else if(!wasVisible&&!exitAnimation)hero.hidden=true;
     else if(reduced.matches||root.hidden)hero.hidden=true;
@@ -90,10 +111,18 @@
     if(!visible||!assetsReady||(opening&&!revealing)||entered)return;
     entered=true;hero.classList.add('has-entered');
     if(reduced.matches)return;
-    const sequence=[hero.querySelector('h1'),hero.querySelector('.hero-sentence'),hero.querySelector('.hero-credentials'),scrollCue];
-    sequence.forEach((el,i)=>el?.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:WenjiaMotion.duration('surface'),delay:i*100,fill:'backwards',easing:WenjiaMotion.easing()}));
-    buttons.forEach((el,i)=>el.animate([{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:WenjiaMotion.duration('control'),delay:270+i*65,fill:'backwards'}));
+    const sequence = [hero.querySelector('.hero-introduction'), scrollCue];
+    entrance = sequence.map((element, index) => content(element, { role: 'surface', delay: index * 60 }));
   }
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    finishStories();
+    entrance.forEach(animation => animation?.cancel());
+    entrance = [];
+    exitAnimation?.cancel();
+    exitAnimation = null;
+    sync();
+  });
   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class','hidden']});
   const openingObserver=new MutationObserver(()=>{sync();if(entered)openingObserver.disconnect();});
   openingObserver.observe(document.body,{childList:true});
