@@ -81,3 +81,15 @@ All production values are in the `--ds-opening-*` tokens; the **Opening** catalo
 ## Selected / Archive motion alignment (revision 88)
 
 Cross-view cards now move directly from their current geometry using the existing destination spring (Selected 165/22; Archive 210/25). The old timed arc, per-card delay and added input lock tail are removed. Archive project changes still use the continuous bounded wheel; switching view preserves the last Selected project. Copy containers no longer animate their positioning transforms or run a separate 1.6-second transition. Their children use `WenjiaMotion.content()` with the existing 350ms duration, 8px upward entrance and 30ms stagger, matching project switches. Reduced motion snaps to the destination.
+
+## 协作光标与标记（组件库预览，2026-11-24）
+
+组件库 Motion 分类新增 Corner selection、Ellipse annotation、Highlight swipe、Underline swipe、Wenjia cursor 与 Annotation sequence。采用 Figma 协作光标样式：彩色箭头、白色细描边和同色 Wenjia 标签，无尾迹。四种标记使用独立 SVG 图层，不更改原文内容、颜色或排版；底色划选位于文字下方。About 尚未接入，先在组件库确认样式。
+
+`wenjia-annotations.css/js` 为可复用实现：`const guide = new WenjiaAnnotations(container); await guide.play(target, 'ellipse');`，类型支持 `box / ellipse / highlight / underline`。容器需相对定位；`clear()` 取消绘制并清除，`destroy()` 释放观察器及图层。当前版本面向不跨行目标。所有颜色、描边、角点、标签尺寸及 travel/draw/hold 节奏由 `--ds-annotation-*` 管理。
+
+逐个 Replay 或 Play sequence 按需播放，Clear 随时中断；重复播放取消上一轮。离屏、切换标签页及窗口尺寸变化取消预览；减少动效直接展示完成态，不做空间移动。系统原生指针保持。
+
+All annotation marks, the Wenjia pointer and its name label share `--ds-annotation-pink` (#d72f83), including sequential playback. Highlight fill keeps its existing opacity.
+
+Selection correction: reference public Framer bundle at https://livemulticursor.framer.website/ separates measured text, annotation layers and cursors. Selection expands diagonally from top-left to bottom-right, with constant-size handles; it does not trace the rectangle perimeter. Updated library timing: travel 240ms, general draw 360ms, highlight swipe 220ms, sequence hold 400ms. Content and shared pink remain unchanged.

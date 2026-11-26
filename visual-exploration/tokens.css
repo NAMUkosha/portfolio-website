@@ -6,6 +6,21 @@
    ========================================================================== */
 
 :root {
+  /* Collaborative annotation — library preview, independent of content. */
+  --ds-annotation-pink: #d72f83;
+  --ds-annotation-fill: .22;
+  --ds-annotation-stroke: 2px;
+  --ds-annotation-handle: 6px;
+  --ds-annotation-cursor: 24px;
+  --ds-annotation-label-offset: 18px;
+  --ds-annotation-pad: 7px;
+  --ds-annotation-travel: 240ms;
+  --ds-annotation-draw: 360ms;
+  --ds-annotation-swipe: 220ms;
+  --ds-annotation-hold: 400ms;
+  --ds-annotation-type: 32px;
+  --ds-annotation-type-mobile: 24px;
+
   /* ---- Colour ---------------------------------------------------------- */
   --ds-paper: #ffffff;
   --ds-paper-soft: #f6f6f6;

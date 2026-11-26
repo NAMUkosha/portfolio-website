@@ -1,0 +1,16 @@
+/* Overlays never alter or intercept the annotated content. */
+.wa-host { position: relative; --wa-color: var(--ds-annotation-pink); isolation: isolate; }
+.wa-sample { position: relative; z-index: 1; pointer-events: none; }
+.wa-sample p { margin: 0; font-size: var(--ds-annotation-type); line-height: var(--ds-leading-body); letter-spacing: var(--ds-tracking-body); }
+.wa-sample [data-mark] { white-space: nowrap; }
+.wa-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; color: var(--wa-color); }
+.wa-layer--fill { z-index: 0; }
+.wa-stroke { fill: none; stroke: currentColor; stroke-width: var(--ds-annotation-stroke); vector-effect: non-scaling-stroke; }
+.wa-handle { fill: var(--ds-paper); stroke: currentColor; stroke-width: var(--ds-annotation-stroke); }
+.wa-fill { fill: currentColor; opacity: var(--ds-annotation-fill); }
+.wa-cursor { position: absolute; left: 0; top: 0; z-index: 3; color: var(--wa-color); pointer-events: none; }
+.wa-cursor svg { display: block; width: var(--ds-annotation-cursor); height: var(--ds-annotation-cursor); overflow: visible; fill: currentColor; stroke: var(--ds-paper); stroke-width: var(--ds-annotation-stroke); stroke-linejoin: round; }
+.wa-cursor span { position: absolute; top: var(--ds-annotation-label-offset); left: var(--ds-annotation-label-offset); background: var(--wa-color); color: var(--ds-paper); border-radius: var(--ds-radius-xs); padding: var(--ds-space-1) var(--ds-space-2); font: var(--ds-type-caption)/var(--ds-leading-body) var(--ds-font-sans); white-space: nowrap; }
+.wa-controls { position: absolute; bottom: var(--ds-space-3); left: var(--ds-space-3); right: var(--ds-space-3); display: flex; align-items: center; gap: var(--ds-space-2); z-index: 4; }
+.wa-status { margin-left: auto; color: var(--ds-ink-mid); font-size: var(--ds-type-caption); }
+@media (max-width:700px) { .wa-sample p { font-size: var(--ds-annotation-type-mobile); } }
