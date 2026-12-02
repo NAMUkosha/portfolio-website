@@ -74,7 +74,7 @@ Before accepting a change, compare actual page controls with catalogue computed 
 
 ## Opening dedication (revision 87)
 
-The approved opening is one line: **To the ideas that [never took the stage.]** Static gray-lilac haze (`--ds-opening-haze`, opacity 0.25) and blue-violet focus corners (`--ds-opening-focus-color`) are the only accents. “To the ideas that” fades in for 450ms; the frame rests on “ideas” until 646ms, moves for 437ms, then stays while the last phrase clears for 817ms. The dedication holds for another 950ms, then fades into the greeting for 450ms: 3.30 seconds total, excluding the bounded font wait.
+The approved opening is one line: **To the ideas that [never took the stage.]** Static pale yellow haze (`--ds-opening-haze`, opacity 0.25) and muted yellow focus corners (`--ds-opening-focus-color`) are the only accents. “To the ideas that” fades in for 450ms; the frame rests on “ideas” until 646ms, moves for 437ms, then stays while the last phrase clears for 817ms. The dedication holds for another 950ms, then fades into the greeting for 450ms: 3.30 seconds total, excluding the bounded font wait.
 
 All production values are in the `--ds-opening-*` tokens; the **Opening** catalogue card uses the same CSS. No experiment chrome, alternate phrases, skip button, E shortcut, canvas effects, color cycling or long white bloom are loaded by the main entries. `opening:reveal` still hands off to the existing homepage entrance. Direct Archive/About/project links bypass the opening; reduced motion shows a static dedication for 700ms then a 160ms fade. Route changes, hidden pages and the watchdog release the overlay and inert background. The separate `intro-toast.html` remains an isolated comparison page.
 
@@ -93,3 +93,13 @@ Cross-view cards now move directly from their current geometry using the existin
 All annotation marks, the Wenjia pointer and its name label share `--ds-annotation-pink` (#d72f83), including sequential playback. Highlight fill keeps its existing opacity.
 
 Selection correction: reference public Framer bundle at https://livemulticursor.framer.website/ separates measured text, annotation layers and cursors. Selection expands diagonally from top-left to bottom-right, with constant-size handles; it does not trace the rectangle perimeter. Updated library timing: travel 240ms, general draw 360ms, highlight swipe 220ms, sequence hold 400ms. Content and shared pink remain unchanged.
+
+Abi pilots the case-story layout. Use case-summary for an optional three-part overview and case-chapter for a narrative heading with a sequence of visuals. A text-only chapter can close the case. On narrow screens the text precedes the images. Use case-quote for an attributed quotation, with an optional portrait and role. Live examples appear under Reader in system.html.
+
+Compact case type uses Supporting (14px) for narrative and overview copy, Caption for section labels, Lead for narrative headings and Heading for the project name. The three-part overview uses a rounded glass outer container and a shared translucent copy surface. The opening dedication uses 22px maximum and 14px on mobile. Scene navigation must yield wheel and keyboard input whenever the shared reader is visible, including direct project links.
+
+Project facts use case-facts, a wrapping definition list with compact individual metadata boxes. Include only verified metadata. Abi currently displays project type, dates and design disciplines. Tools, role and team are optional fields. case-overview wraps the TL;DR label and case-summary, with headings above the shared translucent copy surface on desktop and stacked groups on mobile.
+
+The compact case opening pairs a left-aligned Display title with a muted Lead introduction constrained to 34ch. Hero height reads --ds-case-hero-height. Narrative chapters use 120px block padding (64px on mobile) and open whitespace. The summary reuses the shared glass surface, edge, blur and shadow tokens.
+
+Case visuals use a 4:3 case-visual-frame with contain sizing and a Caption below, sharing the media column edges. Text-only closing sections stay in the left narrative column. TL;DR uses --ds-case-inset-surface and --ds-case-inset-shadow for its translucent inner layer. Abi reading time is calculated from summary and narrative words at 200 words per minute, rounded up.

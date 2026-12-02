@@ -31,7 +31,7 @@ const stories=data.map(d=>d.story||d.description||'');
 const selectedCopy=data;
 let selectedYear='all';
 const available=()=>mode==='home'?data.slice(0,featuredCount).map((_,i)=>i):data.map((_,i)=>i).filter(i=>selectedYear==='all'||projectEndYear(data[i])===selectedYear);
-const interactable=()=>!root.hidden&&!root.inert&&!realDocument.querySelector('dialog[open]');
+const interactable=()=>!root.hidden&&!root.inert&&realDocument.querySelector('#note-reading').hidden&&!realDocument.querySelector('dialog[open]');
 const { reduced, content, springs } = WenjiaMotion;
 const mobileLayout=()=>matchMedia('(max-width:700px)').matches;
 let mode='home',active=-1,frame=0,flight=false,positions=[],wheelTotal=0,lastWheel=0,drag=null,copyAnimation=[];

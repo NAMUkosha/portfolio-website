@@ -101,7 +101,8 @@ $('#access').onclick=()=>{if(!unlocked)requestUnlock(null);};
 function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;if(locked(p))return requestUnlock(()=>openProject(id));if(location.hash===`#project/${id}`){openReading(id);return;}history.replaceState({...history.state,readerOrigin:page},'');location.hash=`project/${id}`;}
 function projectMarkup(p){
  if(p.id==='ariel')return arielMarkup();
- if(['flexi','abi'].includes(p.id))return compactProductMarkup(p.id);
+ if(p.id==='abi')return abiMarkup();
+ if(p.id==='flexi')return compactProductMarkup(p.id);
  if(p.private)return privateVault.markup(p.id);
  if(p.id==='pomelox')return newDesignMarkup(p.id);
  if(p.id==='aimpower')return aimpowerMarkup();

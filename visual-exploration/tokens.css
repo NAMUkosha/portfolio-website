@@ -111,6 +111,13 @@
   --ds-space-19: 120px;
   --ds-space-20: 160px;
 
+  --ds-case-fact-min: 180px;
+  --ds-case-hero-height: clamp(180px, 36svh, 340px);
+  --ds-case-intro-measure: 34ch;
+  --ds-case-visual-ratio: 4 / 3;
+  --ds-case-inset-surface: linear-gradient(140deg, #ffffff52, #eef1f31f);
+  --ds-case-inset-shadow: inset 0 1px 1px #ffffffb3, inset 0 -1px 2px #24242408;
+
   /* ---- Layout ---------------------------------------------------------- */
   --ds-page-gutter: clamp(24px, 4vw, 64px);
   --ds-page-width: min(1280px, calc(100vw - (2 * var(--ds-page-gutter))));
@@ -246,13 +253,13 @@
   --ds-focus-offset: 4px;
 
   /* ---- Opening dedication --------------------------------------------- */
-  --ds-opening-type: clamp(16px, 3vw, 42px);
-  --ds-opening-type-mobile: 20px;
+  --ds-opening-type: clamp(14px, 1.6vw, 22px);
+  --ds-opening-type-mobile: 14px;
   --ds-opening-ink: #292929;
-  --ds-opening-haze: #d1c9e4;
+  --ds-opening-haze: #f5e7a2;
   --ds-opening-haze-opacity: .25;
-  --ds-opening-focus-color: #6535ff;
-  --ds-opening-focus-glow: 0 0 6px #6535ff55;
+  --ds-opening-focus-color: #c6ad58;
+  --ds-opening-focus-glow: 0 0 6px #c6ad5855;
   --ds-opening-focus-corner: var(--ds-space-4);
   --ds-opening-focus-stroke: var(--ds-space-1);
   --ds-opening-focus-height: 1.7em;
