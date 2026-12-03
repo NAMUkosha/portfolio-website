@@ -113,6 +113,61 @@ function projectMarkup(p){
  if(p.id==='ultravision')return ultraVisionMarkup();
  return importedArchiveMarkup(p.id);
 }
+const selectedCaseSummaries={
+ aimpower:['Support people who stutter in live calls.','Design around confidence and participation.','Zoom check-ins connect reflection and therapy goals.'],
+ google:['Understand how work moves across teams.','Research how people and AI coordinate.','Design directions for collaboration.'],
+ unity:['Bring shipbuilding progress and precision records together.','Connect project data with 3D models.','One design workflow for reviewing build status.'],
+ pomelox:['Help international students find campus resources.','Bring events, benefits and participation into one app.','Six modules designed for the iOS launch.'],
+ lexicon:['Give contemporary wishes a visual form.','Interpret each wish through its underlying values.','A generative system turns wishes into imagined plants.'],
+ quipu:['Reconnect digital memories with physical materials.','Use knot-tying as a way to record a story.','A tactile experience with a digital record.']
+};
+
+function addCaseKeywords(article,project){
+ const intro=article?.querySelector(':scope > header, .aimpower-header, :scope > .note-copy');
+ if(!intro||intro.querySelector('.case-keywords'))return;
+ const title=intro.querySelector('h1,h2');
+ if(!title)return;
+ const eyebrow=title.parentElement.querySelector(':scope > p.small, :scope > .compact-meta, :scope > .ultra-kicker');
+ const facts=[...article.querySelectorAll(':scope > .case-facts > div')]
+  .filter(fact=>['Project','Focus'].includes(fact.querySelector('dt')?.textContent.trim()));
+ const legacyTags=intro.querySelector('.ultra-tags, .melodeck-tags');
+ const split=text=>text.split(/\s*[·•|]\s*|\s+[\/×]\s+|\s+(?=#)/).map(word=>word.trim()).filter(Boolean);
+ const keywords=eyebrow?.matches('.ultra-kicker')
+  ? ['Car Interior Design','System Design','Interaction Design',eyebrow.querySelector('span')?.textContent]
+  : [
+    ...split(eyebrow?.textContent||''),
+    ...facts.flatMap(fact=>[...fact.querySelector('dd').childNodes].flatMap(node=>split(node.textContent))),
+    ...split(legacyTags?.textContent||'').map(tag=>tag.replace(/^#/,'').replace(/([a-z])([A-Z])/g,'$1 $2'))
+   ];
+ const labels=[...new Set(keywords.filter(Boolean))];
+ if(!labels.length)labels.push(...split(project.type));
+ if(!labels.length)return;
+ const row=document.createElement('div');
+ row.className='case-keywords';
+ row.setAttribute('role','group');
+ row.setAttribute('aria-label','Project keywords');
+ for(const label of labels){
+  const chip=document.createElement('span');
+  chip.className='ui-chip';
+  chip.textContent=label;
+  row.append(chip);
+ }
+ (eyebrow||title).before(row);
+ eyebrow?.remove();
+ legacyTags?.remove();
+ facts.forEach(fact=>fact.remove());
+}
+
+function addSelectedCaseSummary(article,id){
+ const summary=selectedCaseSummaries[id];
+ if(!summary||!article)return;
+ const intro=article.querySelector(id==='aimpower'?'.aimpower-hero':':scope > header');
+ const labels=['The Challenge','The Approach','The Outcome'];
+ const markup=`<div class="case-overview selected-case-overview" role="group" aria-label="Project summary"><p class="case-label">TL;DR</p><dl class="case-summary">${summary.map((copy,i)=>`<div><dt>${labels[i]}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>`;
+ if(intro)intro.insertAdjacentHTML('afterend',markup);
+ else article.insertAdjacentHTML('afterbegin',markup);
+}
+
 function route(){
  const hash=location.hash.slice(1)||'home',id=hash.startsWith('project/')?hash.slice(8):null;
  if(id){const p=projects.find(p=>p.id===id);if(!p){location.hash='home';return;}if(locked(p)){history.replaceState(null,'',`#${page}`);requestUnlock(()=>openProject(id));return;}openReading(id);return;}
@@ -235,7 +290,11 @@ function openReading(id){
  stopLexiconMotion();privateVault.stopImages();
  returnFocus=document.activeElement;readerOrigin=page;readingProjectId=id;
  const reader=$('#note-reading');reader.setAttribute('aria-label',p.title);
- $('#note-reading-content').innerHTML=projectMarkup(p);reader.hidden=false;reader.scrollTop=0;
+ const content=$('#note-reading-content');
+ content.innerHTML=projectMarkup(p);
+ addCaseKeywords(content.firstElementChild,p);
+ addSelectedCaseSummary(content.firstElementChild,id);
+ reader.hidden=false;reader.scrollTop=0;
  $$('.page').forEach(el=>el.inert=true);$('.site-header').inert=true;$('.page-tools').inert=false;
  document.body.style.overflow='hidden';closeTools();buildReadingIndex();configureProjectTools();updateTools();
  if(id==='lexicon')startLexiconMotion();if(id==='aimpower')startAimpowerInteractions();

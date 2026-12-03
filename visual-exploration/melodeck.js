@@ -2,9 +2,9 @@
 function melodeckMarkup() {
   const image = (number, alt) => `<figure><div class="case-visual-frame"><img src="assets/melodeck/${String(number).padStart(2, '0')}.png" alt="${alt}" loading="lazy" decoding="async"></div><figcaption>${alt}</figcaption></figure>`;
   const overview = [
-    ['The Inspiration', 'Skateboarders read the city through its surfaces. We imagined a board that makes this relationship audible, drawing inspiration from reed instruments.'],
-    ['The Approach', 'An electric skateboard concept combines quiet wheels, under-deck air channels and reeds. Foot-controlled openings propose a way to shape sound while riding.'],
-    ['The Outcome', 'Melodeck brings an instrument-like interaction into a translucent, sculpted board. Renderings explore its layered construction, exposed channels and relationship to the rider.']
+    ['The Inspiration', 'Make the experience of skating through a city audible.'],
+    ['The Approach', 'Use air channels and foot-controlled reeds to shape sound.'],
+    ['The Outcome', 'A translucent skateboard concept that doubles as an instrument.']
   ];
   const sections = [
     { label: '01 — Final Design', title: 'A board imagined as an instrument.',

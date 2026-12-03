@@ -5,9 +5,9 @@ const visualCases = {
     project: 'Poster design',
     hero: ['01.png', 'Company poster comparing the original musical with the revival'],
     summary: [
-      'Marianne Elliott’s revival of Company revisits the original musical’s questions about marriage through Bobbie, a single woman turning 35.',
-      'The poster reads left to right, using torn paper and tape for the earlier production and layered digital windows for the revival.',
-      'One composition brings the two productions side by side, connecting changes in the story with a shift in visual language.'
+      'Two productions revisit the same questions about marriage.',
+      'Contrast torn paper and tape with layered digital windows.',
+      'One poster connects two eras of Company.'
     ],
     final: {
       title: 'Fifty years, side by side.',
@@ -22,9 +22,9 @@ const visualCases = {
     focus: 'Visual identity · Packaging · Web',
     hero: ['16.png', 'G-PIXEL identity across packaging, print and a tablet storefront'],
     summary: [
-      'G-PIXEL imagines an online plant shop for young people who want to bring greenery into their everyday spaces.',
-      'A chlorella-inspired character, pixel lettering and bright green form a visual identity with a mark that changes by season.',
-      'Packaging, product labels and a storefront concept carry the same identity from choosing a plant online to receiving it at home.'
+      'Imagine a plant shop for young people.',
+      'Build a pixel identity around a character that changes by season.',
+      'One identity for the storefront, packaging and labels.'
     ],
     final: {
       title: 'From storefront to plant label.',

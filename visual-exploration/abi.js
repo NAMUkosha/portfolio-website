@@ -2,9 +2,9 @@
 function abiMarkup() {
   const image = (file, alt, width, height) => `<figure><div class="case-visual-frame"><img width="${width}" height="${height}" loading="lazy" src="assets/abi/${file}" alt="${alt}"></div><figcaption>${alt}</figcaption></figure>`;
   const overview = [
-    ['The Challenge', 'For a young person with elevated blood pressure, a reading can be easy to put aside. Remembering to check again or finding time to practice is a different kind of challenge.'],
-    ['The Approach', 'Abi explores how a small object worn against the skin could guide a breathing session through touch, with a phone nearby for instructions and a record of past sessions.'],
-    ['The Outcome', 'A wearable concept with interchangeable attachments and a companion app bring measurement, breathing practice and a personal history together in one proposed routine.']
+    ['The Challenge', 'Help young people build a routine around blood pressure awareness.'],
+    ['The Approach', 'Use touch to guide breathing and an app to keep records.'],
+    ['The Outcome', 'A wearable concept with interchangeable attachments and a companion app.']
   ];
   const sections = [
     {

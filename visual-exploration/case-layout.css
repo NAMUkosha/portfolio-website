@@ -45,3 +45,25 @@
 #note-reading-content :is(.gofie-header,.gofie-section){grid-template-columns:1fr;gap:28px}
 #note-reading-content .gofie-section>h2{max-width:var(--heading-width)}
 #note-reading-content .gofie-watches{margin-left:0;margin-right:0}
+.selected-case-overview { margin-block: var(--ds-space-12); }
+
+#note-reading-content > article:not(.case-story) > section:not(:first-child) {
+  padding-block-start: clamp(var(--ds-space-15), 6vw, var(--ds-space-17));
+}
+
+#note-reading-content .case-story > .case-chapter {
+  padding-block-start: calc(var(--ds-space-19) + var(--ds-space-10));
+}
+
+#note-reading-content .case-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+  margin-block: 0 var(--ds-space-10);
+}
+
+@media (max-width: 760px) {
+  #note-reading-content .case-story > .case-chapter {
+    padding-block-start: calc(var(--ds-space-16) + var(--ds-space-8));
+  }
+}
