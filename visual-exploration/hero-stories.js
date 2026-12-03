@@ -20,7 +20,12 @@
   };
   const hero = document.createElement('section');
   hero.className = 'personal-hero'; hero.setAttribute('aria-labelledby','personal-title');
-  hero.innerHTML = `<div class="hero-introduction"><h1 id="personal-title" tabindex="-1">Hi, I'm Wenjia Shi</h1><p class="hero-sentence"><span>a designer, ${inline('hair-tie')} curious ${inline('controller')} tinkerer,</span> <span>and occasional ${inline('coffee-tea')} overthinker who turns</span> <span>${inline('puzzle')} <span class="hero-keep">what-ifs</span> into experiences ${inline('knitting')} worth caring about.</span></p><div class="hero-credentials"><span class="ui-chip">Information Science @ Cornell</span><span class="ui-chip">UI/UX Designer &amp; Researcher @ UXSPOT</span></div></div><div class="hero-exhibition" id="hero-story" role="region" aria-label="Personal object story" aria-live="polite" aria-atomic="true"><div class="hero-display"></div><div class="hero-story-copy"><h2></h2></div></div>`;
+  hero.innerHTML = `<div class="hero-introduction"><h1 id="personal-title" tabindex="-1">Hi, I'm Wenjia Shi</h1><p class="hero-sentence">
+    <span class="hero-keep">a designer, ${inline('hair-tie')}</span>
+    <span class="hero-keep">curious ${inline('controller')} tinkerer,</span>
+    <span class="hero-keep">occasional ${inline('coffee-tea')} overthinker,</span>
+    <span class="hero-keep">and ${inline('puzzle')} an AI optimist. ${inline('knitting')}</span>
+  </p><div class="hero-credentials"><span class="ui-chip">Information Science @ Cornell</span><span class="ui-chip">UI/UX Designer &amp; Researcher @ UXSPOT</span></div></div><div class="hero-exhibition" id="hero-story" role="region" aria-label="Personal object story" aria-live="polite" aria-atomic="true"><div class="hero-display"></div><div class="hero-story-copy"><h2></h2></div></div>`;
   const scrollCue = root.querySelector('.scroll-cue');
   root.append(hero);
   const display = hero.querySelector('.hero-display'), copy = hero.querySelector('.hero-story-copy');

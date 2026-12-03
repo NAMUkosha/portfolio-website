@@ -49,9 +49,23 @@ const cards=data.map((d,i)=>{
  const item=document.createElement('button');item.textContent=d.title;item.onclick=()=>choose(i);document.querySelector('#index').append(item);return card;
 });
 let archiveCursor=null,archiveVelocity=0,cardVelocity=[],transitioning=false;
+let archiveColumns;
+function archiveCardLane(viewportWidth, viewportHeight) {
+ // Read the actual column edges once per viewport width, outside the animation loop.
+ if(archiveColumns?.viewportWidth!==viewportWidth){
+  const copy=document.querySelector('.archive-copy'), index=document.querySelector('aside');
+  const gap=parseFloat(getComputedStyle(root).getPropertyValue('--ds-space-9'));
+  archiveColumns={viewportWidth,left:copy.offsetLeft+copy.offsetWidth+gap,right:index.offsetLeft-gap};
+ }
+ const {left,right}=archiveColumns;
+ // The expanded three-image stack reaches almost one card width to either side.
+ const width=Math.min(viewportWidth*.27,viewportHeight*.40,380,(right-left)/2);
+ return {width,center:clamp(viewportWidth*.56,left+width,right-width)};
+}
 function targets(cursor=null){
  const m=mobileLayout(),stage=root.querySelector('#cards');
  const w=m?stage.clientWidth:document.documentElement.clientWidth,h=m?stage.clientHeight:innerHeight,ids=available();
+ const archiveLane=!m&&mode==='archive'?archiveCardLane(w,h):null;
  return cards.map((_,i)=>{
   // Mobile images share a bounded, in-flow stage; text stays in native page flow.
   if(m){
@@ -68,14 +82,15 @@ function targets(cursor=null){
    return{x:focus?w*(m?.53:.68):w*(diff<0?.015:.985)+Math.sign(diff)*Math.max(0,Math.abs(diff)-1)*w*.3,y:h*(m?.66:.53),s:cw/300,r:focus?0:Math.sign(diff)*5,o:visible?(focus?1:.22):0};
   }
   // A bounded arc: projects keep their order and never wrap around the wheel.
-  const diff=ids.indexOf(i)-(cursor??ids.indexOf(active)),radius=m?h*.58:h*.85,theta=clamp(diff,-2,2)*.44,cw=m?Math.min(w*.49,h*.30):Math.min(w*.27,h*.40,380);
+  const {width:cw,center:centerX}=archiveLane;
+  const diff=ids.indexOf(i)-(cursor??ids.indexOf(active)),radius=h*.85,theta=clamp(diff,-2,2)*.44;
   // Place neighboring image bounds 40% beyond the viewport; interpolate along the arc.
   const previewScale=cw/300*.60,image=cards[i].querySelector('.motion-cover'),ratio=image.naturalWidth/image.naturalHeight||1;
   const imageHeight=Math.min(309.6,300/ratio),imageWidth=imageHeight*ratio,tilt=5*Math.PI/180;
   const previewHeight=(imageHeight*Math.cos(tilt)+imageWidth*Math.sin(tilt))*previewScale;
-  const centerY=h*(m?.43:.53),edgeY=(diff<0?previewHeight*.10:h-previewHeight*.10)+25.2*previewScale*Math.cos(tilt);
+  const centerY=h*.53,edgeY=(diff<0?previewHeight*.10:h-previewHeight*.10)+25.2*previewScale*Math.cos(tilt);
   const edgeOffset=edgeY-(centerY+Math.sign(diff)*radius*Math.sin(.44)),distance=Math.abs(diff);
-  return{x:w*(m?.57:.56)-radius+radius*Math.cos(theta),y:centerY+radius*Math.sin(theta)+edgeOffset*Math.min(1,distance*distance)+Math.sign(diff)*Math.max(0,distance-1)*radius*.35,s:cw/300*(1-Math.min(2,distance)*.40),r:clamp(diff,-2,2)*-5,o:!ids.includes(i)?0:1-clamp(distance,0,1)*.60-clamp(distance-1,0,1)*.40};
+  return{x:centerX-radius+radius*Math.cos(theta),y:centerY+radius*Math.sin(theta)+edgeOffset*Math.min(1,distance*distance)+Math.sign(diff)*Math.max(0,distance-1)*radius*.35,s:cw/300*(1-Math.min(2,distance)*.40),r:clamp(diff,-2,2)*-5,o:!ids.includes(i)?0:1-clamp(distance,0,1)*.60-clamp(distance-1,0,1)*.40};
  });
 }
 function draw(){
