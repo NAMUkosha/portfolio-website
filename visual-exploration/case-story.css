@@ -58,7 +58,6 @@
   font-weight:var(--ds-weight-medium);
 }
 .case-summary {
-  position:relative;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   column-gap:var(--ds-space-12);
@@ -66,19 +65,8 @@
   padding-inline:var(--ds-space-6);
 }
 .case-summary > div { display:contents; }
-.case-summary::before {
-  content:"";
-  grid-row:2;
-  grid-column:1/-1;
-  background:var(--ds-case-inset-surface);
-  box-shadow:var(--ds-case-inset-shadow);
-  backdrop-filter:var(--ds-blur-chip);
-  -webkit-backdrop-filter:var(--ds-blur-chip);
-  border-radius:var(--ds-radius-lg);
-  margin-inline:calc(-1 * var(--ds-space-6));
-}
-.case-summary dt { grid-row:1; padding-bottom:var(--ds-space-8); margin:0; }
-.case-summary dd { grid-row:2; z-index:1; padding-block:var(--ds-space-10); }
+.case-summary dt { grid-row:1; padding-bottom:var(--ds-space-5); margin:0; }
+.case-summary dd { grid-row:2; padding-bottom:var(--ds-space-6); }
 .case-facts {
   display:flex;
   flex-wrap:wrap;
@@ -107,9 +95,8 @@
   .case-summary { display:block; padding:0; }
   .case-summary > div { display:block; margin-bottom:var(--ds-space-9); }
   .case-summary > div:last-child { margin:0; }
-  .case-summary::before { display:none; }
   .case-summary dt { padding-inline:var(--ds-space-6); }
-  .case-summary dd { padding:var(--ds-space-8) var(--ds-space-6); border-radius:var(--ds-radius-lg); background:var(--ds-case-inset-surface); box-shadow:var(--ds-case-inset-shadow); backdrop-filter:var(--ds-blur-chip); -webkit-backdrop-filter:var(--ds-blur-chip); }
+  .case-summary dd { padding-inline:var(--ds-space-6); }
   .case-facts > div { flex:1 1 var(--ds-case-fact-min); }
 }
 .case-summary > div:nth-of-type(1) > :is(dt,dd) { grid-column:1; }
@@ -118,3 +105,9 @@
 @media(max-width:760px) {
   .case-story .case-hero img { height:auto; max-height:var(--ds-case-hero-height); }
 }
+
+.case-story .case-hero--wide {
+  width:var(--ds-page-width);
+  margin-inline:calc((100% - var(--ds-page-width)) / 2);
+}
+.case-story .case-hero--wide img { height:auto; max-height:none; }
