@@ -233,22 +233,6 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeSheet();
   });
 
-  /* ---- Password dialog --------------------------------------------------- */
-  const dialog = $('#c-dialog');
-  $('#c-dialog-open').addEventListener('click', () => dialog.showModal());
-  $('#c-dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-    if (outside) dialog.close();
-  });
-  $('#c-dialog-form').addEventListener('submit', event => {
-    event.preventDefault();
-    notify('Demo only — the real reader handles the password');
-    dialog.close();
-  });
-
   /* ---- Token list -------------------------------------------------------- */
   const tokenDialog = $('#c-token-dialog');
   const tokenList = $('#c-token-list');

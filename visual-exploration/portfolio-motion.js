@@ -38,11 +38,11 @@ let mode='home',active=-1,frame=0,flight=false,positions=[],wheelTotal=0,lastWhe
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const cards=data.map((d,i)=>{
  const card=document.createElement('button');card.className='card motion-card';card.setAttribute('aria-label',d.title);
- card.innerHTML=`<img src="${d.private?'assets/'+d.id+'-cover-blur.png':d.cover}" ${d.private?'data-private-cover="'+d.id+'"':''} alt="${d.title}" draggable="false">${d.private?'<span class="motion-private-logo"><img src="assets/logos/'+(d.id==='unity'?'unity-white':'google')+'.png" alt="'+d.id+'"></span>':''}`;
- const extras=d.id==='pomelox'?[['assets/pomelox/checkin.png',''],['assets/pomelox/profile.png','']]:d.id==='unity'?[['assets/unity-model-blur.png','unity-model']]:d.back?[[d.back,'']]:[];
+ card.innerHTML=`<img src="${d.private?'assets/nda-cases/new-'+d.id+'-cover.png':d.cover}"  alt="${d.title}" draggable="false">`;
+ const extras=d.id==='pomelox'?[['assets/pomelox/checkin.png',''],['assets/pomelox/profile.png','']]:d.id==='unity'?[['assets/nda-cases/new-unity-model.png','unity-model']]:d.back?[[d.back,'']]:[];
  const front=card.querySelector(':scope > img');front.classList.add('motion-cover');
  const primary=document.createElement('span');primary.className='stack-photo motion-layer motion-primary';front.before(primary);primary.append(front);
- extras.forEach(([src,key],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=`<img src="${src}" ${key?'data-private-cover="'+key+'"':''} alt="${d.title} — detail ${j+1}" draggable="false">`;card.prepend(layer);});
+ extras.forEach(([src],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=`<img src="${src}"  alt="${d.title} — detail ${j+1}" draggable="false">`;card.prepend(layer);});
  card.classList.toggle('motion-triple',extras.length===2);card.classList.toggle('motion-pair',extras.length===1);
  card.dataset.projectId=d.id;
  card.onclick=()=>{if(!drag?.moved&&!transitioning){if(i===active){if(!flight)openProject(d.id);}else choose(i);}};document.querySelector('#cards').append(card);
@@ -136,7 +136,7 @@ function update(animateText=false){
  document.body.classList.toggle('is-greeting',greeting);
  if(mode==='home'){
   document.querySelector('#home-title').textContent=greeting?"Hi, I'm Wenjia Shi":d.title;document.querySelector('#home-description').textContent=greeting?'Designer & researcher at UX Spot.':stories[Math.max(0,Math.min(active,featuredCount-1))];document.querySelector('#home-detail').textContent=greeting?'Cornell graduate, bridging physical and digital experiences through design, research and AI-native practice.':selectedCopy[Math.max(0,Math.min(active,featuredCount-1))].detail;
-  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a class="ui-btn ui-btn--secondary" href="#about">About me </a><a class="ui-btn ui-btn--secondary" href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><a class="ui-btn ui-btn--secondary" href="mailto:wenjiashi616@gmail.com">Email </a></div>`:`<div class="motion-meta">${(d.tag||d.type||'').split(/\s+(?:·|×|&)\s+/).filter(Boolean).map(tag=>`<span class="motion-tag">${tag}</span>`).join('')}<span class="ui-chip ui-chip--year">${d.year}</span></div>`+({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
+  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a class="ui-btn ui-btn--secondary" href="#about">About me </a><a class="ui-btn ui-btn--secondary" href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><button class="ui-btn ui-btn--secondary" type="button" data-copy-email="wenjiashi616@gmail.com">Copy email</button></div>`:`<div class="motion-meta">${(d.tag||d.type||'').split(/\s+(?:·|×|&)\s+/).filter(Boolean).map(tag=>`<span class="motion-tag">${tag}</span>`).join('')}<span class="ui-chip ui-chip--year">${d.year}</span></div>`+({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
  }else{
   document.querySelector('#title').textContent=d.title;document.querySelector('#description').textContent=d.description;
  }
@@ -340,7 +340,7 @@ root.querySelector('.motion-year-filter').addEventListener('focusout',e=>{if(!e.
 document.querySelector('#home-title').onclick=()=>{if(active>=0&&!flight)openProject(data[active].id);};document.querySelector('#home-title').tabIndex=0;
 document.querySelector('#title').onclick=()=>{if(!flight)openProject(data[active].id);};document.querySelector('#title').tabIndex=0;
 for(const el of [document.querySelector('#home-title'),document.querySelector('#title')])el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
-function refreshCovers(){root.classList.toggle('motion-unlocked',unlocked);privateVault.hydrateCovers(root);update();}
+function refreshCovers(){update();}
 renderEditorialHome=()=>{window.homeCollectionController?.destroy();refreshCovers();};
 renderArchive=()=>refreshCovers();
 const originalShowPage=showPage;showPage=dest=>{originalShowPage(dest);root.hidden=!['home','archive'].includes(dest);if(!root.hidden){if(mode!==dest){flight=false;setMode(dest);}else{update();}}};

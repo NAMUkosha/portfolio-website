@@ -40,7 +40,7 @@ function abiMarkup() {
     <header data-project-index="Overview"><h1>Abi</h1><p class="case-intro">A wearable companion<br>for everyday blood pressure awareness.</p></header>
     <dl class="case-facts"><div><dt>Project</dt><dd>Student design concept</dd></div><div><dt>Timeline</dt><dd>January–May 2023</dd></div><div><dt>Focus</dt><dd>Industrial design<br>Interaction design</dd></div><div><dt>Reading time</dt><dd>${readingMinutes} min read</dd></div></dl>
     <figure class="case-hero"><img width="1600" height="751" src="assets/abi/3.jpg" alt="Abi wearable and its attachment"><figcaption>Abi wearable concept with cord attachment.</figcaption></figure>
-    <div class="case-overview" role="group" aria-label="Project summary"><p class="case-label">TL;DR</p><dl class="case-summary">${overview.map(([label, copy]) => `<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>
+    <div class="case-overview" role="group" aria-label="Project summary"><h2 class="case-summary-heading">TL;DR</h2><dl class="case-summary">${overview.map(([label, copy]) => `<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>
     ${sections.map(({label, title, copy, visuals}) => `<section class="case-chapter" data-project-index="${label}">
       <div class="case-chapter-copy"><p class="case-label">${label}</p><h2>${title}</h2><p>${copy}</p></div>
       ${visuals.length ? `<div class="case-visuals">${visuals.join('')}</div>` : ''}

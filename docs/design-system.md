@@ -19,7 +19,7 @@ Existing display/title/micro token names that resolve to the same values are com
 
 ## Components
 
-- **Access**: one dark button with collapsed and hover/focus expanded states. Granted access hides the site control. Expansion is not a separate component.
+- **Copy email**: a native button using the existing Secondary action or text-link treatment. Set `data-copy-email` to the actual address. The shared clipboard handler preserves the pressed state and displays no extra feedback.
 - **Secondary**: one light glass action, for both links and buttons. Replaces `ui-btn--light` and `ui-btn--glass`; use `ui-btn ui-btn--secondary`. Height 40px; type 13px.
 - **Main navigation**: use `ui-nav ui-nav--stretch` with `ui-nav__item` links and `aria-current="page"` on the current destination. `navigation.js` positions the decorative selection from the active link's measured bounds. The stretch variant gives each destination equal space below 701px.
 - **Text link**: one understated underlined action. No arrow suffix.
@@ -29,13 +29,34 @@ Existing display/title/micro token names that resolve to the same values are com
 - **Flip card**: shared image and text faces; click or keyboard to flip, pointer tilt and glare, with reduced-motion support. Implemented in `ui.css` and `interests.js`.
 - **Project cards**: the existing images, stacks, private covers and orbit behaviours remain content patterns. They are not generic button variants.
 
-The catalogue now groups states and aliases inside families: 40 entries rather than 45, including the newly shared tab family. Preview miniatures may be scaled to fit the catalogue stage; detail snippets and tokens define production values.
+The catalogue groups states and aliases inside families, including the shared tab family. Preview miniatures may be scaled to fit the catalogue stage; detail snippets and tokens define production values.
 
 ## Motion
 
 160ms feedback; 220ms state change; 350ms controls; 550ms surface entrance; 850ms scene transition. Generic UI uses `--ds-ease-out`. Menu entrance no longer has a separate rubber distortion. JS reads the same values with `WenjiaMotion.duration(role)` and `WenjiaMotion.easing()`.
 
 The opening's focus choreography, object personalities and project orbit springs are deliberate narrative patterns. They respect reduced motion and do not define additional generic control styles. Spring physics remain continuous rather than being approximated by a timed CSS transition.
+
+## Case study framework
+
+`case-components.js` applies shared roles to the current project templates in the reader. `case-story.css` supplies the layout and type. The templates own which visual appears first, the published metadata fields, and the order of sections.
+
+| Pattern | Current implementation |
+| --- | --- |
+| Project opening, metadata and ownership | `.case-opening`, `.case-title`, `.case-subtitle` and an optional `dl.case-metadata`. Supply only established facts and keep role, team and individual contribution distinct. |
+| Overview / TL;DR | Use a `dl.case-summary` within `.case-overview`. Each item names its own category, such as inspiration, challenge or approach. The reader adds a decorative icon from the local Lucide set between each term and description. |
+| Feature showcase | Reuse the template's `.case-chapter` / `.case-visuals`, or its existing interactive demo. |
+| Design option comparison | Compose the existing paired visual layout or tabs when the reader must switch between alternate states. Use the caption for the actual trade-off. |
+| Research insight and evidence | Use a chapter with the relevant visual or the existing expandable evidence disclosure. |
+| User quote | Reuse `.case-quote` with a `blockquote` and attributable credit. |
+| Image annotation | Keep the existing annotations within their visual, with a semantic `figcaption.case-caption` for the explanation. The caption can state that a design is redacted, data is anonymized, or values are simulated when that treatment has been verified. |
+| Impact metrics | Use a definition list with `.case-metadata` for a few verified values. Include the source or period in the adjoining caption when relevant. |
+| Reflection and next steps | Use an optional `section.case-reflection`, a `.case-section-label` where the existing content has one, an `h2.case-section-heading`, and paragraphs or groups with `h3` headings. A `.case-ending` paragraph can carry an optional closing line. |
+| Reimagining | Use a regular `.case-chapter` with its own existing media and copy. |
+| NDA notice | Use `CaseComponents.ndaNotice(copy, heading)` inside the article. The notice uses the same heading and body type as the case. State which material is withheld and describe adaptations only when verified. |
+| Index and progress | Chapter buttons use headings and existing anchors in the reader. The control uses the shared icon size and hit area. The progress line tracks the reader's scroll position. |
+
+Every project opening uses one subtitle and a reading-time row. Existing durations are preserved. Other durations estimate 220 words per minute, rounded up. The shared article grid supports a contained cover above the text or a visual below it. Use the metadata grid for role and ownership. Keyword chips are neutral. Project accents identify topical section labels and NDA headings. Metadata, notices and summary panels align with the article grid. Chapters use spacing between sections. Google and Unity display their adapted case material and complete decks alongside the NDA notice. The opening uses the existing display, caption, body and spacing tokens. `--ds-weight-bold` adds the 700-weight title and `--ds-case-metadata-column` sets the minimum desktop column width. Shared control durations and pressed colors are inherited.
 
 ## 首页与共享组件更新（revision 85）
 

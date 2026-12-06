@@ -62,7 +62,7 @@ function visualCaseMarkup(id) {
     <header data-project-index="Overview"><h1>${title}</h1><p class="case-intro">${intro}</p></header>
     <dl class="case-facts"><div><dt>Project</dt><dd>${project}</dd></div><div><dt>Timeline</dt><dd>December 2022</dd></div>${focus ? `<div><dt>Focus</dt><dd>${focus}</dd></div>` : ''}<div><dt>Reading time</dt><dd>1 min read</dd></div></dl>
     <figure class="case-hero${id === 'company' ? ' case-hero--wide' : ''}"><img src="${asset(hero[0])}" alt="${hero[1]}" decoding="async"><figcaption>${hero[1]}</figcaption></figure>
-    <div class="case-overview" role="group" aria-label="Project summary"><p class="case-label">TL;DR</p><dl class="case-summary">
+    <div class="case-overview" role="group" aria-label="Project summary"><h2 class="case-summary-heading">TL;DR</h2><dl class="case-summary">
       ${['The Inspiration', 'The Approach', 'The Outcome'].map((label, index) => `<div><dt>${label}</dt><dd>${summary[index]}</dd></div>`).join('')}
     </dl></div>
     ${sections.map(([label, section]) => `<section class="case-chapter" data-project-index="${label.slice(5)}">

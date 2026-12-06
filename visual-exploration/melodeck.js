@@ -24,7 +24,7 @@ function melodeckMarkup() {
     <header data-project-index="Overview"><h1>Melodeck</h1><p class="case-intro">Activate city surfaces with sound.</p></header>
     <dl class="case-facts"><div><dt>Project</dt><dd>Student design concept</dd></div><div><dt>Timeline</dt><dd>March–June 2024</dd></div><div><dt>Focus</dt><dd>Multisensory design · Soundscape</dd></div><div><dt>Collaborators</dt><dd>Yuqing Wu, Jiancheng Qiu</dd></div><div><dt>Reading time</dt><dd>1 min read</dd></div></dl>
     <figure class="case-hero"><img src="assets/melodeck/01.png" alt="Melodeck translucent skateboard in pink and purple" decoding="async"><figcaption>Melodeck concept. Renderings by Jiancheng Qiu.</figcaption></figure>
-    <div class="case-overview" role="group" aria-label="Project summary"><p class="case-label">TL;DR</p><dl class="case-summary">${overview.map(([label, copy]) => `<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>
+    <div class="case-overview" role="group" aria-label="Project summary"><h2 class="case-summary-heading">TL;DR</h2><dl class="case-summary">${overview.map(([label, copy]) => `<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>
     ${sections.map(({label, title, copy, visuals, pending}) => `<section class="case-chapter" data-project-index="${label}"><div class="case-chapter-copy"><p class="case-label">${label}${pending ? ' · Draft — pending Wenjia’s confirmation' : ''}</p><h2>${title}</h2><p>${copy}</p></div>${visuals.length ? `<div class="case-visuals">${visuals.join('')}</div>` : ''}</section>`).join('')}
   </article>`;
 }

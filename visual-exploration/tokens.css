@@ -75,6 +75,8 @@
   --ds-weight-regular: 400;
   --ds-weight-medium: 500;
   --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+  --ds-case-metadata-column: 10rem;
 
   --ds-leading-display: 1.05;
   --ds-leading-heading: 1.12;

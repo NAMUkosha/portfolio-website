@@ -30,11 +30,17 @@ jobs:
       - uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v6
+      - name: Stage public website
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='/assets/private/' --exclude='*.enc' \
+            --exclude='/private-cases.js' \
+            visual-exploration/ _site/
       - name: Upload website directory
         uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ env.PAGES_ARTIFACT_NAME }}
-          path: visual-exploration
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5

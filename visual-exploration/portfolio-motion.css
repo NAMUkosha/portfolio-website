@@ -70,7 +70,7 @@ body.motion-live[data-page="home"],body.motion-live[data-page="archive"]{overflo
 #portfolio-motion.is-archive .card:is(:hover,:focus-visible)[aria-current="true"].motion-triple .motion-extra[data-layer="0"]{transform:translate(-42%,0) rotate(-6deg)}
 #portfolio-motion.is-archive .card:is(:hover,:focus-visible)[aria-current="true"].motion-triple .motion-extra[data-layer="1"]{transform:translate(42%,0) rotate(6deg)}
 #portfolio-motion .motion-private-logo{z-index:4}
-#portfolio-motion:not(.motion-unlocked) .card[data-project-id="unity"] .motion-extra{visibility:hidden}
+
 #portfolio-motion .card[data-project-id="lexicon"] .motion-primary img{clip-path:inset(0 3.2% 0 0)}
 #portfolio-motion .motion-copy-ghost{position:fixed;z-index:16;pointer-events:none;color:#242424}
 #portfolio-motion .motion-copy-ghost h1{font-size:var(--ds-type-display-1);line-height:1.04;letter-spacing:-.055em;font-weight:400;margin:0 0 28px}
