@@ -138,10 +138,11 @@ const CaseComponents = (() => {
       if (!heading) continue;
       heading.classList.add('case-section-heading');
       const category = section.dataset.projectIndex || '';
-      if (section.hasAttribute('data-project-index') && section.dataset.projectIndex !== 'Overview') {
+      const label = heading.previousElementSibling;
+      const indexUsesEyebrow = label?.matches('.case-section-label') && label.textContent.trim() === category;
+      if (section.hasAttribute('data-project-index') && category !== 'Overview' && !indexUsesEyebrow) {
         section.dataset.projectIndex = headingText(heading);
       }
-      const label = heading.previousElementSibling;
       if (label?.matches('.small,.case-label,.compact-meta,[class$="-kicker"],.ultra-rule > span')) {
         const original = label.textContent.trim();
         const name = original.replace(/^(?:section\s+)?\d+\s*(?:[·:/—–.-]\s*)?/i, '').trim();

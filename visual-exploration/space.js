@@ -67,11 +67,6 @@ function projectMarkup(p){
  return importedArchiveMarkup(p.id);
 }
 const selectedCaseSummaries = {
- aimpower: [
-  ["The Challenge", "Therapy ends. Real conversations continue. People who stutter needed support in live meetings, and their therapists needed context between sessions."],
-  ["Design focus", "Support confidence, agency and participation in everyday conversations."],
-  ["The system", "Zoom check-ins connect reflection and therapy goals."]
- ],
  unity: [
   ["The challenge", "Bring shipbuilding progress and precision records together."],
   ["The approach", "Connect project data with 3D models."],
@@ -95,6 +90,7 @@ const selectedCaseSummaries = {
 };
 
 function addCaseKeywords(article,project){
+ if(article?.dataset.caseKeywords==='off')return;
  const intro=article?.querySelector(':scope > header, .aimpower-header, :scope > .note-copy');
  if(!intro||intro.querySelector('.case-keywords'))return;
  const title=intro.querySelector('h1,h2');
@@ -134,7 +130,7 @@ function addCaseKeywords(article,project){
 function addSelectedCaseSummary(article,id){
  const summary=selectedCaseSummaries[id];
  if(!summary||!article)return;
- const intro=article.querySelector(id==='aimpower'?'.aimpower-hero':':scope > header');
+ const intro=article.querySelector(':scope > header');
  const markup=`<div class="case-overview selected-case-overview" role="group" aria-label="Project summary"><h2 class="case-summary-heading">TL;DR</h2><dl class="case-summary">${summary.map(([label,copy])=>`<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>`;
  if(intro)intro.insertAdjacentHTML('afterend',markup);
  else article.insertAdjacentHTML('afterbegin',markup);
@@ -266,6 +262,7 @@ function openReading(id){
  const reader=$('#note-reading');reader.setAttribute('aria-label',p.title);
  const content=$('#note-reading-content');
  content.innerHTML=projectMarkup(p);
+ if(id==='aimpower')reader.setAttribute('aria-label',content.querySelector('h1').textContent);
  addCaseKeywords(content.firstElementChild,p);
  addSelectedCaseSummary(content.firstElementChild,id);
  CaseComponents.prepare(content.firstElementChild,p);
