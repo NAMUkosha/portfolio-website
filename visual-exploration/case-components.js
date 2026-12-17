@@ -107,13 +107,17 @@ const CaseComponents = (() => {
       head.before(hero);
     }
     if (project.private) {
-      const cover = make('figure', 'editorial-cover');
-      const image = make('img', 'case-cover-image');
-      image.src = 'assets/nda-cases/new-' + project.id + '-cover.png';
-      image.alt = project.title;
-      cover.append(image);
-      head.before(cover);
-      head.after(ndaNotice('This project is under NDA. The designs and data shown here have been adapted to protect confidential information.'));
+      if (!article.querySelector(':scope > .editorial-cover')) {
+        const cover = make('figure', 'editorial-cover');
+        const image = make('img', 'case-cover-image');
+        image.src = 'assets/nda-cases/new-' + project.id + '-cover.png';
+        image.alt = project.title;
+        cover.append(image);
+        head.before(cover);
+      }
+      if (!article.querySelector('.case-nda')) {
+        head.after(ndaNotice('This project is under NDA. The designs and data shown here have been adapted to protect confidential information.'));
+      }
     }
     if (!opening.textContent.trim() && !opening.querySelector('img,video,canvas')) opening.remove();
     const summaryIcons = {

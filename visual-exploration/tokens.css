@@ -44,6 +44,15 @@
   --ds-accent-soft: #d48a48;
   --ds-accent-wash: #f4f4f3;
 
+  --ds-google-blue: #174ea6;
+  --ds-google-red: #a50e0e;
+  --ds-google-amber: #e37400;
+  --ds-google-green: #0d652d;
+  --ds-google-blue-light: #d2e3fc;
+  --ds-google-red-light: #fad2cf;
+  --ds-google-yellow-light: #feefc3;
+  --ds-google-green-light: #ceead6;
+
   --ds-text: var(--ds-ink);
   --ds-text-secondary: #666666;
   --ds-text-tertiary: var(--ds-muted-3);

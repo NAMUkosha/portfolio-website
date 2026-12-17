@@ -19,7 +19,7 @@ const notes=[
  {id:'gofie',title:'Gofie',year:'2023',type:'UI/UX Design',cover:'assets/gofie/11.png',back:'assets/gofie/14.png',description:'A more approachable way to play golf.'},
  {id:'ariel',title:'Ariel',year:'2022',type:'Service Design',cover:'assets/ariel/09.png',back:'assets/ariel/23.png',description:'A beach-to-product recycling service connecting collection, progress and rewards.'}
 ];
-projects.push({id:'google',title:'Future of Work',type:'Google × Cornell · UX Research',year:'2026',private:true,cover:'assets/google-cover-blur.png',description:'Exploring how people and AI coordinate work across teams.'});
+projects.push({id:'google',title:'The Future of Work',type:'Google × Cornell · UX Research',year:'2026',private:true,cover:'assets/google-cover-blur.png',description:'Exploring how people and AI coordinate work across teams.'});
 projects.find(p=>p.id==='unity').cover='assets/unity-preview.png';
 for(const id of ['google','pomelox','unity','aimpower']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
 for(const n of notes){const p=projects.find(p=>p.id===n.id);if(p)Object.assign(p,{...n,...p});else projects.push(n);}
@@ -55,6 +55,7 @@ function projectMarkup(p){
  if(p.id==='ariel')return arielMarkup();
  if(p.id==='abi')return abiMarkup();
  if(p.id==='flexi')return compactProductMarkup(p.id);
+ if(p.id==='google')return googleRetrospectiveMarkup();
  if(p.private)return ndaCases.markup(p.id);
  if(p.id==='pomelox')return newDesignMarkup(p.id);
  if(p.id==='aimpower')return aimpowerMarkup();
@@ -70,11 +71,6 @@ const selectedCaseSummaries = {
   ["The Challenge", "Therapy ends. Real conversations continue. People who stutter needed support in live meetings, and their therapists needed context between sessions."],
   ["Design focus", "Support confidence, agency and participation in everyday conversations."],
   ["The system", "Zoom check-ins connect reflection and therapy goals."]
- ],
- google: [
-  ["The brief", "Explore how changing work will affect GCBP and turn future trends into actionable design directions."],
-  ["Research approach", "Connect emerging trends with how sellers and marketers work together on shared accounts."],
-  ["Design directions", "Align on an account, recover when AI fails, and hand work over without losing context."]
  ],
  unity: [
   ["The challenge", "Bring shipbuilding progress and precision records together."],
@@ -261,8 +257,10 @@ function positionOrbit(){
 function animateOrbit(){cancelAnimationFrame(orbitFrame);if(reduced.matches){angle=targetAngle;positionOrbit();return;}function tick(){if(page!=='archive')return;angle+=(targetAngle-angle)*.11;positionOrbit();if(Math.abs(targetAngle-angle)>.001)orbitFrame=requestAnimationFrame(tick);else{angle=targetAngle;positionOrbit();}}orbitFrame=requestAnimationFrame(tick);}
 $('#open-note').onclick=openNote;
 function openNote(){const n=visibleNotes()[active];if(n)openProject(n.id);}
+let stopGoogleRetrospective;
 function openReading(id){
  const p=projects.find(p=>p.id===id);if(!p)return;
+ stopGoogleRetrospective?.();stopGoogleRetrospective=undefined;
  ndaCases.stopImages();stopLexiconMotion();
  returnFocus=document.activeElement;readerOrigin=page;readingProjectId=id;
  const reader=$('#note-reading');reader.setAttribute('aria-label',p.title);
@@ -274,12 +272,14 @@ function openReading(id){
  reader.hidden=false;reader.scrollTop=0;
  $$('.page').forEach(el=>el.inert=true);$('.site-header').inert=true;$('.page-tools').inert=false;
  document.body.style.overflow='hidden';closeTools();buildReadingIndex();configureProjectTools();updateTools();
- if(p.private)ndaCases.startImages(reader);
+ if(id==='google')stopGoogleRetrospective=startGoogleRetrospective(content.firstElementChild);
+ else if(p.private)ndaCases.startImages(reader);
  if(id==='lexicon')startLexiconMotion();if(id==='aimpower')startAimpowerInteractions();
  observeProjectVideos();$('#close-note').focus({preventScroll:true});
 }
 function closeNote(updateHash=true){
  if($('#note-reading').hidden)return;
+ stopGoogleRetrospective?.();stopGoogleRetrospective=undefined;
  ndaCases.stopImages();stopLexiconMotion();$('#note-reading-content').querySelectorAll('video').forEach(v=>v.pause());
  $('#note-reading').hidden=true;$('#note-reading-content').replaceChildren();readingProjectId=null;
  $$('.page').forEach(el=>el.inert=false);$('.site-header').inert=false;$('.page-tools').inert=false;document.body.style.overflow='';

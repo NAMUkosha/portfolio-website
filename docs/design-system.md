@@ -124,3 +124,7 @@ Project facts use case-facts, a wrapping definition list with compact individual
 The compact case opening pairs a left-aligned Display title with a muted Lead introduction constrained to 34ch. Hero height reads --ds-case-hero-height. Narrative chapters use 120px block padding (64px on mobile) and open whitespace. The summary reuses the shared glass surface, edge, blur and shadow tokens.
 
 Case visuals use a 4:3 case-visual-frame with contain sizing and a Caption below, sharing the media column edges. Text-only closing sections stay in the left narrative column. Abi reading time is calculated from summary and narrative words at 200 words per minute, rounded up.
+
+Google case text highlights use inline `mark` elements. Their backgrounds sweep in as the paragraph comes into view. Reduced motion uses the completed highlight.
+
+React Bits Pro reference for a React and shadcn project with the Starter registry configured: `npx shadcn@latest add @reactbits-starter/blur-highlight-tw` and `<BlurHighlight />`. [Blur Highlight documentation](https://pro.reactbits.dev/docs/components/blur-highlight)

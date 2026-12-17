@@ -179,6 +179,9 @@
     const stage = $('.c-stage', card);
     const clone = stage.cloneNode(true);
     clone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    if (stage.dataset.wenjiaDemo === 'cursor') {
+      $$(':scope > :is(.wa-layer,.wa-cursor,.wa-controls)', clone).forEach(node => node.remove());
+    }
     sheetPreview.replaceChildren(clone);
     sheetPreview.inert = true;
 

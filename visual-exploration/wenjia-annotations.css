@@ -11,6 +11,11 @@
 .wa-cursor { position: absolute; left: 0; top: 0; z-index: 3; color: var(--wa-color); pointer-events: none; }
 .wa-cursor svg { display: block; width: var(--ds-annotation-cursor); height: var(--ds-annotation-cursor); overflow: visible; fill: currentColor; stroke: var(--ds-paper); stroke-width: var(--ds-annotation-stroke); stroke-linejoin: round; }
 .wa-cursor span { position: absolute; top: var(--ds-annotation-label-offset); left: var(--ds-annotation-label-offset); background: var(--wa-color); color: var(--ds-paper); border-radius: var(--ds-radius-xs); padding: var(--ds-space-1) var(--ds-space-2); font: var(--ds-type-caption)/var(--ds-leading-body) var(--ds-font-sans); white-space: nowrap; }
+#annotation-cursor { scroll-margin-block-start: calc(var(--ds-control-height) + var(--ds-space-10)); }
+[data-wenjia-demo="cursor"] [data-mark] { position: relative; }
+.wa-cursor--specimen { left: 100%; top: 50%; }
+.wa-cursor--specimen span { left: auto; right: 0; }
+[data-wenjia-demo="cursor"]:has(> .wa-cursor:not([hidden])) .wa-cursor--specimen { visibility: hidden; }
 .wa-controls { position: absolute; bottom: var(--ds-space-3); left: var(--ds-space-3); right: var(--ds-space-3); display: flex; align-items: center; gap: var(--ds-space-2); z-index: 4; }
 .wa-status { margin-left: auto; color: var(--ds-ink-mid); font-size: var(--ds-type-caption); }
 @media (max-width:700px) { .wa-sample p { font-size: var(--ds-annotation-type-mobile); } }

@@ -73,3 +73,112 @@ function mountTrendGlass(plot,buttons,reader,signal,reduce){
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);plot.classList.remove('glass-ready');},{signal});
  signal.addEventListener('abort',()=>{cancelAnimationFrame(raf);resize.disconnect();visible.disconnect();gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s));gl.getExtension('WEBGL_lose_context')?.loseContext();},{once:true});size();
 }
+
+function googleRetrospectiveMarkup() {
+  return `<article class="case-story google-retrospective">
+    <figure class="editorial-cover google-banner">
+      <img src="assets/google/gradient-cover.png" width="2880" height="642" alt="">
+    </figure>
+    <header id="google-overview" data-project-index="Overview">
+      <h1>The Future of Work</h1>
+      <p class="case-intro">How might AI, hybrid work, and changing roles reshape the way teams work together?</p>
+      <dl class="case-metadata">
+        <div><dt>Timeline</dt><dd>Spring 2026</dd></div>
+        <div><dt>Partner</dt><dd>Google Cloud · GCBP IX</dd></div>
+        <div><dt>Team</dt><dd>Wenjia Shi, Quang Mai, Annie Xu, Rex Gu, and Aishwarya Khubchandani</dd></div>
+      </dl>
+    </header>
+    <section class="case-nda" id="google-context" data-project-index="Context">
+      <div class="google-nda-copy">
+        <p class="case-section-label">Thanks for visiting</p>
+        <h2 class="case-section-heading">This project is under NDA</h2>
+        <p class="case-body">Our Cornell MPS team partnered with GCBP IX throughout the project to explore how changes in technology and workforce expectations could shape everyday work. We mapped eight emerging trends, then used interviews and stakeholder discussions to explore what those trends could mean for teams in practice.</p>
+        <p class="case-body"><mark class="google-highlight">My main contributions were shaping the framework for our trend research and moderating employee interviews.</mark></p>
+      </div>
+      <dl class="case-metrics">
+        <div data-tone="blue"><dt>Articles and reports reviewed</dt><dd>50+</dd></div>
+        <div data-tone="red"><dt>Emerging trends identified</dt><dd>8</dd></div>
+        <div data-tone="amber"><dt>Employee interviews</dt><dd>6</dd></div>
+        <div data-tone="green"><dt>Stakeholder review and voting sessions</dt><dd>2</dd></div>
+      </dl>
+      <figure class="google-team">
+        <img src="assets/google/cornell-team.png" width="1270" height="832" loading="lazy" decoding="async" alt="The Cornell Future of Work team and mentor Katie in a video meeting">
+        <figcaption class="case-caption">Meet the Cornell team, and our mentor Katie.</figcaption>
+      </figure>
+    </section>
+    <section id="google-research" data-project-index="Research Approach">
+      <h2 class="case-section-heading">Research Approach</h2>
+      <div class="google-process">
+        <p class="case-body">The Triple Diamond traces how we moved from trend research to interviews, then used what we learned to develop and review design concepts.</p>
+        <figure class="google-diagram">
+          <button class="google-diagram-open" type="button" aria-label="Enlarge the Triple Diamond diagram">
+            <img src="assets/google/triple-diamond.png" width="3382" height="1055" loading="lazy" decoding="async"
+              alt="Three rounds of divergence and convergence: desk research and horizon scanning to trend clustering; an industry deep dive to scenario and How Might We synthesis; a design sprint to feasibility review.">
+          </button>
+        </figure>
+        <p class="case-body">We presented our findings and design directions to the wider GCBP IX UX team. The presentation was well received and sparked an active discussion. The project materials remained internal to Google.</p>
+      </div>
+    </section>
+    <section id="google-reflection" class="case-reflection" data-project-index="Reflection">
+      <h2 class="case-section-heading">Reflection</h2>
+      <div>
+        <h3>We kept coming back to AI</h3>
+        <p class="case-body">My earlier research on lifestyle trends took me in all sorts of directions. In this project on how work is changing inside large organizations, <mark class="google-highlight">AI came up in our very first discussion, and we came back to it again in the conversation after our final presentation</mark>. I found myself watching how people reacted when AI came up. Their expressions and the mood in the room were part of what made those conversations so interesting to me.</p>
+      </div>
+      <div>
+        <h3>The framework was a communication tool</h3>
+        <p class="case-body">The Triple Diamond was a <mark class="google-highlight">communication tool</mark>. It gave us something concrete to bring into conversations with teammates and stakeholders. We could point to it to explain why we moved from trend research to interviews, and others could use it to question or <mark class="google-highlight">build on our approach</mark>.</p>
+      </div>
+    </section>
+    <dialog class="private-image-dialog google-diagram-dialog" aria-label="Enlarged Triple Diamond diagram">
+      <button class="private-image-close" type="button">Close</button>
+      <div><img alt=""></div>
+    </dialog>
+  </article>`;
+}
+
+function startGoogleRetrospective(article) {
+  article.before(article.querySelector('.google-banner'));
+  const reader = article.closest('#note-reading');
+  const banner = reader.querySelector('.google-banner');
+  const close = reader.querySelector('#close-note');
+  const syncCloseTone = () => {
+    reader.classList.toggle('google-cover-at-close', banner.getBoundingClientRect().bottom > close.getBoundingClientRect().bottom);
+  };
+  reader.addEventListener('scroll', syncCloseTone, {passive:true});
+  window.addEventListener('resize', syncCloseTone);
+  syncCloseTone();
+  const button = article.querySelector('.google-diagram-open');
+  const source = button.querySelector('img');
+  const dialog = article.querySelector('.google-diagram-dialog');
+  const enlarged = dialog.querySelector('img');
+
+  button.addEventListener('click', () => {
+    enlarged.src = source.src;
+    enlarged.alt = source.alt;
+    dialog.showModal();
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  let observer;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const paragraphs = [...article.querySelectorAll('.case-body:has(.google-highlight)')];
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('google-highlight-reveal');
+        observer.unobserve(entry.target);
+      }
+    }, {root:reader, threshold:.5});
+    paragraphs.forEach(paragraph => observer.observe(paragraph));
+  }
+  return () => {
+    observer?.disconnect();
+    reader.removeEventListener('scroll', syncCloseTone);
+    window.removeEventListener('resize', syncCloseTone);
+    reader.classList.remove('google-cover-at-close');
+  };
+}

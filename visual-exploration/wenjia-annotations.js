@@ -130,6 +130,12 @@
   window.WenjiaAnnotations = WenjiaAnnotations;
   document.querySelectorAll('[data-wenjia-demo]').forEach(container => {
     const guide = new WenjiaAnnotations(container);
+    if (container.dataset.wenjiaDemo === 'cursor') {
+      const specimen = guide.cursor.cloneNode(true);
+      specimen.classList.add('wa-cursor--specimen');
+      specimen.hidden = false;
+      container.querySelector('[data-mark]').append(specimen);
+    }
     const status = container.querySelector('.wa-status');
     const button = container.querySelector('[data-wa-play]');
     let generation = 0;
