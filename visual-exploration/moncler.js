@@ -59,21 +59,22 @@ function monclerMarkup() {
     <section class="moncler-feature" id="moncler-product-blocks" data-project-index="Refreshing Interactive Product Blocks">
       <h2>Refreshing Interactive Product Blocks</h2>
       <p class="case-body">We redesigned existing modules to align with Moncler’s design system and introduced new ways to explore collections. Shoppers could discover product details and <mark>shop the pieces featured in editorial imagery</mark>.</p>
-      <div class="moncler-visuals">
-        ${figure('product-block', 363, 787, 'A collection story with category links below the campaign image', 'Explore a collection')}
-        ${figure('product-look', 363, 787, 'A styled outfit with related items beside the model and a row of looks below', 'Discover individual pieces')}
+      <div class="moncler-block-viewport" aria-label="Interactive product block designs">
+        <div class="moncler-block-stage">
+          <img src="assets/moncler/interactive-1.png" width="726" height="1404" loading="lazy" alt="Interactive product block design 1">
+          <img src="assets/moncler/interactive-2.png" width="750" height="1766" loading="lazy" alt="Interactive product block design 2">
+          <img src="assets/moncler/interactive-3.png" width="726" height="2192" loading="lazy" alt="Interactive product block design 3">
+          <img src="assets/moncler/interactive-4.png" width="726" height="1730" loading="lazy" alt="Interactive product block design 4">
+          <img src="assets/moncler/interactive-5.png" width="726" height="1574" loading="lazy" alt="Interactive product block design 5">
+          <img src="assets/moncler/interactive-6.png" width="726" height="1608" loading="lazy" alt="Interactive product block design 6">
+          </div>
       </div>
     </section>
     <section class="moncler-feature" id="moncler-shopping" data-project-index="Shopping Details">
       <h2>Shopping Details</h2>
       <p class="case-body">Smaller changes made it easier to find a piece in search, see it as part of a styled look, or check fit information before choosing a size.</p>
-      <div class="moncler-visuals">
-        ${figure('search', 375, 510, 'Search interface showing popular queries and suggested Moncler products', 'Product search')}
-        ${figure('shop-the-look', 375, 454, 'Shopping drawer showing coordinating items after a product is added to the cart', 'Shop the look')}
-      </div>
-      <div class="moncler-editorial moncler-fit">
-        ${figure('fit', 1240, 775, 'A product page with model measurements alongside a size selector', 'Model and fit reference')}
-      </div>
+      <figure class="moncler-shopping-detail"><img src="assets/moncler/shopping-details-mobile.png" width="5088" height="2944" loading="lazy" alt="JD product sizing, Moncler search and shopping recommendations shown together"></figure>
+      <figure class="moncler-shopping-detail"><img src="assets/moncler/shopping-details-fit.png" width="5186" height="3442" loading="lazy" alt="Moncler product page with model reference and size selection"></figure>
     </section>
     <section class="moncler-feature" id="moncler-gifting" data-project-index="Making Digital Gifting More Personal">
       <h2>Making Digital Gifting More Personal</h2>
@@ -117,5 +118,31 @@ function startMonclerHighlights(article) {
 
   article.classList.add('moncler-highlights-ready');
   article.querySelectorAll('.case-body:has(mark)').forEach(paragraph => observer.observe(paragraph));
-  return () => observer.disconnect();
+  const reader = article.closest('#note-reading');
+  const viewport = article.querySelector('.moncler-block-viewport');
+  let blocksFrame = 0;
+  const positionBlocks = () => {
+    blocksFrame = 0;
+    const readerBounds = reader.getBoundingClientRect();
+    const apertureTop = viewport.getBoundingClientRect().top - readerBounds.top;
+    const rowTop = reader.clientHeight * .38;
+    viewport.style.setProperty('--moncler-block-offset', `${rowTop - apertureTop}px`);
+  };
+  const queueBlocks = () => {
+    if (!blocksFrame) blocksFrame = requestAnimationFrame(positionBlocks);
+  };
+  const resizeBlocks = () => {
+    viewport.style.setProperty('--moncler-reader-width', `${reader.clientWidth}px`);
+    queueBlocks();
+  };
+  viewport.classList.add('is-scroll-reveal');
+  reader.addEventListener('scroll', queueBlocks, {passive: true});
+  window.addEventListener('resize', resizeBlocks);
+  resizeBlocks();
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(blocksFrame);
+    reader.removeEventListener('scroll', queueBlocks);
+    window.removeEventListener('resize', resizeBlocks);
+  };
 }
