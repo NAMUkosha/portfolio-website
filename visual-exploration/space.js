@@ -21,7 +21,8 @@ const notes=[
 ];
 projects.push({id:'google',title:'The Future of Work',type:'Google × Cornell · UX Research',year:'2026',private:true,cover:'assets/google-cover-blur.png',description:'Exploring how people and AI coordinate work across teams.'});
 projects.find(p=>p.id==='unity').cover='assets/unity-preview.png';
-for(const id of ['google','pomelox','unity','aimpower']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
+projects.push(monclerProject);
+for(const id of ['google','pomelox','unity','aimpower','moncler']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
 for(const n of notes){const p=projects.find(p=>p.id===n.id);if(p)Object.assign(p,{...n,...p});else projects.push(n);}
 
 let category='design',page='home',year='all',active=0,angle=0,targetAngle=0,orbitFrame=0,filmDistance=0,filmFrame=0,drag=null,moved=false,returnFocus=null,homeScroll=0;
@@ -56,6 +57,7 @@ function projectMarkup(p){
  if(p.id==='abi')return abiMarkup();
  if(p.id==='flexi')return compactProductMarkup(p.id);
  if(p.id==='google')return googleRetrospectiveMarkup();
+ if(p.id==='moncler')return monclerMarkup();
  if(p.private)return ndaCases.markup(p.id);
  if(p.id==='pomelox')return newDesignMarkup(p.id);
  if(p.id==='aimpower')return aimpowerMarkup();
@@ -67,11 +69,6 @@ function projectMarkup(p){
  return importedArchiveMarkup(p.id);
 }
 const selectedCaseSummaries = {
- aimpower: [
-  ["The Challenge", "Therapy ends. Real conversations continue. People who stutter needed support in live meetings, and their therapists needed context between sessions."],
-  ["Design focus", "Support confidence, agency and participation in everyday conversations."],
-  ["The system", "Zoom check-ins connect reflection and therapy goals."]
- ],
  unity: [
   ["The challenge", "Bring shipbuilding progress and precision records together."],
   ["The approach", "Connect project data with 3D models."],
@@ -95,6 +92,7 @@ const selectedCaseSummaries = {
 };
 
 function addCaseKeywords(article,project){
+ if(article?.dataset.caseKeywords==='off')return;
  const intro=article?.querySelector(':scope > header, .aimpower-header, :scope > .note-copy');
  if(!intro||intro.querySelector('.case-keywords'))return;
  const title=intro.querySelector('h1,h2');
@@ -134,7 +132,7 @@ function addCaseKeywords(article,project){
 function addSelectedCaseSummary(article,id){
  const summary=selectedCaseSummaries[id];
  if(!summary||!article)return;
- const intro=article.querySelector(id==='aimpower'?'.aimpower-hero':':scope > header');
+ const intro=article.querySelector(':scope > header');
  const markup=`<div class="case-overview selected-case-overview" role="group" aria-label="Project summary"><h2 class="case-summary-heading">TL;DR</h2><dl class="case-summary">${summary.map(([label,copy])=>`<div><dt>${label}</dt><dd>${copy}</dd></div>`).join('')}</dl></div>`;
  if(intro)intro.insertAdjacentHTML('afterend',markup);
  else article.insertAdjacentHTML('afterbegin',markup);
@@ -257,29 +255,31 @@ function positionOrbit(){
 function animateOrbit(){cancelAnimationFrame(orbitFrame);if(reduced.matches){angle=targetAngle;positionOrbit();return;}function tick(){if(page!=='archive')return;angle+=(targetAngle-angle)*.11;positionOrbit();if(Math.abs(targetAngle-angle)>.001)orbitFrame=requestAnimationFrame(tick);else{angle=targetAngle;positionOrbit();}}orbitFrame=requestAnimationFrame(tick);}
 $('#open-note').onclick=openNote;
 function openNote(){const n=visibleNotes()[active];if(n)openProject(n.id);}
-let stopGoogleRetrospective;
+let stopReadingEffects;
 function openReading(id){
  const p=projects.find(p=>p.id===id);if(!p)return;
- stopGoogleRetrospective?.();stopGoogleRetrospective=undefined;
+ stopReadingEffects?.();stopReadingEffects=undefined;
  ndaCases.stopImages();stopLexiconMotion();
  returnFocus=document.activeElement;readerOrigin=page;readingProjectId=id;
  const reader=$('#note-reading');reader.setAttribute('aria-label',p.title);
  const content=$('#note-reading-content');
  content.innerHTML=projectMarkup(p);
+ if(id==='aimpower')reader.setAttribute('aria-label',content.querySelector('h1').textContent);
  addCaseKeywords(content.firstElementChild,p);
  addSelectedCaseSummary(content.firstElementChild,id);
  CaseComponents.prepare(content.firstElementChild,p);
  reader.hidden=false;reader.scrollTop=0;
  $$('.page').forEach(el=>el.inert=true);$('.site-header').inert=true;$('.page-tools').inert=false;
  document.body.style.overflow='hidden';closeTools();buildReadingIndex();configureProjectTools();updateTools();
- if(id==='google')stopGoogleRetrospective=startGoogleRetrospective(content.firstElementChild);
+ if(id==='google')stopReadingEffects=startGoogleRetrospective(content.firstElementChild);
+ else if(id==='moncler')stopReadingEffects=startMonclerHighlights(content.firstElementChild);
  else if(p.private)ndaCases.startImages(reader);
  if(id==='lexicon')startLexiconMotion();if(id==='aimpower')startAimpowerInteractions();
  observeProjectVideos();$('#close-note').focus({preventScroll:true});
 }
 function closeNote(updateHash=true){
  if($('#note-reading').hidden)return;
- stopGoogleRetrospective?.();stopGoogleRetrospective=undefined;
+ stopReadingEffects?.();stopReadingEffects=undefined;
  ndaCases.stopImages();stopLexiconMotion();$('#note-reading-content').querySelectorAll('video').forEach(v=>v.pause());
  $('#note-reading').hidden=true;$('#note-reading-content').replaceChildren();readingProjectId=null;
  $$('.page').forEach(el=>el.inert=false);$('.site-header').inert=false;$('.page-tools').inert=false;document.body.style.overflow='';
