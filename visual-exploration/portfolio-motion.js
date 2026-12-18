@@ -16,6 +16,7 @@ const selectedPrevious = selectedControls.querySelector('[data-selected-previous
 const selectedNext = selectedControls.querySelector('[data-selected-next]');
 
 const homeItems=[
+ {id:monclerProject.id,group:'design',name:monclerProject.title,tag:monclerProject.type,line:monclerProject.description,detail:'UI/UX Designer at Digital Creative Asia'},
  {id:'aimpower',group:'design',name:'A Zoom + Web System for Stutter-Affirming Progress',tag:'UI/UX & accessibility',line:'Connecting in-meeting support, personal reflection and therapy goals.',image:'assets/aimpower/cover.webp',detail:'Design lead · In collaboration with AImpower.org'},
  {id:'unity',group:'design',name:'Precision Management System for Shipbuilding',tag:'Industrial UI/UX · Confidential',line:'Connecting shipbuilding progress, 3D models and precision records in one workflow.',detail:'Sole UI/UX designer · Unity internship',private:true},
  {id:'pomelox',group:'design',name:'PomeloX',tag:'UI/UX · Mobile app',line:'A home for campus life, from finding events to building community.',image:'assets/pomelox/home.png',detail:'Interface design from early mockups to launch'},
@@ -23,7 +24,7 @@ const homeItems=[
  {id:'lexicon',group:'research',name:'The Lexicon of Wish',tag:'Hybrid Ecologies Creative Lab',line:'Giving contemporary wishes a new visual language.',image:'assets/lexicon/cover.png',detail:'Design research & generative AI'},
  {id:'quipu',group:'research',name:'Quipu',tag:'Design research',line:'Recorded physically. Stored digitally.',image:'assets/quipu/cover.png',detail:'Data physicalization & interaction'}
  ];
-const order=['aimpower','google','unity','pomelox','lexicon','quipu'];
+const order=['moncler','aimpower','google','unity','pomelox','lexicon','quipu'];
 const featuredCount=order.length;
 const data=[...order.map(id=>{const h=homeItems.find(p=>p.id===id),n=notes.find(p=>p.id===id);return {...n,title:h.name,story:h.line,detail:h.detail,tag:h.tag,cover:h.image||n.cover};}),...notes.filter(p=>!order.includes(p.id))];
 let homeActive=-1;
