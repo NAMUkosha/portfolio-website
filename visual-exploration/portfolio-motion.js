@@ -1,6 +1,6 @@
 (() => {
 const realDocument=window.document;
-const root=realDocument.createElement('section');root.id='portfolio-motion';root.setAttribute('aria-label','Selected work and archive');root.innerHTML="<main><div class=\"intro\" aria-live=\"polite\"><h1 id=\"home-title\"></h1><p id=\"home-description\"></p><p id=\"home-detail\"></p><div id=\"motion-logos\"></div></div><div class=\"archive-copy\" aria-live=\"polite\"><h2 id=\"title\"></h2><p id=\"description\"></p></div><div id=\"pm-orbit\"><div id=\"cards\" aria-label=\"Projects\"></div></div><button id=\"more\" aria-label=\"View more work in Archive\" hidden><span>More work</span></button><aside aria-label=\"Archive projects\" inert><div class=\"motion-year-filter\"><button id=\"motion-year\" type=\"button\" class=\"ui-btn ui-btn--secondary\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"motion-year-options\"><span>All years</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></button><div id=\"motion-year-options\" role=\"listbox\" aria-label=\"Filter archive by year\" hidden></div></div><div id=\"index\"></div></aside></main>\n";const hint=realDocument.createElement('button');hint.className='scroll-cue';hint.setAttribute('aria-label','Scroll down to selected projects');hint.innerHTML='<span>Scroll to explore</span>';hint.onclick=()=>choose(0);root.append(hint);realDocument.body.append(root);realDocument.body.classList.add('motion-live');
+const root=realDocument.createElement('section');root.id='portfolio-motion';root.setAttribute('aria-label','Selected work and archive');root.innerHTML="<main><div class=\"intro\" aria-live=\"polite\"><h1 id=\"home-title\"></h1><p id=\"home-description\"></p><p id=\"home-detail\"></p><div id=\"motion-logos\"></div></div><div class=\"archive-copy\" aria-live=\"polite\"><h2 id=\"title\"></h2><p id=\"description\"></p><div id=\"archive-keywords\"></div></div><div id=\"pm-orbit\"><div id=\"cards\" aria-label=\"Projects\"></div></div><button id=\"more\" aria-label=\"View more work in Archive\" hidden><span>More work</span></button><aside aria-label=\"Archive projects\" inert><div class=\"motion-year-filter\"><button id=\"motion-year\" type=\"button\" class=\"ui-btn ui-btn--secondary\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"motion-year-options\"><span>All years</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></button><div id=\"motion-year-options\" role=\"listbox\" aria-label=\"Filter archive by year\" hidden></div></div><div id=\"index\"></div></aside></main>\n";const hint=realDocument.createElement('button');hint.className='scroll-cue';hint.setAttribute('aria-label','Scroll down to selected projects');hint.innerHTML='<span>Scroll to explore</span>';hint.onclick=()=>choose(0);root.append(hint);realDocument.body.append(root);realDocument.body.classList.add('motion-live');
 const document={createElement:t=>realDocument.createElement(t),querySelector:s=>root.querySelector(s),querySelectorAll:s=>root.querySelectorAll(s),body:root,documentElement:realDocument.documentElement};
 const orbit = document.querySelector('#pm-orbit');
 orbit.insertAdjacentHTML('afterend', `
@@ -15,21 +15,10 @@ const selectedPosition = selectedControls.querySelector('.selected-position');
 const selectedPrevious = selectedControls.querySelector('[data-selected-previous]');
 const selectedNext = selectedControls.querySelector('[data-selected-next]');
 
-const homeItems=[
- {id:monclerProject.id,group:'design',name:monclerProject.title,tag:monclerProject.type,line:monclerProject.description,detail:'UI/UX Designer at Digital Creative Asia'},
- {id:'aimpower',group:'design',name:'A Zoom + Web System for Stutter-Affirming Progress',tag:'UI/UX & accessibility',line:'Connecting in-meeting support, personal reflection and therapy goals.',image:'assets/aimpower/cover.webp',detail:'Design lead · In collaboration with AImpower.org'},
- {id:'unity',group:'design',name:'Precision Management System for Shipbuilding',tag:'Industrial UI/UX · Confidential',line:'Connecting shipbuilding progress, 3D models and precision records in one workflow.',detail:'Sole UI/UX designer · Unity internship',private:true},
- {id:'pomelox',group:'design',name:'PomeloX',tag:'UI/UX · Mobile app',line:'A home for campus life, from finding events to building community.',image:'assets/pomelox/home.png',detail:'Interface design from early mockups to launch'},
- {id:'google',group:'research',name:'The Future of Work',tag:'UX Research · Confidential',line:'Exploring how people and AI coordinate work across teams.',detail:'Team research · Google × Cornell',private:true},
- {id:'lexicon',group:'research',name:'The Lexicon of Wish',tag:'Hybrid Ecologies Creative Lab',line:'Giving contemporary wishes a new visual language.',image:'assets/lexicon/cover.png',detail:'Design research & generative AI'},
- {id:'quipu',group:'research',name:'Quipu',tag:'Design research',line:'Recorded physically. Stored digitally.',image:'assets/quipu/cover.png',detail:'Data physicalization & interaction'}
- ];
 const order=['moncler','aimpower','google','unity','pomelox','lexicon','quipu'];
 const featuredCount=order.length;
-const data=[...order.map(id=>{const h=homeItems.find(p=>p.id===id),n=notes.find(p=>p.id===id);return {...n,title:h.name,story:h.line,detail:h.detail,tag:h.tag,cover:h.image||n.cover};}),...notes.filter(p=>!order.includes(p.id))];
+const data=[...order.map(id=>notes.find(project=>project.id===id)),...notes.filter(project=>!order.includes(project.id))];
 let homeActive=-1;
-const stories=data.map(d=>d.story||d.description||'');
-const selectedCopy=data;
 let selectedYear='all';
 const available=()=>mode==='home'?data.slice(0,featuredCount).map((_,i)=>i):data.map((_,i)=>i).filter(i=>selectedYear==='all'||projectEndYear(data[i])===selectedYear);
 const interactable=()=>!root.hidden&&!root.inert&&realDocument.querySelector('#note-reading').hidden&&!realDocument.querySelector('dialog[open]');
@@ -38,17 +27,94 @@ const mobileLayout=()=>matchMedia('(max-width:700px)').matches;
 let mode='home',active=-1,frame=0,flight=false,positions=[],wheelTotal=0,lastWheel=0,drag=null,copyAnimation=[];
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const cards=data.map((d,i)=>{
- const card=document.createElement('button');card.className='card motion-card';card.setAttribute('aria-label',d.title);
- card.innerHTML=`<img src="${d.private?'assets/nda-cases/new-'+d.id+'-cover.png':d.cover}"  alt="${d.title}" draggable="false">`;
- const extras=d.id==='pomelox'?[['assets/pomelox/checkin.png',''],['assets/pomelox/profile.png','']]:d.id==='unity'?[['assets/nda-cases/new-unity-model.png','unity-model']]:d.back?[[d.back,'']]:[];
- const front=card.querySelector(':scope > img');front.classList.add('motion-cover');
- const primary=document.createElement('span');primary.className='stack-photo motion-layer motion-primary';front.before(primary);primary.append(front);
- extras.forEach(([src],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=`<img src="${src}"  alt="${d.title} — detail ${j+1}" draggable="false">`;card.prepend(layer);});
- card.classList.toggle('motion-triple',extras.length===2);card.classList.toggle('motion-pair',extras.length===1);
+ const card=document.createElement(d.id==='google'?'div':'button');card.className='card motion-card';
+ const open=d.id==='google'?document.createElement('button'):card;
+ open.setAttribute('aria-label',d.title);
+ if(d.id==='google'){
+  open.type='button';
+  open.className='google-cover-open';
+  card.append(open);
+  card.insertAdjacentHTML('beforeend',googleCoverMarkup());
+ }else{
+  card.innerHTML=`<img src="${d.private?'assets/nda-cases/new-'+d.id+'-cover.png':d.cover}"  alt="${d.title}" draggable="false">`;
+  const extras=d.id==='pomelox'?[['assets/pomelox/checkin.png',''],['assets/pomelox/profile.png','']]:d.id==='unity'?[['assets/nda-cases/new-unity-model.png','unity-model']]:d.back?[[d.back,'']]:[];
+  const front=card.querySelector(':scope > img');front.classList.add('motion-cover');
+  const primary=document.createElement('span');primary.className='stack-photo motion-layer motion-primary';front.before(primary);primary.append(front);
+  extras.forEach(([src],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=`<img src="${src}"  alt="${d.title} — detail ${j+1}" draggable="false">`;card.prepend(layer);});
+  card.classList.toggle('motion-triple',extras.length===2);card.classList.toggle('motion-pair',extras.length===1);
+ }
  card.dataset.projectId=d.id;
- card.onclick=()=>{if(!drag?.moved&&!transitioning){if(i===active){if(!flight)openProject(d.id);}else choose(i);}};document.querySelector('#cards').append(card);
+ open.onclick=()=>{if(!drag?.moved&&!transitioning){if(i===active){if(!flight)openProject(d.id);}else choose(i);}};document.querySelector('#cards').append(card);
  const item=document.createElement('button');item.textContent=d.title;item.onclick=()=>choose(i);document.querySelector('#index').append(item);return card;
 });
+const googleIndex=data.findIndex(project=>project.id==='google');
+const googleCard=cards[googleIndex];
+const googleToggle=googleCard.querySelector('.google-cover-toggle');
+const googleSpread=googleCard.querySelector('.google-cover-spread');
+let googleScene='', googleCoverTimer;
+function googleCoverMarkup(){
+ const assets='assets/google/cover/';
+ return `<span class="google-cover-art" aria-hidden="true">
+  <img class="google-cover-compact" src="${assets}compact.svg" alt="" draggable="false">
+  <object class="google-cover-spread" data="${assets}spread.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+ </span><button type="button" class="google-cover-toggle" aria-label="Expand 8 Emerging Trends" aria-expanded="false" tabindex="-1">
+  <span class="google-cover-copy" aria-hidden="true">
+   <strong>8</strong><span>Emerging<br>Trends</span>
+  </span>
+ </button>`;
+}
+function setGoogleCover(stage){
+ googleCard.dataset.coverStage=stage;
+ googleSpread.contentDocument?.documentElement.classList.toggle('is-expanded',stage!==0);
+ googleToggle.setAttribute('aria-expanded',String(stage!==0));
+ googleToggle.setAttribute('aria-label',stage===0?'Expand 8 Emerging Trends':'Collapse 8 Emerging Trends');
+}
+function prepareGoogleSpread(){
+ const svg=googleSpread.contentDocument?.documentElement;
+ if(svg?.localName!=='svg')return;
+ const style=svg.ownerDocument.createElementNS('http://www.w3.org/2000/svg','style');
+ style.textContent=`
+  g > path { transform:translateX(var(--collapsed-x)); }
+  .is-expanded g > path { transform:translateX(0); }
+  @media(prefers-reduced-motion:no-preference){
+   g > path { transition:transform 900ms var(--spring); }
+  }`;
+ svg.prepend(style);
+ svg.style.setProperty('--spring',getComputedStyle(googleCard).getPropertyValue('--google-cover-spring'));
+ svg.querySelectorAll('g > path').forEach((circle,index)=>{
+  circle.style.setProperty('--collapsed-x',`${-87*index}px`);
+ });
+ svg.classList.toggle('is-expanded',googleCard.dataset.coverStage!=='0'&&Boolean(googleCard.dataset.coverStage));
+ googleCard.setAttribute('data-cover-ready','');
+}
+googleSpread.addEventListener('load',prepareGoogleSpread);
+function expandGoogleCover(delay){
+ clearTimeout(googleCoverTimer);
+ if(reduced.matches||delay===0){setGoogleCover(1);return;}
+ googleCoverTimer=setTimeout(()=>setGoogleCover(1),delay);
+}
+function syncGoogleCover(){
+ const focused=active===googleIndex&&interactable();
+ const scene=focused?mode:'';
+ const manual=scene==='home';
+ googleCard.toggleAttribute('data-cover-manual',manual);
+ googleToggle.tabIndex=manual?0:-1;
+ googleToggle.setAttribute('aria-hidden',String(!manual));
+ if(scene===googleScene)return;
+ googleScene=scene;
+ clearTimeout(googleCoverTimer);
+ setGoogleCover(0);
+ if(focused)expandGoogleCover(mode==='home'?380:300);
+}
+googleToggle.onclick=()=>{
+ if(googleScene!=='home')return;
+ if(googleCard.dataset.coverStage==='0'){
+  expandGoogleCover(0);
+ }else{
+  clearTimeout(googleCoverTimer);
+  setGoogleCover(0);
+ }
+};
 let archiveCursor=null,archiveVelocity=0,cardVelocity=[],transitioning=false;
 let archiveColumns;
 function archiveCardLane(viewportWidth, viewportHeight) {
@@ -73,23 +139,25 @@ function targets(cursor=null){
    const list=mode==='home'?data.slice(0,featuredCount).map((_,j)=>j):ids;
    const greeting=mode==='home'&&active<0,diff=greeting?i-1:list.indexOf(i)-(cursor??list.indexOf(active));
    const visible=list.includes(i)&&Math.abs(diff)<=1;
-   const width=greeting?w*.26:Math.min(w*(mode==='home'?.72:.62),h*.8);
+   const googleFocused=mode==='home'&&i===googleIndex&&i===active;
+   const width=greeting?w*.26:Math.min(w*(googleFocused?.82:mode==='home'?.72:.62),h*.8);
    return{x:greeting?w*.5+diff*w*.31:w*.5+diff*w*.86,y:h*.5,s:width/300*(greeting?1:1-Math.min(1,Math.abs(diff))*.4),r:diff*(greeting?4:3),o:visible?(greeting?.32:1-Math.min(1,Math.abs(diff))*.7):0};
   }
   if(mode==='home'){
    if(active<0){const scale=(m?w*.26:w*.14)/300;return{x:w*(m?.62:.70)+(i-1)*(m?w*.29:w*.15),y:h*(m?.98:.98),s:scale,r:(i-1)*4,o:i<3?.32:0};}
    const diff=i-active,focus=diff===0,visible=i<featuredCount&&Math.abs(diff)<=1;
-   const cw=focus?(m?Math.min(w*.62,h*.31):Math.min(w*.29,h*.51)):(m?w*.27:w*.14);
+   const cw=focus?Math.min(w*.29,h*.51)*(i===googleIndex?1.2:1):w*.14;
    return{x:focus?w*(m?.53:.68):w*(diff<0?.015:.985)+Math.sign(diff)*Math.max(0,Math.abs(diff)-1)*w*.3,y:h*(m?.66:.53),s:cw/300,r:focus?0:Math.sign(diff)*5,o:visible?(focus?1:.22):0};
   }
   // A bounded arc: projects keep their order and never wrap around the wheel.
   const {width:cw,center:centerX}=archiveLane;
   const diff=ids.indexOf(i)-(cursor??ids.indexOf(active)),radius=h*.85,theta=clamp(diff,-2,2)*.44;
   // Place neighboring image bounds 40% beyond the viewport; interpolate along the arc.
-  const previewScale=cw/300*.60,image=cards[i].querySelector('.motion-cover'),ratio=image.naturalWidth/image.naturalHeight||1;
-  const imageHeight=Math.min(309.6,300/ratio),imageWidth=imageHeight*ratio,tilt=5*Math.PI/180;
+  const previewScale=cw/300*.60,image=cards[i].querySelector('.motion-cover'),ratio=image?.naturalWidth/image?.naturalHeight||1;
+  const imageHeight=i===googleIndex?109.25:Math.min(309.6,300/ratio);
+  const imageWidth=i===googleIndex?121.575:imageHeight*ratio,tilt=5*Math.PI/180;
   const previewHeight=(imageHeight*Math.cos(tilt)+imageWidth*Math.sin(tilt))*previewScale;
-  const centerY=h*.53,edgeY=(diff<0?previewHeight*.10:h-previewHeight*.10)+25.2*previewScale*Math.cos(tilt);
+  const centerY=h*.53,edgeY=(diff<0?previewHeight*.10:h-previewHeight*.10)+(i===googleIndex?0:25.2)*previewScale*Math.cos(tilt);
   const edgeOffset=edgeY-(centerY+Math.sign(diff)*radius*Math.sin(.44)),distance=Math.abs(diff);
   return{x:centerX-radius+radius*Math.cos(theta),y:centerY+radius*Math.sin(theta)+edgeOffset*Math.min(1,distance*distance)+Math.sign(diff)*Math.max(0,distance-1)*radius*.35,s:cw/300*(1-Math.min(2,distance)*.40),r:clamp(diff,-2,2)*-5,o:!ids.includes(i)?0:1-clamp(distance,0,1)*.60-clamp(distance-1,0,1)*.40};
  });
@@ -136,10 +204,12 @@ function update(animateText=false){
  }
  document.body.classList.toggle('is-greeting',greeting);
  if(mode==='home'){
-  document.querySelector('#home-title').textContent=greeting?"Hi, I'm Wenjia Shi":d.title;document.querySelector('#home-description').textContent=greeting?'Designer & researcher at UX Spot.':stories[Math.max(0,Math.min(active,featuredCount-1))];document.querySelector('#home-detail').textContent=greeting?'Cornell graduate, bridging physical and digital experiences through design, research and AI-native practice.':selectedCopy[Math.max(0,Math.min(active,featuredCount-1))].detail;
-  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a class="ui-btn ui-btn--secondary" href="#about">About me </a><a class="ui-btn ui-btn--secondary" href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><button class="ui-btn ui-btn--secondary" type="button" data-copy-email="wenjiashi616@gmail.com">Copy email</button></div>`:`<div class="motion-meta">${(d.tag||d.type||'').split(/\s+(?:·|×|&)\s+/).filter(Boolean).map(tag=>`<span class="motion-tag">${tag}</span>`).join('')}<span class="ui-chip ui-chip--year">${d.year}</span></div>`+({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
+  document.querySelector('#home-title').textContent=greeting?"Hi, I'm Wenjia Shi":d.title;document.querySelector('#home-description').textContent=greeting?'Designer & researcher at UX Spot.':d.description;document.querySelector('#home-detail').hidden=!greeting;document.querySelector('#home-detail').textContent=greeting?'Cornell graduate, bridging physical and digital experiences through design, research and AI-native practice.':'';
+  document.querySelector('#motion-logos').innerHTML=greeting?`<div class="intro-links"><a class="ui-btn ui-btn--secondary" href="#about">About me </a><a class="ui-btn ui-btn--secondary" href="https://www.linkedin.com/in/wenjia-shi/" target="_blank" rel="noopener noreferrer">LinkedIn </a><button class="ui-btn ui-btn--secondary" type="button" data-copy-email="wenjiashi616@gmail.com">Copy email</button></div>`:({aimpower:['aimpower'],google:['google'],unity:['unity','sws'],pomelox:['cu']}[d.id]||[]).map(b=>`<img src="assets/logos/${b}.png" alt="${b}">`).join('');
+  if(!greeting)document.querySelector('#motion-logos').prepend(projectKeywords(d));
  }else{
   document.querySelector('#title').textContent=d.title;document.querySelector('#description').textContent=d.description;
+  document.querySelector('#archive-keywords').replaceChildren(projectKeywords(d));
  }
  if(moveCopy){
   copyAnimation.forEach(animation=>animation.cancel());
@@ -147,8 +217,9 @@ function update(animateText=false){
  }
  const ids=available();
  document.querySelectorAll('#index button').forEach((b,i)=>{b.hidden=!ids.includes(i);b.setAttribute('aria-current',String(i===active));});
- cards.forEach((b,i)=>{b.setAttribute('aria-current',String(i===active));const inView=ids.includes(i);b.inert=!inView;b.tabIndex=inView&&Math.abs(ids.indexOf(i)-ids.indexOf(active))<=1?0:-1;});
+ cards.forEach((b,i)=>{const button=i===googleIndex?b.querySelector('.google-cover-open'):b;button.setAttribute('aria-current',String(i===active));const inView=ids.includes(i);b.inert=!inView;button.tabIndex=inView&&Math.abs(ids.indexOf(i)-ids.indexOf(active))<=1?0:-1;});
  document.body.dataset.active=active;document.body.dataset.view=mode;
+ syncGoogleCover();
  if(mode==='archive'&&!animateText)paintIndex(ids.indexOf(active));
 }
 // Retarget springs from their current position and velocity, without restarting motion.
@@ -344,9 +415,9 @@ for(const el of [document.querySelector('#home-title'),document.querySelector('#
 function refreshCovers(){update();}
 renderEditorialHome=()=>{window.homeCollectionController?.destroy();refreshCovers();};
 renderArchive=()=>refreshCovers();
-const originalShowPage=showPage;showPage=dest=>{originalShowPage(dest);root.hidden=!['home','archive'].includes(dest);if(!root.hidden){if(mode!==dest){flight=false;setMode(dest);}else{update();}}};
-const originalOpenReading=openReading;openReading=id=>{originalOpenReading(id);root.inert=!realDocument.querySelector('#note-reading').hidden;};
-const originalCloseNote=closeNote;closeNote=(...args)=>{root.inert=false;originalCloseNote(...args);};
+const originalShowPage=showPage;showPage=dest=>{originalShowPage(dest);root.hidden=!['home','archive'].includes(dest);if(!root.hidden){if(mode!==dest){flight=false;setMode(dest);}else{update();}}else syncGoogleCover();};
+const originalOpenReading=openReading;openReading=id=>{originalOpenReading(id);root.inert=!realDocument.querySelector('#note-reading').hidden;syncGoogleCover();};
+const originalCloseNote=closeNote;closeNote=(...args)=>{root.inert=false;originalCloseNote(...args);syncGoogleCover();};
 realDocument.addEventListener('click',e=>{
  const link=e.target.closest?.('a[href="#home"],a[href="#archive"]');
  if(link?.classList.contains('identity')){

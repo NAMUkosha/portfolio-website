@@ -150,3 +150,102 @@ body.motion-live:has(#note-reading:not([hidden]))>.page-tools{z-index:41}
 
 /* Parent transforms position copy; children alone animate its entrance. */
 #portfolio-motion .intro,#portfolio-motion .archive-copy{transition:none}
+
+/* Google’s cover has one fixed composition center inside the moving project card. */
+#portfolio-motion .card[data-project-id="google"] {
+  --google-cover-spring: linear(0, .027 6%, .13 13%, .42 24%, .76 36%, .987 50%, 1.045 60%, 1.045 68%, 1.018 82%, 1);
+  --google-panel-x: -60.79px;
+  --google-compact-x: -32.04px;
+  --google-spread-x: -184.29px;
+  --google-cover-duration: 900ms;
+}
+#portfolio-motion .card[data-cover-stage="1"] {
+  --google-panel-x: -146.66px;
+  --google-spread-x: -98.41px;
+}
+.google-cover-open {
+  position:absolute;
+  inset:0;
+  width:100%;
+  padding:0;
+  border:0;
+  background:none;
+}
+.google-cover-art,
+#portfolio-motion .google-cover-toggle {
+  position:absolute;
+  left:50%;
+  top:50%;
+}
+.google-cover-art { pointer-events:none; }
+#portfolio-motion .google-cover-art :is(img,object) {
+  position:absolute;
+  display:block;
+  max-width:none;
+  height:auto;
+  border-radius:0;
+}
+#portfolio-motion .google-cover-art .google-cover-compact,
+#portfolio-motion .google-cover-art .google-cover-spread {
+  top:-35.884px;
+  height:71.769px;
+  scale:-1 1;
+  transition:transform var(--google-cover-duration) var(--google-cover-spring),opacity 320ms ease;
+}
+#portfolio-motion .google-cover-art .google-cover-compact {
+  width:92.825px;
+  transform:translateX(calc(-1 * var(--google-compact-x)));
+}
+#portfolio-motion .google-cover-art .google-cover-spread {
+  width:245.075px;
+  transform:translateX(calc(-1 * var(--google-spread-x)));
+  opacity:0;
+}
+#portfolio-motion [data-cover-ready] .google-cover-spread,
+#portfolio-motion [data-cover-stage="1"] .google-cover-spread {opacity:1}
+#portfolio-motion [data-cover-ready] .google-cover-compact,
+#portfolio-motion [data-cover-stage="1"] .google-cover-compact {opacity:0}
+#portfolio-motion .google-cover-toggle {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:79.5px;
+  height:109.25px;
+  padding:0 9.5px;
+  border:0.25px solid #dbdbdb;
+  border-radius:0;
+  background:#e2e2e233;
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  color:#0003;
+  font-family:var(--ds-font-sans);
+  font-weight:700;
+  font-size:12px;
+  line-height:normal;
+  white-space:nowrap;
+  pointer-events:none;
+  translate:var(--google-panel-x) -50%;
+  transition:translate var(--google-cover-duration) var(--google-cover-spring);
+}
+.google-cover-copy {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-align:left;
+}
+.google-cover-copy strong {font-size:32px}
+#portfolio-motion [data-cover-manual] .google-cover-toggle {pointer-events:auto}
+@media(prefers-reduced-motion:reduce){
+  #portfolio-motion .google-cover-art :is(img,object,span),
+  #portfolio-motion .google-cover-toggle {transition:none}
+}
+
+#portfolio-motion .case-keywords {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--ds-space-4);
+}
+#portfolio-motion #motion-logos .case-keywords { flex-basis:100%; }
+#portfolio-motion #archive-keywords { margin-block-start:var(--ds-space-8); }

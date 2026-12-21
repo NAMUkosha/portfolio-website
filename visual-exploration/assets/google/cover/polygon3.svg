@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="35.507" height="30.75" viewBox="0 0 35.507 30.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Polygon 3" d="M17.7535 0L35.507 30.75H0L17.7535 0Z" fill="url(#paint0_radial_0_7)"/>
+<defs>
+<radialGradient id="paint0_radial_0_7" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(37.6178 31.0789) rotate(-170.387) scale(42.3851)">
+<stop stop-color="#F3C11B"/>
+<stop offset="1" stop-color="#F3C11B" stop-opacity="0.02"/>
+</radialGradient>
+</defs>
+</svg>

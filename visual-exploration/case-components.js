@@ -26,23 +26,14 @@ const CaseComponents = (() => {
     opening.classList.add('case-opening');
     const title = opening.querySelector('h1,h2');
     if (!title) return;
-    if (title.tagName === 'H2') {
-      const mainTitle = make('h1', 'case-title');
-      mainTitle.append(...title.childNodes);
-      title.replaceWith(mainTitle);
-    } else title.classList.add('case-title');
-
-    const subtitle = opening.querySelector('.case-intro,.case-subtitle,.aimpower-subtitle,.compact-lead,.lex-question,.ultra-thesis')
-      || opening.querySelector('h1 + h2, h1 + p, .gofie-header > div:nth-child(2) > h2, .note-copy > .project-story > p');
-    if (subtitle) {
-      if (subtitle.tagName === 'H2') {
-        const paragraph = make('p', 'case-subtitle');
-        paragraph.append(...subtitle.childNodes);
-        subtitle.replaceWith(paragraph);
-      } else subtitle.classList.add('case-subtitle');
-    } else if (project.description || project.summary) {
-      opening.querySelector('h1').after(make('p', 'case-subtitle', project.description || project.summary));
-    }
+    const oldSubtitle = opening.querySelector('.case-intro,.case-subtitle,.aimpower-subtitle,.compact-lead,.lex-question,.ultra-thesis')
+      || opening.querySelector('h1 + h2, h1 + p, .gofie-header > div:nth-child(2) > h2, .note-copy > .project-story > p')
+      || (opening.matches('.note-copy') ? title.nextElementSibling : null);
+    const mainTitle = make('h1', 'case-title', project.title);
+    const subtitle = make('p', 'case-subtitle', project.description);
+    title.replaceWith(mainTitle);
+    mainTitle.after(subtitle);
+    if (project.id !== 'pomelox') oldSubtitle?.remove();
 
     let metadata = article.querySelector(':scope > .case-facts, .aimpower-meta, :scope > header dl');
     const credits = opening.querySelector('.private-credits,.lex-meta,.ultra-collab');

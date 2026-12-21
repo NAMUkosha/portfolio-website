@@ -25,6 +25,31 @@ projects.push(monclerProject);
 for(const id of ['google','pomelox','unity','aimpower','moncler']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
 for(const n of notes){const p=projects.find(p=>p.id===n.id);if(p)Object.assign(p,{...n,...p});else projects.push(n);}
 
+// Shared project introductions for Selected, Archive, and the case opening.
+const projectIntroductions = {
+ moncler: ['Refining the luxury shopping experience across Moncler’s digital ecosystem in China.', ['UI/UX Design', 'Ecommerce', 'Designer @DCA']],
+ aimpower: ['A Zoom companion and web platform that support people who stutter between speech therapy sessions.', ['Product Design', 'Accessibility', 'Contract @AImpower']],
+ google: ['Researching how AI, hybrid work, and changing roles could reshape collaboration. Collaborated with Google GCBP.', ['UX Research', 'Trend Research', 'Contract @Google', 'Cornell']],
+ unity: ['A 3D workspace for tracking shipbuilding progress and reviewing precision records.', ['UI/UX Design', 'Industrial', 'Intern @Unity']],
+ pomelox: ['An app that helps Chinese international students find campus events, connect with peers, and access local benefits.', ['UI/UX Design', 'Mobile App', 'Intern @Chinese Union']],
+ lexicon: ['A visual language for contemporary wishes, built from AI-generated plants.', ['Design Research', 'Generative AI', 'Hybrid Ecologies Creative Lab']],
+ quipu: ['An interactive object that records information through touch and stores it digitally.', ['Design Research', 'Data Physicalization', 'Interaction Design']],
+ flexi: ['A modular home cleaning system that combines autonomous floor cleaning with manual vacuuming.', ['Product Design', 'Home Appliances']],
+ abi: ['A wearable concept for guided breathing and everyday wellness.', ['Product Design', 'Wearable', 'Health & Wellness']],
+ melodeck: ['Let’s turn city surfaces into sound.', ['Product Design', 'Soundscape']],
+ company: ['One of my favorite musicals. To Sondheim!', ['Poster Design']],
+ gpixel: ['A pixel-based identity for a plant shop, designed across packaging, print, and web.', ['Brand Design', 'Visual Identity']],
+ steampunk: ['The owl of Minerva flies at dusk.', ['Poster Design', 'Visual Communication']],
+ ultravision: ['A car interior concept that uses light to communicate driving information.', ['Car Interior Design', 'Interaction Design']],
+ gofie: ['Let’s play street golf!', ['UI/UX Design', 'Social & Sports']],
+ ariel: ['What if the plastic you just recycled became your next pair of sandals?', ['Service Design', 'Circular Design', 'Sustainability']]
+};
+for(const project of [...projects, ...notes]){
+ const [description, tags]=projectIntroductions[project.id];
+ project.description=description;
+ project.tags=[...tags, project.year];
+}
+
 let category='design',page='home',year='all',active=0,angle=0,targetAngle=0,orbitFrame=0,filmDistance=0,filmFrame=0,drag=null,moved=false,returnFocus=null,homeScroll=0;
 let readingProjectId=null,readerOrigin='home';
 document.body.dataset.page=page;
@@ -91,42 +116,27 @@ const selectedCaseSummaries = {
  ]
 };
 
-function addCaseKeywords(article,project){
- if(article?.dataset.caseKeywords==='off')return;
- const intro=article?.querySelector(':scope > header, .aimpower-header, :scope > .note-copy');
- if(!intro||intro.querySelector('.case-keywords'))return;
- const title=intro.querySelector('h1,h2');
- if(!title)return;
- const eyebrow=title.parentElement.querySelector(':scope > p.small, :scope > .compact-meta, :scope > .ultra-kicker');
- const facts=[...article.querySelectorAll(':scope > .case-facts > div')]
-  .filter(fact=>['Project','Focus'].includes(fact.querySelector('dt')?.textContent.trim()));
- const legacyTags=intro.querySelector('.ultra-tags, .melodeck-tags');
- const split=text=>text.split(/\s*[·•|]\s*|\s+[\/×]\s+|\s+(?=#)/).map(word=>word.trim()).filter(Boolean);
- const keywords=eyebrow?.matches('.ultra-kicker')
-  ? ['Car Interior Design','System Design','Interaction Design',eyebrow.querySelector('span')?.textContent]
-  : [
-    ...split(eyebrow?.textContent||''),
-    ...facts.flatMap(fact=>[...fact.querySelector('dd').childNodes].flatMap(node=>split(node.textContent))),
-    ...split(legacyTags?.textContent||'').map(tag=>tag.replace(/^#/,'').replace(/([a-z])([A-Z])/g,'$1 $2'))
-   ];
- const labels=[...new Set(keywords.filter(Boolean))];
- if(!labels.length)labels.push(...split(project.type));
- if(project.year&&!labels.some(label=>label.includes(project.year)))labels.push(project.year);
- if(!labels.length)return;
+function projectKeywords(project){
  const row=document.createElement('div');
  row.className='case-keywords';
  row.setAttribute('role','group');
  row.setAttribute('aria-label','Project keywords');
- for(const label of labels){
+ for(const label of project.tags){
   const chip=document.createElement('span');
   chip.className='ui-chip';
   chip.textContent=label;
   row.append(chip);
  }
- (eyebrow||title).before(row);
- eyebrow?.remove();
- legacyTags?.remove();
+ return row;
+}
 
+function addCaseKeywords(article,project){
+ const opening=article?.querySelector(':scope > header, .aimpower-header, :scope > .note-copy');
+ const title=opening?.querySelector('h1,h2');
+ if(!title)return;
+ opening.querySelectorAll('.case-keywords, .ultra-tags, .melodeck-tags').forEach(element=>element.remove());
+ title.parentElement.querySelector(':scope > p.small, :scope > .compact-meta, :scope > .ultra-kicker')?.remove();
+ title.before(projectKeywords(project));
 }
 
 function addSelectedCaseSummary(article,id){
