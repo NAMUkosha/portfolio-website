@@ -21,12 +21,13 @@ const notes=[
 ];
 projects.push({id:'google',title:'The Future of Work',type:'Google × Cornell · UX Research',year:'2026',private:true,cover:'assets/google-cover-blur.png',description:'Exploring how people and AI coordinate work across teams.'});
 projects.find(p=>p.id==='unity').cover='assets/unity-preview.png';
-projects.push(monclerProject);
-for(const id of ['google','pomelox','unity','aimpower','moncler']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
+projects.push(monclerProject,rokidProject);
+for(const id of ['google','pomelox','unity','aimpower','rokid','moncler']){const p=projects.find(p=>p.id===id);if(!notes.some(n=>n.id===id))notes.unshift({...p,single:true,description:p.description||p.summary||p.type});}
 for(const n of notes){const p=projects.find(p=>p.id===n.id);if(p)Object.assign(p,{...n,...p});else projects.push(n);}
 
 // Shared project introductions for Selected, Archive, and the case opening.
 const projectIntroductions = {
+ rokid: [rokidProject.description, rokidTags],
  moncler: ['Refining the luxury shopping experience across Moncler’s digital ecosystem in China.', ['UI/UX Design', 'Ecommerce', 'Designer @DCA']],
  aimpower: ['A Zoom companion and web platform that support people who stutter between speech therapy sessions.', ['Product Design', 'Accessibility', 'Contract @AImpower']],
  google: ['Researching how AI, hybrid work, and changing roles could reshape collaboration. Collaborated with Google GCBP.', ['UX Research', 'Trend Research', 'Contract @Google', 'Cornell']],
@@ -83,6 +84,7 @@ function projectMarkup(p){
  if(p.id==='flexi')return compactProductMarkup(p.id);
  if(p.id==='google')return googleRetrospectiveMarkup();
  if(p.id==='moncler')return monclerMarkup();
+ if(p.id==='rokid')return rokidMarkup();
  if(p.private)return ndaCases.markup(p.id);
  if(p.id==='pomelox')return newDesignMarkup(p.id);
  if(p.id==='aimpower')return aimpowerMarkup();
@@ -283,6 +285,7 @@ function openReading(id){
  document.body.style.overflow='hidden';closeTools();buildReadingIndex();configureProjectTools();updateTools();
  if(id==='google')stopReadingEffects=startGoogleRetrospective(content.firstElementChild);
  else if(id==='moncler')stopReadingEffects=startMonclerHighlights(content.firstElementChild);
+ else if(id==='rokid')stopReadingEffects=startRokidVideo(content.firstElementChild);
  else if(p.private)ndaCases.startImages(reader);
  if(id==='lexicon')startLexiconMotion();if(id==='aimpower')startAimpowerInteractions();
  observeProjectVideos();$('#close-note').focus({preventScroll:true});

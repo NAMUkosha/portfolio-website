@@ -15,7 +15,7 @@ const selectedPosition = selectedControls.querySelector('.selected-position');
 const selectedPrevious = selectedControls.querySelector('[data-selected-previous]');
 const selectedNext = selectedControls.querySelector('[data-selected-next]');
 
-const order=['moncler','aimpower','google','unity','pomelox','lexicon','quipu'];
+const order=['moncler','rokid','aimpower','google','unity','pomelox','lexicon','quipu'];
 const featuredCount=order.length;
 const data=[...order.map(id=>notes.find(project=>project.id===id)),...notes.filter(project=>!order.includes(project.id))];
 let homeActive=-1;
