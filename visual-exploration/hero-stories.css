@@ -20,11 +20,11 @@
 @media(pointer:coarse){.hero-object::before{inset-block:calc(-1 * var(--ds-space-2));clip-path:none}}
 .hero-object img{position:absolute;max-width:none;width:var(--asset-width);height:var(--asset-height);left:var(--asset-left);top:var(--asset-top);object-fit:fill;pointer-events:none}
 .hero-object:focus-visible{outline:var(--ds-focus-ring-action);outline-offset:var(--ds-focus-offset)}
-.hero-object[data-object="hair-tie"]:is(:hover,:focus-visible) img{animation:hero-spring .55s both}
-.hero-object[data-object="coffee-tea"]:is(:hover,:focus-visible) img{animation:hero-cup .65s both}
-.hero-object[data-object="puzzle"]:is(:hover,:focus-visible) img{animation:hero-snap .45s both}
-.hero-object[data-object="knitting"]:is(:hover,:focus-visible) img{animation:hero-knit .85s both}
-.hero-object[data-object="controller"]:is(:hover,:focus-visible) img{animation:hero-play .45s both}
+.hero-object[data-object="hair-tie"]:is(:hover,:focus-visible,.cx-guided-hover) img{animation:hero-spring .55s both}
+.hero-object[data-object="coffee-tea"]:is(:hover,:focus-visible,.cx-guided-hover) img{animation:hero-cup .65s both}
+.hero-object[data-object="puzzle"]:is(:hover,:focus-visible,.cx-guided-hover) img{animation:hero-snap .45s both}
+.hero-object[data-object="knitting"]:is(:hover,:focus-visible,.cx-guided-hover) img{animation:hero-knit .85s both}
+.hero-object[data-object="controller"]:is(:hover,:focus-visible,.cx-guided-hover) img{animation:hero-play .45s both}
 .hero-credentials{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 0 16px}
 .hero-credentials span{white-space:nowrap}
 .hero-exhibition{width:290px;max-width:100%;justify-self:center;margin-top:42px;opacity:0;visibility:hidden;translate:0 4px;transition:opacity var(--ds-dur-ui),translate var(--ds-dur-ui),visibility var(--ds-dur-ui);pointer-events:none;text-align:center}

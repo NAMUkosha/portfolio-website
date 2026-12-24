@@ -6,8 +6,38 @@
    ========================================================================== */
 
 :root {
+  /* Shared visitor / Wenjia cursor. Existing annotation timings remain for box and ellipse. */
+  --ds-cursor-visitor: #b7ff00;
+  --ds-cursor-visitor-stroke: #416300;
+  --ds-cursor-wenjia: #f12b92;
+  --ds-cursor-wenjia-stroke: #a51b64;
+  --ds-cursor-shadow: rgb(0 0 0 / 24%);
+  --ds-cursor-size: 28px;
+  --ds-cursor-stroke: .8px;
+  --ds-cursor-label-offset: 30px;
+  --ds-cursor-comment-size: 42px;
+  --ds-cursor-ease: var(--ds-ease-out);
+  --ds-cursor-morph: 380ms;
+  --ds-cursor-enter: 1380ms;
+  --ds-cursor-exit: 1300ms;
+  --ds-cursor-wave: 480ms;
+  --ds-cursor-wave-hold: 1500ms;
+  --ds-cursor-wave-size: 34px;
+  --ds-cursor-wave-label-top: 39px;
+  --ds-cursor-wave-label-left: 40px;
+  --ds-cursor-highlight-enter: 1080ms;
+  --ds-cursor-highlight-travel: 600ms;
+  --ds-cursor-highlight: 1700ms;
+  --ds-cursor-type-step: 35ms;
+  --ds-cursor-chat-hold: 1200ms;
+  --ds-cursor-collapse: 550ms;
+  --ds-cursor-hold: 450ms;
+  --ds-cursor-home-delay: 620ms;
+  --ds-cursor-home-item-hold: 1050ms;
+  --ds-cursor-home-point-hold: 950ms;
+
   /* Collaborative annotation — library preview, independent of content. */
-  --ds-annotation-pink: #d72f83;
+  --ds-annotation-pink: var(--ds-cursor-wenjia);
   --ds-annotation-fill: .22;
   --ds-annotation-stroke: 2px;
   --ds-annotation-handle: 6px;

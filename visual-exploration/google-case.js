@@ -111,10 +111,10 @@ function googleRetrospectiveMarkup() {
       <div class="google-process">
         <p class="case-body">The Triple Diamond traces how we moved from trend research to interviews, then used what we learned to develop and review design concepts.</p>
         <figure class="google-diagram">
-          <button class="google-diagram-open" type="button" aria-label="Enlarge the Triple Diamond diagram">
+          <div class="google-diagram-frame">
             <img src="assets/google/triple-diamond.png" width="3382" height="1055" loading="lazy" decoding="async"
               alt="Three rounds of divergence and convergence: desk research and horizon scanning to trend clustering; an industry deep dive to scenario and How Might We synthesis; a design sprint to feasibility review.">
-          </button>
+          </div>
         </figure>
         <p class="case-body">We presented our findings and design directions to the wider GCBP IX UX team. The presentation was well received and sparked an active discussion. The project materials remained internal to Google.</p>
       </div>
@@ -149,34 +149,24 @@ function startGoogleRetrospective(article) {
   window.addEventListener('resize', syncCloseTone);
   syncCloseTone();
   const button = article.querySelector('.google-diagram-open');
-  const source = button.querySelector('img');
   const dialog = article.querySelector('.google-diagram-dialog');
-  const enlarged = dialog.querySelector('img');
-
-  button.addEventListener('click', () => {
-    enlarged.src = source.src;
-    enlarged.alt = source.alt;
-    dialog.showModal();
-  });
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  let observer;
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const paragraphs = [...article.querySelectorAll('.case-body:has(.google-highlight)')];
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('google-highlight-reveal');
-        observer.unobserve(entry.target);
-      }
-    }, {root:reader, threshold:.5});
-    paragraphs.forEach(paragraph => observer.observe(paragraph));
+  // Enlargement is opt-in: a static diagram has no interaction.
+  if (button && dialog) {
+    const source = button.querySelector('img'), enlarged = dialog.querySelector('img');
+    button.addEventListener('click', () => {
+      enlarged.src = source.src;
+      enlarged.alt = source.alt;
+      dialog.showModal();
+    });
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
   }
+
+  const stopHighlights = window.CursorExperience.startHighlights(article, '.google-highlight', reader);
   return () => {
-    observer?.disconnect();
+    stopHighlights();
     reader.removeEventListener('scroll', syncCloseTone);
     window.removeEventListener('resize', syncCloseTone);
     reader.classList.remove('google-cover-at-close');

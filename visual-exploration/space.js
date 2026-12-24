@@ -13,7 +13,7 @@ const notes=[
  {id:'company',title:'Company',year:'2022',type:'Poster Design',cover:'assets/company/01.png',single:true,description:'Fifty years of a musical, explored through visual information design.'},
  {id:'gpixel',title:'G-PIXEL',year:'2022',type:'Brand Design',cover:'assets/gpixel/gallery-front.png',back:'assets/gpixel/gallery-back.png'},
  {id:'quipu',title:'Quipu',year:'2024',type:'Design Research',cover:'assets/quipu/cover.png',back:'assets/quipu/12.png',description:'Recorded physically. Stored digitally.'},
- {id:'lexicon',title:'The Lexicon of Wish',year:'2023',type:'Design Research',cover:'assets/lexicon/cover.png',back:'assets/lexicon/hy-lab/poster.jpg',description:'Giving contemporary wishes a new visual language.'},
+ {id:'lexicon',title:'The Lexicon of Wish',year:'2023–2024',type:'Design Research',cover:'assets/lexicon/cover.png',back:'assets/lexicon/hy-lab/poster.jpg',description:'Giving contemporary wishes a new visual language.'},
  {id:'steampunk',title:'Steampunk',year:'2022',type:'Poster Design',cover:'assets/steampunk/01.png',single:true,description:'Steam aesthetics meet Victorian elegance.'},
  {id:'ultravision',title:'Ultra Vision',year:'2022',type:'Car Interior & Interaction Design',cover:'assets/ultravision/08.png',back:'assets/ultravision/24.png',description:'Making driving information part of the interior.'},
  {id:'gofie',title:'Gofie',year:'2023',type:'UI/UX Design',cover:'assets/gofie/11.png',back:'assets/gofie/14.png',description:'A more approachable way to play golf.'},
@@ -118,12 +118,13 @@ const selectedCaseSummaries = {
  ]
 };
 
-function projectKeywords(project){
+function projectKeywords(project, disciplinesOnly = false){
  const row=document.createElement('div');
  row.className='case-keywords';
  row.setAttribute('role','group');
  row.setAttribute('aria-label','Project keywords');
  for(const label of project.tags){
+  if(disciplinesOnly && (label===project.year || label.includes('@') || ['Cornell','Hybrid Ecologies Creative Lab'].includes(label)))continue;
   const chip=document.createElement('span');
   chip.className='ui-chip';
   chip.textContent=label;
@@ -138,7 +139,7 @@ function addCaseKeywords(article,project){
  if(!title)return;
  opening.querySelectorAll('.case-keywords, .ultra-tags, .melodeck-tags').forEach(element=>element.remove());
  title.parentElement.querySelector(':scope > p.small, :scope > .compact-meta, :scope > .ultra-kicker')?.remove();
- title.before(projectKeywords(project));
+ title.before(projectKeywords(project,true));
 }
 
 function addSelectedCaseSummary(article,id){

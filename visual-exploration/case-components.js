@@ -6,6 +6,50 @@ const CaseComponents = (() => {
     return element;
   };
 
+  // The single source of truth for case-opening metadata. Keep display tags separate.
+  const projectMetadata = {
+    moncler: { role: 'UI/UX Designer @ DCA', team: ['4 Designers', '2 Researchers'], tools: ['Figma'], timeline: 'May – Dec, 2026' },
+    rokid: { role: 'Researcher @ UXSPOT', team: ['4 Researchers'], methods: ['Diary Study', 'Interviews', 'Competitive Analysis', 'Journey Mapping'], timeline: 'Aug – Dec, 2026' },
+    google: { role: 'UX Researcher @ Google', team: ['5 Researchers'], methods: ['Trend Analysis', 'Interviews', 'Workshops'], timeline: 'Jan – May, 2026' },
+    aimpower: { role: 'Product Designer @ AImpower', team: ['3 Designers', '4 Researchers'], methods: ['Interviews', 'Co-design Workshops', 'Market Research'], timeline: 'Sep 2025 – Jan 2026' },
+    unity: { role: 'Product Intern @ Unity', team: ['2 Product Managers', '1 Product Designer'], methods: ['On-site Research', 'UI/UX Design'], timeline: 'Jan – May, 2025' },
+    pomelox: { role: 'UI/UX Intern @ Chinese Union', team: ['1 Product Manager', '2 Developers', '1 Designer'], tools: ['Figma'], timeline: 'Oct 2025 – May 2026' },
+    lexicon: { role: 'Design Researcher @ HY Lab', team: ['2 Designers'], tools: ['Stable Diffusion'], timeline: 'Sep 2023 – Feb 2024' },
+    quipu: { role: 'Designer & Knotting Expert', team: ['3 Designers'], methods: ['Vibe Coding', 'Installation Design'], timeline: 'Sep 2023 – Jan 2024' },
+    melodeck: { role: 'Designer & Musical Instrument Expert', team: ['3 Designers'], tools: ['Blender'], timeline: 'Mar – Jun, 2024' },
+    ultravision: { role: 'Designer & Coder', team: ['3 Designers'], tools: ['Figma', 'TouchDesigner', 'Blender'], timeline: 'May – Jun, 2022' },
+    ariel: { role: 'Designer', team: ['3 Designers'], methods: ['On-site Research', 'Service Design'], timeline: 'Dec 2022' },
+    flexi: { role: 'Self-initiated', tools: ['SOLIDWORKS', 'KeyShot'], timeline: 'Dec 2022 – Jan 2023' },
+    abi: { role: 'Self-initiated', tools: ['Blender', 'KeyShot'], timeline: 'Jan – May, 2023' },
+    gofie: { role: 'Self-initiated', tools: ['Figma'], timeline: 'Mar – Jun, 2023' },
+    company: { role: 'Self-initiated', tools: ['Photoshop', 'Illustrator'], timeline: 'Dec 2022' },
+    gpixel: { role: 'Self-initiated', tools: ['Photoshop', 'Illustrator'], timeline: 'Dec 2022' },
+    steampunk: { role: 'Self-initiated', tools: ['Photoshop', 'Illustrator'], timeline: 'Apr 2022' }
+  };
+
+  function metadataFor(id) {
+    const data = projectMetadata[id];
+    if (!data) return null;
+    const fields = [
+      ['Role', data.role],
+      ...(data.team ? [['Team', data.team]] : []),
+      [data.methods ? 'Methods' : 'Tools', data.methods || data.tools],
+      ['Timeline', data.timeline]
+    ];
+    const list = make('dl', 'case-metadata');
+    for (const [label, value] of fields) {
+      const field = make('div', '');
+      const description = make('dd', '');
+      for (const [index, line] of [].concat(value).entries()) {
+        if (index) description.append(document.createElement('br'));
+        description.append(document.createTextNode(line));
+      }
+      field.append(make('dt', '', label), description);
+      list.append(field);
+    }
+    return list;
+  }
+
   function ndaNotice(copy, heading = 'Thanks for stopping by!') {
     const notice = make('aside', 'case-nda');
     notice.setAttribute('aria-label', 'Confidentiality notice');
@@ -35,42 +79,22 @@ const CaseComponents = (() => {
     mainTitle.after(subtitle);
     if (project.id !== 'pomelox') oldSubtitle?.remove();
 
-    let metadata = article.querySelector(':scope > .case-facts, .aimpower-meta, :scope > header dl');
-    const credits = opening.querySelector('.private-credits,.lex-meta,.ultra-collab');
-    if (credits) {
-      const lines = credits.innerHTML.split(/<br\s*\/?\s*>/i).map(html => {
-        const line = document.createElement('span');
-        line.innerHTML = html;
-        return line.textContent.trim();
-      });
-      const fields = project.id === 'unity' ? lines[0].split(' · ') : lines;
-      const names = {
-        unity: ['Role', 'Organization', 'Duration'],
-        google: ['Team', 'Scope'],
-        lexicon: ['Timeline'],
-        quipu: ['Timeline', 'Collaborators'],
-        ultravision: ['Collaborators']
-      }[project.id] || ['Credits'];
-      metadata ||= make('dl', 'case-metadata');
-      fields.forEach((value, index) => {
-        const field = make('div', '');
-        field.append(make('dt', '', names[index] || 'Credits'), make('dd', '', value));
-        metadata.append(field);
-      });
-      credits.remove();
-    }
-    if (metadata) {
-      metadata.classList.add('case-metadata');
-      const readingTime = [...metadata.querySelectorAll('dt')].find(term => term.textContent.trim() === 'Reading time');
-      if (readingTime) {
-        const reading = make('p', 'case-reading-time', readingTime.nextElementSibling.textContent);
-        readingTime.parentElement.remove();
-        opening.append(reading);
+    // Preserve separately displayed reading time; replace only opening facts, not body deliverables.
+    const legacyFacts = new Set([
+      ...article.querySelectorAll(':scope > .case-facts, .aimpower-meta'),
+      ...opening.querySelectorAll('dl')
+    ]);
+    for (const facts of legacyFacts) {
+      const readingTime = [...facts.querySelectorAll('dt')].find(term => term.textContent.trim() === 'Reading time');
+      if (readingTime && !opening.querySelector('.case-reading-time')) {
+        opening.append(make('p', 'case-reading-time', readingTime.nextElementSibling.textContent));
       }
+      facts.remove();
     }
+    opening.querySelectorAll('.private-credits,.lex-meta,.ultra-collab,.compact-meta,.ultra-kicker').forEach(el => el.remove());
+    const metadata = metadataFor(project.id);
     const hero = article.querySelector(':scope > .case-hero, .aimpower-hero, :scope > .lex-hero > figure, :scope > .ultra-hero > figure, :scope > .compact-figure, :scope > .gofie-overview');
     hero?.classList.add('case-opening-media');
-    if (metadata?.matches('.aimpower-meta')) hero?.before(metadata);
 
     const titleNode = opening.querySelector('.case-title');
     const intro = opening.querySelector('.case-subtitle');
@@ -168,5 +192,5 @@ const CaseComponents = (() => {
     }
   });
 
-  return { ndaNotice, prepare, headingText };
+  return { ndaNotice, prepare, headingText, metadataFor };
 })();

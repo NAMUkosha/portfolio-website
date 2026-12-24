@@ -77,8 +77,9 @@
     if (!animate || reduced.matches) finishStories();
     copy.querySelector('h2').textContent = objects.find(item => item.id === id)?.title || '';
   }
-  let hovered=null, focused=null, touchSelected=null;
-  const refresh=()=>select(hovered||focused||touchSelected);
+  let hovered=null, focused=null, touchSelected=null, guided=null;
+  const refresh=()=>select(hovered||focused||touchSelected||guided);
+  root.addEventListener('wenjia:preview-object',event=>{guided=objects.some(item=>item.id===event.detail)?event.detail:null;refresh();});
   buttons.forEach(button=>{
     button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=button.dataset.object;refresh();}});
     button.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=null;refresh();}});
@@ -104,7 +105,7 @@
   function sync() {
     const visible=root.classList.contains('is-greeting')&&!root.hidden;
     hero.inert=!visible;
-    if(!visible){hovered=null;focused=null;touchSelected=null;select(null,false);}
+    if(!visible){hovered=null;focused=null;touchSelected=null;guided=null;select(null,false);}
     if(visible){exitAnimation?.cancel();hero.hidden=false;}
     else if(wasVisible&&!reduced.matches&&!root.hidden){
       exitAnimation = content(hero, { entering: false, role: 'ui' });

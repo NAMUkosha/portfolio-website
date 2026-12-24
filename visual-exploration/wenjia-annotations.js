@@ -16,10 +16,8 @@
       this.animations = [];
       this.position = { x: 24, y: 24 };
       this.layers = [svg('svg', { class: 'wa-layer wa-layer--fill', 'aria-hidden': 'true' }), svg('svg', { class: 'wa-layer', 'aria-hidden': 'true' })];
-      this.cursor = document.createElement('div');
-      this.cursor.className = 'wa-cursor';
-      this.cursor.setAttribute('aria-hidden', 'true');
-      this.cursor.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2 2 8 21l4-7 8-3Z"/></svg><span>Wenjia</span>';
+      this.cursor = window.CursorExperience.glyph(true);
+      this.cursor.classList.add('wa-cursor');
       container.append(...this.layers, this.cursor);
       this.clear();
       this.resize = new ResizeObserver(() => { this.clear(); container.dispatchEvent(new Event('wenjia:resize')); });

@@ -5,11 +5,6 @@
   --moncler-muted: #775a42;
 }
 
-#note-reading-content .moncler-case .editorial-opening .case-metadata {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-inline-size: var(--ds-copy-width);
-}
-
 .moncler-period {
   display: block;
   margin-block-start: var(--ds-space-2);
@@ -44,20 +39,10 @@
   border-radius: .16em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  --cx-highlight-color: var(--moncler-beige);
   background: linear-gradient(var(--moncler-beige), var(--moncler-beige)) left center / 100% 100% no-repeat;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .moncler-highlights-ready mark { background-size: 0 100%; }
-  .moncler-highlight-reveal mark {
-    animation: moncler-highlight-sweep 1s var(--ds-ease-out) both;
-  }
-
-  @keyframes moncler-highlight-sweep {
-    from { background-size: 0 100%; }
-    to { background-size: 100% 100%; }
-  }
-}
 
 #note-reading-content .moncler-case .moncler-nda {
   box-sizing: border-box;
@@ -180,10 +165,6 @@
 }
 
 @media (max-width: 760px) {
-  #note-reading-content .moncler-case .editorial-opening .case-metadata {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .moncler-case > section {
     margin-block-start: var(--ds-space-15);
   }

@@ -19,3 +19,6 @@
 .wa-controls { position: absolute; bottom: var(--ds-space-3); left: var(--ds-space-3); right: var(--ds-space-3); display: flex; align-items: center; gap: var(--ds-space-2); z-index: 4; }
 .wa-status { margin-left: auto; color: var(--ds-ink-mid); font-size: var(--ds-type-caption); }
 @media (max-width:700px) { .wa-sample p { font-size: var(--ds-annotation-type-mobile); } }
+
+.wa-cursor.cx-cursor{position:absolute;width:var(--ds-cursor-size);height:var(--ds-cursor-size);--cx-color:var(--ds-cursor-wenjia)}
+.wa-cursor.cx-cursor svg{width:100%;height:100%}

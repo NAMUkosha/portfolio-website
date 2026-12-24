@@ -25,7 +25,7 @@ function monclerMarkup() {
       <p class="case-intro">${monclerProject.description}</p>
       <dl class="case-metadata">
         <div><dt>Role</dt><dd>UI/UX Designer at Digital Creative Asia</dd></div>
-        <div><dt>Team</dt><dd>Four designers, two researchers</dd></div>
+        <div><dt>Team</dt><dd>4 Designers<br>2 Researchers</dd></div>
         <div><dt>Duration</dt><dd>5 months <small class="moncler-period">Second half of 2026</small></dd></div>
       </dl>
     </header>
@@ -108,16 +108,7 @@ function monclerMarkup() {
 function startMonclerHighlights(article) {
   if (!('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio < .5) continue;
-      entry.target.classList.add('moncler-highlight-reveal');
-      observer.unobserve(entry.target);
-    }
-  }, {root: article.closest('#note-reading'), threshold: .5});
-
-  article.classList.add('moncler-highlights-ready');
-  article.querySelectorAll('.case-body:has(mark)').forEach(paragraph => observer.observe(paragraph));
+  const stopHighlights = window.CursorExperience.startHighlights(article, '.case-body mark', article.closest('#note-reading'));
   const reader = article.closest('#note-reading');
   const viewport = article.querySelector('.moncler-block-viewport');
   let blocksFrame = 0;
@@ -140,7 +131,7 @@ function startMonclerHighlights(article) {
   window.addEventListener('resize', resizeBlocks);
   resizeBlocks();
   return () => {
-    observer.disconnect();
+    stopHighlights();
     cancelAnimationFrame(blocksFrame);
     reader.removeEventListener('scroll', queueBlocks);
     window.removeEventListener('resize', resizeBlocks);

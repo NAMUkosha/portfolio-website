@@ -145,15 +145,7 @@ function startRokidVideo(article) {
     }
   }, { threshold: 0.2 });
   observer.observe(video);
-  const highlights = [...article.querySelectorAll('mark')];
-  const highlightObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('rokid-highlight-reveal');
-      highlightObserver.unobserve(entry.target);
-    });
-  }, { root: document.querySelector('#note-reading'), threshold: 0.5 });
-  highlights.forEach(mark => highlightObserver.observe(mark));
+  const stopHighlights = window.CursorExperience.startHighlights(article, 'mark', document.querySelector('#note-reading'));
   const analysis = article.querySelector('.rokid-analysis');
   const analysisObserver = new IntersectionObserver(entries => {
     if (entries[0].isIntersecting) {
@@ -165,7 +157,7 @@ function startRokidVideo(article) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) replay.hidden = false;
   return () => {
     observer.disconnect();
-    highlightObserver.disconnect();
+    stopHighlights();
     analysisObserver.disconnect();
     video.pause();
     video.removeEventListener('ended', ended);

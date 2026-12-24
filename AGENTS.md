@@ -368,3 +368,9 @@
 - 移除跨页文案容器的1.6秒位移、图片绕弧线及错峰延迟。跨页图片从当前位置直接使用目标视图既有弹簧归位；文案统一使用项目切换的350ms轻微向上渐入，父容器仅负责布局。
 - 保留普通Archive连续轮盘、Selected浏览位置恢复及减少动效分支。两入口portfolio-motion资源版本同步88，组件库Project scene及设计规范同步说明。
 - 已检查1440桌面与390手机的双向切换、Selected项目恢复和无横向溢出、脚本错误；JS语法及git diff --check通过。未提交、推送或部署。
+
+## Metadata 统一与 Cursor 接入（2026-12-24）
+- 17 个案例开头统一由 `CaseComponents.metadataFor(id)` 渲染：Role、Team（个人项目省略）、Methods 或 Tools 二选一、Timeline。字段内部用单个 br 换行。保留独立阅读时间、案例正文与交付物；详情页只保留领域标签，首页及 Archive 的标签结构不变。
+- 用户补齐 PomeloX（1 PM / 2 Developers / 1 Designer，Oct 2025 – May 2026）、Unity（2 PM / 1 Product Designer）、Ariel（Designer）、Lexicon（Sep 2023 – Feb 2024）；Lexicon Archive 年份同步 2023–2024。
+- 保留当前已修好的 Cursor 共用实现及首页、案例高亮接入；Livechat/Comment 仍在组件库。静态图片默认不放大，视频自动播放与演示稿分页独立。
+- 两个正式入口与组件库同步共用 Metadata 样式及资源版本。17 项字段生成测试、JS 语法及 git diff --check 通过。当前环境禁止启动本地服务和 Chromium，浏览器工具也超时，因此桌面/手机实际渲染仍需复验。未提交、推送或部署。

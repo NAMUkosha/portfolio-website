@@ -141,14 +141,14 @@
   max-inline-size:var(--ds-copy-width);
   margin-block:var(--ds-space-10) var(--ds-space-12);
 }
-.google-diagram-open {
+.google-diagram-frame, .google-diagram-open {
   display:block;
   width:100%;
   padding:0;
   border:0;
   background:none;
-  cursor:zoom-in;
 }
+.google-diagram-open { cursor:zoom-in; }
 .google-diagram-open:focus-visible {
   outline:var(--ds-focus-ring-action);
   outline-offset:var(--ds-focus-offset);
@@ -201,17 +201,13 @@
 }
 
 .google-highlight {
+  --cx-highlight-color: var(--ds-line-soft);
   color:inherit;
   padding-inline:.1em;
   border-radius:.2em;
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
   background:linear-gradient(var(--ds-line-soft),var(--ds-line-soft)) left center / 100% 100% no-repeat;
-}
-@media (prefers-reduced-motion:no-preference) {
-  .google-highlight-reveal .google-highlight { animation:google-highlight-sweep 1s var(--ds-ease-out) both; }
-  .google-highlight-reveal .google-highlight + .google-highlight { animation-delay:.15s; }
-  @keyframes google-highlight-sweep { from { background-size:0 100%; } to { background-size:100% 100%; } }
 }
 
 @media (max-width:760px) {

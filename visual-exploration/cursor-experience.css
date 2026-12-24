@@ -1,0 +1,38 @@
+.cx-cursor{--cx-color:var(--ds-cursor-visitor);position:fixed;left:0;top:0;width:var(--ds-cursor-size);height:var(--ds-cursor-size);z-index:30;pointer-events:none;filter:drop-shadow(0 1px 1px var(--ds-cursor-shadow));color:var(--cx-color)}
+.cx-cursor--wenjia{--cx-color:var(--ds-cursor-wenjia)}
+.cx-cursor svg{display:block;width:100%;height:100%;overflow:visible}
+.cx-cursor path{fill:currentColor;stroke:var(--ds-cursor-visitor-stroke);stroke-width:var(--ds-cursor-stroke);stroke-linejoin:round}
+.cx-cursor--wenjia path{stroke:var(--ds-cursor-wenjia-stroke)}
+.cx-name{position:absolute;top:var(--ds-cursor-label-offset);left:var(--ds-cursor-label-offset);background:var(--cx-color);color:var(--ds-paper);border-radius:var(--ds-radius-xl);padding:var(--ds-space-1) var(--ds-space-4);font:var(--ds-type-caption)/1 var(--ds-font-sans);white-space:nowrap}
+.cx-home-wave{z-index:80}
+.cx-is-waving::before{animation:cx-wave var(--ds-cursor-wave) ease-in-out 3;transform-origin:74% 88%}
+@keyframes cx-wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(25deg)}75%{transform:rotate(-23deg)}}
+.cx-highlight-host{position:relative}
+.cx-highlight-piece{position:absolute;z-index:0;pointer-events:none}
+.cx-highlight-pending{background-size:0 100%!important}
+.cx-highlight-running{position:relative;z-index:1;background:none!important}
+.cx-highlight-cursor{z-index:1000}
+.cx-library-stage{display:block;overflow:hidden}
+.cx-library-copy{position:absolute;left:var(--ds-space-8);top:var(--ds-space-8);right:var(--ds-space-8);font-size:var(--ds-type-body-s);line-height:var(--ds-leading-body)}
+.cx-library-copy p{max-width:26em}
+.cx-library-copy mark{--cx-highlight-color:var(--ds-google-blue-light);background:var(--cx-highlight-color);color:inherit}
+.cx-library-controls{position:absolute;bottom:var(--ds-space-3);left:var(--ds-space-3);right:var(--ds-space-3);display:flex;gap:var(--ds-space-2);align-items:center;flex-wrap:wrap;z-index:5}
+.cx-library-controls select,.cx-library-controls button{font:var(--ds-type-caption) var(--ds-font-sans);padding:var(--ds-space-2);border:1px solid var(--ds-line);border-radius:var(--ds-radius-sm);background:var(--ds-paper);color:var(--ds-ink)}
+.cx-library-controls button:focus-visible,.cx-library-controls select:focus-visible,.cx-comment-icon:focus-visible{outline:2px solid var(--ds-accent);outline-offset:2px}
+.cx-library-stage .cx-cursor{position:absolute}
+.cx-chat{position:absolute;z-index:4;max-width:min(260px,calc(100% - 20px));padding:var(--ds-space-3);border-radius:var(--ds-radius-xl);background:var(--ds-paper-soft);border:1px solid var(--ds-line-soft);font-size:var(--ds-type-body-s);line-height:var(--ds-leading-body);box-shadow:var(--ds-shadow-soft);transform-origin:top left}
+.cx-comment-icon{position:absolute;z-index:4;display:grid;place-items:center;width:var(--ds-cursor-comment-size);height:var(--ds-cursor-comment-size);border-radius:50%;border:1px solid var(--ds-line);background:var(--ds-paper);font-size:var(--ds-type-lead);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cx-is-waving::before{animation:none}}
+
+@media(hover:hover) and (pointer:fine){body.cx-visitor-active,body.cx-visitor-active *{cursor:none!important}}
+.cx-cursor--visitor{z-index:2147483000}
+.cx-is-hand svg,.cx-is-waving svg{display:none}
+.cx-is-hand::before,.cx-is-waving::before{content:"👋";display:block;font-size:var(--ds-cursor-wave-size);line-height:1}
+.cx-is-hand .cx-name,.cx-is-waving .cx-name{top:var(--ds-cursor-wave-label-top);left:var(--ds-cursor-wave-label-left)}
+body .cx-cursor--visitor{display:none}
+body.cx-visitor-active .cx-cursor--visitor,.cx-library-stage .cx-cursor--visitor{display:block}
+
+.cx-is-pointing svg{animation:cx-point-down 440ms ease-in-out 2}
+@keyframes cx-point-down{0%,100%{transform:translateY(0)}45%{transform:translateY(7px)}}
+#portfolio-motion .scroll-cue .cx-cue-highlight{background:linear-gradient(color-mix(in srgb,var(--ds-cursor-wenjia) 17%,transparent),color-mix(in srgb,var(--ds-cursor-wenjia) 17%,transparent)) left center / 0% 82% no-repeat;color:var(--ds-ink)}
+@media(prefers-reduced-motion:reduce){.cx-is-pointing svg{animation:none}}

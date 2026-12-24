@@ -105,26 +105,27 @@ Cross-view cards now move directly from their current geometry using the existin
 
 ## 协作光标与标记（组件库预览，2026-11-24）
 
-组件库 Motion 分类新增 Corner selection、Ellipse annotation、Highlight swipe、Underline swipe、Wenjia cursor 与 Annotation sequence。采用 Figma 协作光标样式：彩色箭头、白色细描边和同色 Wenjia 标签，无尾迹。四种标记使用独立 SVG 图层，不更改原文内容、颜色或排版；底色划选位于文字下方。About 尚未接入，先在组件库确认样式。
+Cursor 以 `cursor-experience.css/js` 为共用实现，组件库 Cursor 卡可切换访客的圆形/可点击星形，以及 Wenjia 的 default、I-beam、wave，并回放入场、离场、highlight、live chat → comment。两者共用 28px SVG 几何与 .8px 描边，Wenjia 额外使用位于光标右下方、带间距的 name tag。访客电光绿、Wenjia 亮粉，颜色见 `--ds-cursor-*`；I-beam 路径相同。comment icon 使用可替换的子节点，展开容器左边与 icon 左边对齐。项目正文暂不接入 chat/comment。
 
-`wenjia-annotations.css/js` 为可复用实现：`const guide = new WenjiaAnnotations(container); await guide.play(target, 'ellipse');`，类型支持 `box / ellipse / highlight / underline`。容器需相对定位；`clear()` 取消绘制并清除，`destroy()` 释放观察器及图层。当前版本面向不跨行目标。所有颜色、描边、角点、标签尺寸及 travel/draw/hold 节奏由 `--ds-annotation-*` 管理。
+Google、Rokid、Moncler 高亮由 `CursorExperience.startHighlights()` 驱动；各案例底色沿用原值。文字到达阅读窗口下方 1/3 的边界时入队，同一批已触发的高亮共用一个 Wenjia cursor，从目标左侧曲线入场，完成后转回圆形并向右渐隐离场；续移动不重复淡入。跨行依实际文字行框扫入，行间提笔弧线连接；绘制时长按行宽调整，I-beam 与扫入末端同步。下方 1/3 的触发规则暂未重构。快速滚动、页面隐藏、字体/视口变化和减少动效保留完整高亮。首页在开场和问候内容稳定后播放一次 Wenjia 以手掌形态从右侧入场、在个人物件焦点展示区域挥手、预览可见个人物件、划过 Scroll to explore、变为下箭头轻晃两次、沿较长的右侧曲线渐隐离场；访客操作可中断，物件展示使用既有状态接口。
 
-逐个 Replay 或 Play sequence 按需播放，Clear 随时中断；重复播放取消上一轮。离屏、切换标签页及窗口尺寸变化取消预览；减少动效直接展示完成态，不做空间移动。系统原生指针保持。
+`wenjia-annotations.css/js` 的 box/ellipse/underline 注释功能继续保留，但共用新 cursor 形状与 Wenjia 色 token。CSS 与 JS 的时长、颜色、尺寸、描边均读取 `tokens.css`。细节参考附上的原型，组件实现依据本站布局与路由。
 
-All annotation marks, the Wenjia pointer and its name label share `--ds-annotation-pink` (#d72f83), including sequential playback. Highlight fill keeps its existing opacity.
-
-Selection correction: reference public Framer bundle at https://livemulticursor.framer.website/ separates measured text, annotation layers and cursors. Selection expands diagonally from top-left to bottom-right, with constant-size handles; it does not trace the rectangle perimeter. Updated library timing: travel 240ms, general draw 360ms, highlight swipe 220ms, sequence hold 400ms. Content and shared pink remain unchanged.
 
 Abi pilots the case-story layout. Use case-summary for an optional three-part overview and case-chapter for a narrative heading with a sequence of visuals. A text-only chapter can close the case. On narrow screens the text precedes the images. Use case-quote for an attributed quotation, with an optional portrait and role. Live examples appear under Reader in system.html.
 
 Compact case type uses Supporting (14px) for narrative and overview copy, Caption for section labels, Lead for narrative headings and Heading for the project name. The three-part overview uses a rounded glass outer container and a shared translucent copy surface. The opening dedication uses 22px maximum and 14px on mobile. Scene navigation must yield wheel and keyboard input whenever the shared reader is visible, including direct project links.
 
-Project facts use case-facts, a wrapping definition list with compact individual metadata boxes. Include only verified metadata. Abi currently displays project type, dates and design disciplines. Tools, role and team are optional fields. case-overview wraps the TL;DR label and case-summary, with three columns on desktop and stacked groups on mobile. The copy sits directly on the shared outer surface.
+Project opening metadata uses the shared `CaseComponents.metadataFor(project.id)` definition list (`case-metadata`). All 17 projects follow Role → Team (collaborative/client work only) → Methods **or** Tools (exactly one) → Timeline. Personal projects use Self-initiated and omit Team. Roles include the organization for client work. Team roles and methods/tools use compact line breaks, with no blank rows. Timelines use abbreviated months, e.g. May – Dec, 2026 or Sep 2025 – Jan 2026; a single month is Dec 2022. The shared component replaces legacy opening facts without altering body deliverables or reading-time labels. The full-width responsive grid wraps on smaller screens. Case-opening chips describe design disciplines only; Selected and Archive keep their existing tags. The catalogue's Project opening and Project facts cards demonstrate the same layout.
+
+case-overview wraps the TL;DR label and case-summary, with three columns on desktop and stacked groups on mobile. The copy sits directly on the shared outer surface.
 
 The compact case opening pairs a left-aligned Display title with a muted Lead introduction constrained to 34ch. Hero height reads --ds-case-hero-height. Narrative chapters use 120px block padding (64px on mobile) and open whitespace. The summary reuses the shared glass surface, edge, blur and shadow tokens.
 
 Case visuals use a 4:3 case-visual-frame with contain sizing and a Caption below, sharing the media column edges. Text-only closing sections stay in the left narrative column. Abi reading time is calculated from summary and narrative words at 200 words per minute, rounded up.
 
-Google case text highlights use inline `mark` elements. Their backgrounds sweep in as the paragraph comes into view. Reduced motion uses the completed highlight.
+Google case text highlights use inline `mark` elements. The shared I-beam and overlay animate their existing grey background as the text comes into view; reduced motion uses the completed highlight.
 
 React Bits Pro reference for a React and shadcn project with the Starter registry configured: `npx shadcn@latest add @reactbits-starter/blur-highlight-tw` and `<BlurHighlight />`. [Blur Highlight documentation](https://pro.reactbits.dev/docs/components/blur-highlight)
+
+纯图片默认采用静态展示，不绑定点击放大；仅经明确确认的单张图片通过 opt-in 放大按钮启用。演示稿分页、左右滑动、原图展开区及视频可见区域自动播放保持独立。

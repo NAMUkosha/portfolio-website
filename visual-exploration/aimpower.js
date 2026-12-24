@@ -56,7 +56,7 @@ function aimSidebarState(expanded) {
 
 function aimpowerMarkup() {
   const image = (file, alt, width, height, eager = false) => `<img src="assets/aimpower/${file}" alt="${alt}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-  const media = (markup, alt, caption = '') => `<figure class="aim-figure"><button type="button" class="aim-image-open" data-aim-image aria-label="Enlarge: ${alt}">${markup}</button>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  const media = (markup, alt, caption = '', zoom = false) => `<figure class="aim-figure">${zoom ? `<button type="button" class="aim-image-frame aim-image-open" data-aim-image aria-label="Enlarge: ${alt}">${markup}</button>` : `<div class="aim-image-frame">${markup}</div>`}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   const shot = (page, name, alt, caption = '') => {
     const asset = aimpowerAssets.find(item => item.page === `378:${page}` && item.variable === name);
     return media(image(`process/${asset.display}`, alt, asset.width, asset.height), alt, caption);

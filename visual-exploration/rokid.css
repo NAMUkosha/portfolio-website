@@ -220,6 +220,7 @@
   border-radius: .15em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  --cx-highlight-color: var(--rokid-wash);
   background: linear-gradient(var(--rokid-wash), var(--rokid-wash)) left center / 100% 100% no-repeat;
 }
 
@@ -302,11 +303,6 @@
 }
 #note-reading-content .rokid-reflection-points li + li { margin-block-start: var(--ds-space-6); }
 @media (prefers-reduced-motion: no-preference) {
-  #note-reading-content .rokid-case mark { background-size: 0 100%; }
-  #note-reading-content .rokid-case mark.rokid-highlight-reveal {
-    animation: rokid-highlight-sweep 1s var(--ds-ease-out) both;
-  }
-  @keyframes rokid-highlight-sweep { to { background-size: 100% 100%; } }
   .rokid-method-art i { transform: scale(.2); opacity: 0; }
   .rokid-analysis-play .rokid-method-art i {
     animation: rokid-method-reveal .6s var(--ds-ease-out) both;
