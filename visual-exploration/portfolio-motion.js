@@ -1,6 +1,6 @@
 (() => {
 const realDocument=window.document;
-const root=realDocument.createElement('section');root.id='portfolio-motion';root.setAttribute('aria-label','Selected work and archive');root.innerHTML="<main><div class=\"intro\" aria-live=\"polite\"><h1 id=\"home-title\"></h1><p id=\"home-description\"></p><p id=\"home-detail\"></p><div id=\"motion-logos\"></div></div><div class=\"archive-copy\" aria-live=\"polite\"><h2 id=\"title\"></h2><p id=\"description\"></p><div id=\"archive-keywords\"></div></div><div id=\"pm-orbit\"><div id=\"cards\" aria-label=\"Projects\"></div></div><button id=\"more\" aria-label=\"View more work in Archive\" hidden><span>More work</span></button><aside aria-label=\"Archive projects\" inert><div class=\"motion-year-filter\"><button id=\"motion-year\" type=\"button\" class=\"ui-btn ui-btn--secondary\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"motion-year-options\"><span>All years</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></button><div id=\"motion-year-options\" role=\"listbox\" aria-label=\"Filter archive by year\" hidden></div></div><div id=\"index\"></div></aside></main>\n";const hint=realDocument.createElement('button');hint.className='scroll-cue';hint.setAttribute('aria-label','Scroll down to selected projects');hint.innerHTML='<span>Scroll to explore</span>';hint.onclick=()=>choose(0);root.append(hint);realDocument.body.append(root);realDocument.body.classList.add('motion-live');
+const root=realDocument.createElement('section');root.hidden=location.hash==='#about';root.inert=location.hash.startsWith('#project/');root.id='portfolio-motion';root.setAttribute('aria-label','Selected work and archive');root.innerHTML="<main><div class=\"intro\" aria-live=\"polite\"><h1 id=\"home-title\"></h1><p id=\"home-description\"></p><p id=\"home-detail\"></p><div id=\"motion-logos\"></div></div><div class=\"archive-copy\" aria-live=\"polite\"><h2 id=\"title\"></h2><p id=\"description\"></p><div id=\"archive-keywords\"></div></div><div id=\"pm-orbit\"><div id=\"cards\" aria-label=\"Projects\"></div></div><button id=\"more\" aria-label=\"View more work in Archive\" hidden><span>More work</span></button><aside aria-label=\"Archive projects\" inert><div class=\"motion-year-filter\"><button id=\"motion-year\" type=\"button\" class=\"ui-btn ui-btn--secondary\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-controls=\"motion-year-options\"><span>All years</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\"/></svg></button><div id=\"motion-year-options\" role=\"listbox\" aria-label=\"Filter archive by year\" hidden></div></div><div id=\"index\"></div></aside></main>\n";const hint=realDocument.createElement('button');hint.className='scroll-cue';hint.setAttribute('aria-label','Scroll down to selected projects');hint.innerHTML='<span>Scroll to explore</span>';hint.onclick=()=>choose(0);root.append(hint);realDocument.body.append(root);realDocument.body.classList.add('motion-live');
 const document={createElement:t=>realDocument.createElement(t),querySelector:s=>root.querySelector(s),querySelectorAll:s=>root.querySelectorAll(s),body:root,documentElement:realDocument.documentElement};
 const orbit = document.querySelector('#pm-orbit');
 orbit.insertAdjacentHTML('afterend', `
@@ -26,6 +26,26 @@ const { reduced, content, springs } = WenjiaMotion;
 const mobileLayout=()=>matchMedia('(max-width:700px)').matches;
 let mode='home',active=-1,frame=0,flight=false,positions=[],wheelTotal=0,lastWheel=0,drag=null,copyAnimation=[];
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+// Keep offscreen carousel images out of the network queue. Size metadata
+// preserves the wheel geometry before the first image has decoded.
+function coverImage(src,alt){
+ const [url,w,h]=mediaVariants.cover[src]||[src,0,0];
+ return `<img data-cover-src="${url}" data-cover-original="${src}" ${w&&h?`width="${w}" height="${h}"`:''} alt="${alt}" draggable="false" decoding="async">`;
+}
+function loadCardMedia(i,priority='low'){
+ const card=cards[i];if(!card)return;
+ const selector=mode==='archive'?'img[data-cover-src]':'.motion-primary img[data-cover-src], .google-cover-compact[data-cover-src]';
+ for(const img of card.querySelectorAll(selector)){
+  if(img.hasAttribute('src')){
+   if(priority==='high'&&img.fetchPriority!=='high')img.fetchPriority='high';
+   continue;
+  }
+  img.fetchPriority=priority;
+  img.addEventListener('error',()=>{if(img.dataset.coverOriginal&&img.getAttribute('src')!==img.dataset.coverOriginal)img.src=img.dataset.coverOriginal;},{once:true});
+  img.src=img.dataset.coverSrc;
+ }
+ if(i===googleIndex&&priority==='high'&&!googleSpread.hasAttribute('data'))googleSpread.data=googleSpread.dataset.coverSrc;
+}
 const cards=data.map((d,i)=>{
  const card=document.createElement(d.id==='google'?'div':'button');card.className='card motion-card';
  const open=d.id==='google'?document.createElement('button'):card;
@@ -36,11 +56,11 @@ const cards=data.map((d,i)=>{
   card.append(open);
   card.insertAdjacentHTML('beforeend',googleCoverMarkup());
  }else{
-  card.innerHTML=`<img src="${d.private?'assets/nda-cases/new-'+d.id+'-cover.png':d.cover}"  alt="${d.title}" draggable="false">`;
+  card.innerHTML=coverImage(d.private?'assets/nda-cases/new-'+d.id+'-cover.png':d.cover,d.title);
   const extras=d.id==='pomelox'?[['assets/pomelox/checkin.png',''],['assets/pomelox/profile.png','']]:d.id==='unity'?[['assets/nda-cases/new-unity-model.png','unity-model']]:d.back?[[d.back,'']]:[];
   const front=card.querySelector(':scope > img');front.classList.add('motion-cover');
   const primary=document.createElement('span');primary.className='stack-photo motion-layer motion-primary';front.before(primary);primary.append(front);
-  extras.forEach(([src],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=`<img src="${src}"  alt="${d.title} — detail ${j+1}" draggable="false">`;card.prepend(layer);});
+  extras.forEach(([src],j)=>{const layer=document.createElement('span');layer.className='stack-photo motion-layer motion-extra';layer.dataset.layer=j;layer.innerHTML=coverImage(src,`${d.title} — detail ${j+1}`);card.prepend(layer);});
   card.classList.toggle('motion-triple',extras.length===2);card.classList.toggle('motion-pair',extras.length===1);
  }
  card.dataset.projectId=d.id;
@@ -55,8 +75,8 @@ let googleScene='', googleCoverTimer;
 function googleCoverMarkup(){
  const assets='assets/google/cover/';
  return `<span class="google-cover-art" aria-hidden="true">
-  <img class="google-cover-compact" src="${assets}compact.svg" alt="" draggable="false">
-  <object class="google-cover-spread" data="${assets}spread.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+  <img class="google-cover-compact" data-cover-src="${assets}compact.svg" alt="" draggable="false">
+  <object class="google-cover-spread" data-cover-src="${assets}spread.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
  </span><button type="button" class="google-cover-toggle" aria-label="Expand 8 Emerging Trends" aria-expanded="false" tabindex="-1">
   <span class="google-cover-copy" aria-hidden="true">
    <strong>8</strong><span>Emerging<br>Trends</span>
@@ -153,7 +173,7 @@ function targets(cursor=null){
   const {width:cw,center:centerX}=archiveLane;
   const diff=ids.indexOf(i)-(cursor??ids.indexOf(active)),radius=h*.85,theta=clamp(diff,-2,2)*.44;
   // Place neighboring image bounds 40% beyond the viewport; interpolate along the arc.
-  const previewScale=cw/300*.60,image=cards[i].querySelector('.motion-cover'),ratio=image?.naturalWidth/image?.naturalHeight||1;
+  const previewScale=cw/300*.60,image=cards[i].querySelector('.motion-cover'),ratio=image?.naturalWidth/image?.naturalHeight||Number(image?.getAttribute('width'))/Number(image?.getAttribute('height'))||1;
   const imageHeight=i===googleIndex?109.25:Math.min(309.6,300/ratio);
   const imageWidth=i===googleIndex?121.575:imageHeight*ratio,tilt=5*Math.PI/180;
   const previewHeight=(imageHeight*Math.cos(tilt)+imageWidth*Math.sin(tilt))*previewScale;
@@ -163,6 +183,10 @@ function targets(cursor=null){
  });
 }
 function draw(){
+ if(!root.hidden&&!root.inert){
+  if(active>=0)loadCardMedia(active,'high');
+  positions.forEach((p,i)=>{if(p.o>.025&&i!==active)loadCardMedia(i,active<0?'auto':'low');});
+ }
  const ids=available(),cursor=archiveCursor??ids.indexOf(active);
  cards.forEach((c,i)=>{const p=positions[i];c.style.transform=`translate(${(p.x-150).toFixed(3)}px,${(p.y-180).toFixed(3)}px) rotate(${p.r.toFixed(3)}deg) scale(${p.s.toFixed(5)})`;c.style.opacity=p.o;c.style.zIndex=String(100-Math.round(Math.abs(mode==='archive'?ids.indexOf(i)-cursor:i-active)*10));});
  if(mode==='archive')paintIndex(cursor);
@@ -184,6 +208,12 @@ function paintIndex(cursor){
  buttons.forEach((el,i)=>{const distance=Math.abs(ids.indexOf(i)-cursor);el.toggleAttribute('data-centered',distance<.55);});
 }
 function update(animateText=false){
+ if(!root.hidden&&!root.inert){
+  if(active>=0)loadCardMedia(active,'high');
+  const list=available(),center=list.indexOf(active);
+  const neighbors=active<0?list.slice(0,3):list.slice(Math.max(0,center-1),center+2);
+  neighbors.forEach(i=>{if(i!==active)loadCardMedia(i,active<0?'auto':'low');});
+ }
  const copy=document.querySelector(mode==='home'?'.intro':'.archive-copy');
  const moveCopy=animateText&&!reduced.matches;
  if(moveCopy&&!root.classList.contains('is-greeting')){
@@ -417,7 +447,7 @@ renderEditorialHome=()=>{window.homeCollectionController?.destroy();refreshCover
 renderArchive=()=>refreshCovers();
 const originalShowPage=showPage;showPage=dest=>{originalShowPage(dest);root.hidden=!['home','archive'].includes(dest);if(!root.hidden){if(mode!==dest){flight=false;setMode(dest);}else{update();}}else syncGoogleCover();};
 const originalOpenReading=openReading;openReading=id=>{originalOpenReading(id);root.inert=!realDocument.querySelector('#note-reading').hidden;syncGoogleCover();};
-const originalCloseNote=closeNote;closeNote=(...args)=>{root.inert=false;originalCloseNote(...args);syncGoogleCover();};
+const originalCloseNote=closeNote;closeNote=(...args)=>{const wasOpen=!realDocument.querySelector('#note-reading').hidden;root.inert=false;originalCloseNote(...args);syncGoogleCover();if(wasOpen&&!root.hidden)update();};
 realDocument.addEventListener('click',e=>{
  const link=e.target.closest?.('a[href="#home"],a[href="#archive"]');
  if(link?.classList.contains('identity')){

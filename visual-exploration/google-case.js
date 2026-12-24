@@ -154,7 +154,7 @@ function startGoogleRetrospective(article) {
   if (button && dialog) {
     const source = button.querySelector('img'), enlarged = dialog.querySelector('img');
     button.addEventListener('click', () => {
-      enlarged.src = source.src;
+      enlarged.src = source.dataset.fullSrc || source.src;
       enlarged.alt = source.alt;
       dialog.showModal();
     });

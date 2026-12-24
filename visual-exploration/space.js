@@ -276,7 +276,25 @@ function openReading(id){
  returnFocus=document.activeElement;readerOrigin=page;readingProjectId=id;
  const reader=$('#note-reading');reader.setAttribute('aria-label',p.title);
  const content=$('#note-reading-content');
- content.innerHTML=projectMarkup(p);
+ // A template is inert: browsers cannot start downloading the original
+ // images before loading and display-size attributes are set.
+ const template=document.createElement('template');
+ template.innerHTML=projectMarkup(p);
+ const images=[...template.content.querySelectorAll('img[src]')];
+ images.forEach((img,index)=>{
+  const src=img.getAttribute('src'),variant=mediaVariants.detail[src];
+  if(variant&&variant[0]!==src){
+   img.dataset.fullSrc=src;
+   img.src=variant[0];
+   if(!img.hasAttribute('width')&&!img.hasAttribute('height')){img.width=variant[1];img.height=variant[2];}
+   img.addEventListener('error',()=>{img.src=src;},{once:true});
+  }
+  img.decoding='async';
+  if(index!==0&&img.getAttribute('fetchpriority')!=='high')img.loading='lazy';
+ });
+ // Videos already start via their visibility observers; avoid eager metadata requests.
+ template.content.querySelectorAll('video').forEach(video=>{video.preload='none';});
+ content.replaceChildren(template.content);
  if(id==='aimpower')reader.setAttribute('aria-label',content.querySelector('h1').textContent);
  addCaseKeywords(content.firstElementChild,p);
  addSelectedCaseSummary(content.firstElementChild,id);

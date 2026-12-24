@@ -312,7 +312,7 @@ function startAimpowerInteractions() {
     const trigger = event.target.closest('[data-aim-image]');
     if (!trigger) return;
     const source = trigger.querySelector('img');
-    image.src = source.currentSrc || source.src;
+    image.src = source.dataset.fullSrc || source.currentSrc || source.src;
     image.alt = source.alt;
     dialog.showModal();
   });

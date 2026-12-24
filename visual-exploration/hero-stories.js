@@ -9,7 +9,7 @@
     {id:'puzzle', name:'Puzzle', title:'Occupational hazard: asking why.'},
     {id:'knitting', name:'Knitting', title:'One stitch at a time.'},
     {id:'controller', name:'Indie games', title:'Ask me about indie games.'}
-  ].map(item => ({...item, image:`assets/personal-objects/${item.id}.png`}));
+  ].map(item => ({...item, image:mediaVariants.hero[`assets/personal-objects/${item.id}.png`]?.[0]||`assets/personal-objects/${item.id}.png`}));
   // Tight visible bounds; retain original PNGs and crop their transparent margins in CSS.
   const bounds = {'hair-tie':[1536,1024,380,184,744,622],'coffee-tea':[1774,887,377,233,918,449],puzzle:[1536,1024,388,193,744,603],knitting:[1774,887,400,174,1056,547],controller:[1536,1024,238,156,1055,742]};
   const inline = id => {
