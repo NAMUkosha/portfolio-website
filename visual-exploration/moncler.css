@@ -5,33 +5,7 @@
   --moncler-muted: #775a42;
 }
 
-.moncler-period {
-  display: block;
-  margin-block-start: var(--ds-space-2);
-  color: var(--ds-text-secondary);
-  font-size: var(--ds-type-caption);
-}
-
-.moncler-case > section {
-  margin-block-start: var(--ds-space-17);
-}
-
-.moncler-case > #moncler-about {
-  margin-block-start: var(--ds-space-8);
-}
-
-.moncler-case > section h2 {
-  margin-block: 0 var(--ds-space-8);
-}
-
-.moncler-case .case-body {
-  margin-block: 0;
-  max-inline-size: var(--ds-copy-width);
-}
-
-.moncler-case .case-body + .case-body {
-  margin-block-start: var(--ds-space-8);
-}
+.moncler-case { --case-media-surface: var(--moncler-surface); }
 
 .moncler-case mark {
   color: inherit;
@@ -43,53 +17,6 @@
   background: linear-gradient(var(--moncler-beige), var(--moncler-beige)) left center / 100% 100% no-repeat;
 }
 
-
-#note-reading-content .moncler-case .moncler-nda {
-  box-sizing: border-box;
-  margin-block-start: var(--ds-space-13);
-  padding: var(--ds-space-13);
-  border-radius: var(--ds-radius-lg);
-  background: var(--moncler-surface);
-}
-
-#note-reading-content .moncler-case .moncler-nda .case-section-label {
-  color: var(--moncler-muted);
-}
-
-#note-reading-content .moncler-case .moncler-nda h2,
-#note-reading-content .moncler-case .moncler-nda .case-body {
-  color: var(--moncler-ink);
-}
-
-.moncler-case .case-reflection > div {
-  margin-block-start: var(--ds-space-12);
-}
-
-.moncler-case .case-reflection > div + div {
-  margin-block-start: var(--ds-space-14);
-}
-
-.moncler-case .case-reflection h3 {
-  margin-block: 0 var(--ds-space-6);
-}
-
-#note-reading-content .moncler-case .moncler-deliverables {
-  margin-block-start: var(--ds-space-13);
-  max-inline-size: var(--ds-copy-width);
-}
-
-.moncler-case .moncler-editorial,
-.moncler-visuals {
-  margin-block-start: var(--ds-space-12);
-}
-
-.moncler-editorial img,
-.moncler-visuals img,
-.moncler-placeholder {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 .moncler-block-viewport {
   width: var(--moncler-reader-width, 100%);
@@ -112,17 +39,24 @@
   height: auto;
 }
 
-.moncler-shopping-detail { margin: var(--ds-space-12) 0 0; }
-.moncler-shopping-detail img { display: block; width: 100%; height: auto; }
-
 @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
   .moncler-block-viewport.is-scroll-reveal {
+    position: relative;
     height: 58svh;
   }
 
+  /* The extended rail gives sticky positioning room above and below the
+     aperture. overflow:clip on the aperture masks the pinned image row
+     without establishing another scrolling container. */
+  .is-scroll-reveal .moncler-block-rail {
+    position: absolute;
+    inset: -100vh 0 -200vh;
+  }
+
   .is-scroll-reveal .moncler-block-stage {
+    position: sticky;
+    top: var(--moncler-stage-top, 38svh);
     padding-block: 0;
-    transform: translateY(var(--moncler-block-offset, 0px));
   }
 }
 
@@ -138,53 +72,13 @@
   text-underline-offset: .2em;
 }
 
-.moncler-visuals {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, var(--ds-dialog-width)));
-  justify-content: center;
-  gap: var(--ds-space-12);
-  padding: var(--ds-space-12);
-  background: var(--moncler-surface);
-  border-radius: var(--ds-radius-lg);
-}
-
-.moncler-visuals figure {
-  min-inline-size: 0;
-}
-
-.moncler-visuals img,
-.moncler-placeholder {
-  background: var(--ds-paper);
-  border-radius: var(--ds-radius-sm);
-}
-
 .moncler-placeholder {
   aspect-ratio: 375 / 650;
   box-sizing: border-box;
   border: 1px dashed var(--ds-line-strong);
 }
 
-@media (max-width: 760px) {
-  .moncler-case > section {
-    margin-block-start: var(--ds-space-15);
-  }
-
-  #note-reading-content .moncler-case .moncler-nda {
-    padding: var(--ds-space-9);
-  }
-
-  .moncler-visuals {
-    padding: var(--ds-space-8);
-    gap: var(--ds-space-8);
-  }
-}
-
 @media (max-width: 520px) {
-  .moncler-visuals {
-    grid-template-columns: minmax(0, var(--ds-dialog-width));
-    gap: var(--ds-space-12);
-  }
-
   .moncler-editorial > img {
     aspect-ratio: 4 / 3;
     object-fit: cover;

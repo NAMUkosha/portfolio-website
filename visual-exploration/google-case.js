@@ -75,7 +75,7 @@ function mountTrendGlass(plot,buttons,reader,signal,reduce){
 }
 
 function googleRetrospectiveMarkup() {
-  return `<article class="case-story google-retrospective">
+  return `<article class="case-story case-template google-retrospective">
     <figure class="editorial-cover google-banner">
       <img src="assets/google/gradient-cover.png" width="2880" height="642" alt="">
     </figure>
@@ -88,39 +88,40 @@ function googleRetrospectiveMarkup() {
         <div><dt>Team</dt><dd>Wenjia Shi, Quang Mai, Annie Xu, Rex Gu, and Aishwarya Khubchandani</dd></div>
       </dl>
     </header>
-    <section class="case-nda" id="google-context" data-project-index="Context">
-      <div class="google-nda-copy">
-        <p class="case-section-label">Thanks for visiting</p>
-        <h2 class="case-section-heading">This project is under NDA</h2>
-        <p class="case-body">Our Cornell MPS team partnered with GCBP IX throughout the project to explore how changes in technology and workforce expectations could shape everyday work. We mapped eight emerging trends, then used interviews and stakeholder discussions to explore what those trends could mean for teams in practice.</p>
-        <p class="case-body"><mark class="google-highlight">My main contributions were shaping the framework for our trend research and moderating employee interviews.</mark></p>
-      </div>
+    <section class="case-context" id="google-context" data-project-index="Context">
+      ${CaseComponents.sectionHeading("Context", "Exploring how the future of work is changing")}
+      <p class="case-body">Our Cornell MPS team partnered with GCBP IX throughout the project to explore how changes in technology and workforce expectations could shape everyday work. We mapped eight emerging trends, then used interviews and stakeholder discussions to explore what those trends could mean for teams in practice.</p>
+      ${CaseComponents.contribution('<mark class="google-highlight">My main contributions were shaping the framework for our trend research and moderating employee interviews.</mark>')}
+      <figure class="google-team case-media-image">
+        <img src="assets/google/cornell-team.png" width="1270" height="832" loading="lazy" decoding="async" alt="The Cornell Future of Work team and mentor Katie in a video meeting">
+        <figcaption class="case-caption">Meet the Cornell team, and our mentor Katie.</figcaption>
+      </figure>
+    </section>
+    ${CaseComponents.ndaMarkup("The project materials remain internal to Google.")}
+    <section id="google-research" data-project-index="Research Approach">
+      ${CaseComponents.sectionHeading("Research", "Research Approach")}
       <dl class="case-metrics">
         <div data-tone="blue"><dt>Articles and reports reviewed</dt><dd>50+</dd></div>
         <div data-tone="red"><dt>Emerging trends identified</dt><dd>8</dd></div>
         <div data-tone="amber"><dt>Employee interviews</dt><dd>6</dd></div>
         <div data-tone="green"><dt>Stakeholder review and voting sessions</dt><dd>2</dd></div>
       </dl>
-      <figure class="google-team">
-        <img src="assets/google/cornell-team.png" width="1270" height="832" loading="lazy" decoding="async" alt="The Cornell Future of Work team and mentor Katie in a video meeting">
-        <figcaption class="case-caption">Meet the Cornell team, and our mentor Katie.</figcaption>
-      </figure>
-    </section>
-    <section id="google-research" data-project-index="Research Approach">
-      <h2 class="case-section-heading">Research Approach</h2>
       <div class="google-process">
         <p class="case-body">The Triple Diamond traces how we moved from trend research to interviews, then used what we learned to develop and review design concepts.</p>
-        <figure class="google-diagram">
+        <figure class="google-diagram case-media-image">
           <div class="google-diagram-frame">
             <img src="assets/google/triple-diamond.png" width="3382" height="1055" loading="lazy" decoding="async"
               alt="Three rounds of divergence and convergence: desk research and horizon scanning to trend clustering; an industry deep dive to scenario and How Might We synthesis; a design sprint to feasibility review.">
           </div>
         </figure>
-        <p class="case-body">We presented our findings and design directions to the wider GCBP IX UX team. The presentation was well received and sparked an active discussion. The project materials remained internal to Google.</p>
       </div>
     </section>
+    <section id="google-outcome" data-project-index="Outcome">
+      ${CaseComponents.sectionHeading("Outcome", "Presenting our findings to GCBP IX")}
+      <p class="case-body">We presented our findings and design directions to the wider GCBP IX UX team. The presentation was well received and sparked an active discussion.</p>
+    </section>
     <section id="google-reflection" class="case-reflection" data-project-index="Reflection">
-      <h2 class="case-section-heading">Reflection</h2>
+      ${CaseComponents.sectionHeading("Looking Back", "Reflection")}
       <div>
         <h3>We kept coming back to AI</h3>
         <p class="case-body">My earlier research on lifestyle trends took me in all sorts of directions. In this project on how work is changing inside large organizations, <mark class="google-highlight">AI came up in our very first discussion, and we came back to it again in the conversation after our final presentation</mark>. I found myself watching how people reacted when AI came up. Their expressions and the mood in the room were part of what made those conversations so interesting to me.</p>

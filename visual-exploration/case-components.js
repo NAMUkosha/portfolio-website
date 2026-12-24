@@ -50,12 +50,57 @@ const CaseComponents = (() => {
     return list;
   }
 
-  function ndaNotice(copy, heading = 'Thanks for stopping by!') {
-    const notice = make('aside', 'case-nda');
-    notice.setAttribute('aria-label', 'Confidentiality notice');
-    notice.append(make('h2', 'case-section-heading', heading), make('p', 'case-body', copy));
-    return notice;
+  const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  // Shared case template primitives. Chapters keep their own media and narrative content.
+  function sectionHeading(eyebrow, title) {
+    return `<p class="case-section-label">${escapeText(eyebrow)}</p><h2 class="case-section-heading">${escapeText(title)}</h2>`;
   }
+
+  function contribution(copy) {
+    return `<div class="case-contribution"><h3>My Contribution</h3><p class="case-body">${copy}</p></div>`;
+  }
+
+  function ndaMarkup(copy) {
+    const detail = escapeText(copy);
+    return `<aside class="case-nda case-nda--compact" aria-label="Confidentiality notice"><span>Thanks for visiting! This project is under NDA.</span><button class="case-nda-help" type="button" aria-label="Confidentiality details: ${detail}" aria-expanded="false">?</button><span class="case-nda-tip" aria-hidden="true">${detail}</span></aside>`;
+  }
+
+  function ndaNotice(copy) {
+    const template = document.createElement('template');
+    template.innerHTML = ndaMarkup(copy);
+    return template.content.firstElementChild;
+  }
+
+  // The tooltip works for mouse, keyboard and touch, including dynamically mounted cases.
+  document.addEventListener('click', event => {
+    const active = event.target.closest('.case-nda-help');
+    for (const button of document.querySelectorAll('.case-nda-help[aria-expanded="true"]')) {
+      if (button !== active) button.setAttribute('aria-expanded', 'false');
+    }
+    if (active) {
+      active.setAttribute('aria-expanded', String(active.getAttribute('aria-expanded') !== 'true'));
+      active.classList.remove('case-nda-dismissed');
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = [...document.querySelectorAll('.case-nda-help[aria-expanded="true"], .case-nda-help:hover, .case-nda-help:focus-visible')]
+      .filter(button => !button.classList.contains('case-nda-dismissed'));
+    if (!open.length) return;
+    for (const button of open) {
+      button.setAttribute('aria-expanded', 'false');
+      button.classList.add('case-nda-dismissed');
+    }
+    event.stopPropagation();
+    event.preventDefault();
+  }, true);
+  for (const type of ['pointerover', 'focusin']) document.addEventListener(type, event => {
+    event.target.closest('.case-nda-help')?.classList.remove('case-nda-dismissed');
+  });
 
   function headingText(heading) {
     const copy = heading.cloneNode(true);
@@ -155,7 +200,7 @@ const CaseComponents = (() => {
       const category = section.dataset.projectIndex || '';
       const label = heading.previousElementSibling;
       const indexUsesEyebrow = label?.matches('.case-section-label') && label.textContent.trim() === category;
-      if (section.hasAttribute('data-project-index') && category !== 'Overview' && !indexUsesEyebrow) {
+      if (section.hasAttribute('data-project-index') && category !== 'Overview' && !indexUsesEyebrow && !section.matches('.case-context,.case-reflection')) {
         section.dataset.projectIndex = headingText(heading);
       }
       if (label?.matches('.small,.case-label,.compact-meta,[class$="-kicker"],.ultra-rule > span')) {
@@ -192,5 +237,5 @@ const CaseComponents = (() => {
     }
   });
 
-  return { ndaNotice, prepare, headingText, metadataFor };
+  return { ndaNotice, ndaMarkup, sectionHeading, contribution, prepare, headingText, metadataFor };
 })();

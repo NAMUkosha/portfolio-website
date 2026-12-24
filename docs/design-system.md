@@ -39,7 +39,7 @@ The opening's focus choreography, object personalities and project orbit springs
 
 ## Case study framework
 
-`case-components.js` applies shared roles to the current project templates in the reader. `case-story.css` supplies the layout and type. The templates own which visual appears first, the published metadata fields, and the order of sections.
+`case-components.js` applies shared roles to the current project templates in the reader. `case-story.css` supplies the layout and type. New and migrated cases use the shared `case-template` contract. Project templates own their narrative and visuals, not the common section hierarchy or spacing. Moncler and Google are the first migrated cases; legacy cases will be migrated progressively.
 
 | Pattern | Current implementation |
 | --- | --- |
@@ -51,12 +51,15 @@ The opening's focus choreography, object personalities and project orbit springs
 | User quote | Reuse `.case-quote` with a `blockquote` and attributable credit. |
 | Image annotation | Keep the existing annotations within their visual, with a semantic `figcaption.case-caption` for the explanation. The caption can state that a design is redacted, data is anonymized, or values are simulated when that treatment has been verified. |
 | Impact metrics | Use a definition list with `.case-metadata` for a few verified values. Include the source or period in the adjoining caption when relevant. |
-| Reflection and next steps | Use an optional `section.case-reflection`, a `.case-section-label` where the existing content has one, an `h2.case-section-heading`, and paragraphs or groups with `h3` headings. A `.case-ending` paragraph can carry an optional closing line. |
+| Reflection and next steps | Use a required final `section.case-reflection`, optional Looking Back eyebrow, fixed Reflection H2, and up to three verified reflections with H3 subheadings. Missing copy in legacy cases is a migration task, never invented. |
 | Reimagining | Use a regular `.case-chapter` with its own existing media and copy. |
-| NDA notice | Use `CaseComponents.ndaNotice(copy, heading)` inside the article. The notice uses the same heading and body type as the case. State which material is withheld and describe adaptations only when verified. |
+| NDA notice | Use `CaseComponents.ndaMarkup(copy)` (or DOM equivalent `ndaNotice(copy)`) after Context and My Contribution, before Main Story. A single-line neutral notice and circular question-mark control reveal project-specific verified details on hover, keyboard focus or tap. |
+| Context and My Contribution | Required Context eyebrow + narrative H2; use `CaseComponents.sectionHeading("Context", title)`. Put `CaseComponents.contribution(copy)` (H3) inside Context, without a separate chapter index entry. |
+| Main story and outcome | Required main chapters use topic eyebrow + meaningful H2. Optional deliverables/outcome follows main story; use verified evidence only. |
+| Media | Use `case-media` with `case-media--pair` or `case-media--stack` for grouped visuals, and `case-media-image` for standalone figures. Spacing and rounding use shared tokens; project surfaces can override `--case-media-surface`. Plain images remain static; videos retain autoplay. |
 | Index and progress | Chapter buttons use headings and existing anchors in the reader. The control uses the shared icon size and hit area. The progress line tracks the reader's scroll position. |
 
-Every project opening uses one subtitle and a reading-time row. Existing durations are preserved. Other durations estimate 220 words per minute, rounded up. The shared article grid supports a contained cover above the text or a visual below it. Use the metadata grid for role and ownership. Keyword chips are neutral. Project accents identify topical section labels and NDA headings. Metadata, notices and summary panels align with the article grid. Chapters use spacing between sections. Google and Unity display their adapted case material and complete decks alongside the NDA notice. The opening uses the existing display, caption, body and spacing tokens. `--ds-weight-bold` adds the 700-weight title and `--ds-case-metadata-column` sets the minimum desktop column width. Shared control durations and pressed colors are inherited.
+Every project opening uses one subtitle and a reading-time row. Existing durations are preserved. Other durations estimate 220 words per minute, rounded up. The shared article grid supports a contained cover above the text or a visual below it. Use the metadata grid for role and ownership. Keyword chips are neutral and appear above the project title. Project accents identify topical section labels; NDA is a neutral shared disclosure. Moncler uses the dark warm beige-brown of its own palette (#775a42) for text accents against white, while retaining light beige media and highlight surfaces. Metadata, notices and summary panels align with the article grid. Chapters use spacing between sections. Google and Unity display their adapted case material and complete decks alongside the NDA notice. The opening uses the existing display, caption, body and spacing tokens. `--ds-weight-bold` adds the 700-weight title and `--ds-case-metadata-column` sets the minimum desktop column width. Shared control durations and pressed colors are inherited.
 
 ## 首页与共享组件更新（revision 85）
 
@@ -107,7 +110,7 @@ Cross-view cards now move directly from their current geometry using the existin
 
 Cursor 以 `cursor-experience.css/js` 为共用实现，组件库 Cursor 卡可切换访客的圆形/可点击星形，以及 Wenjia 的 default、I-beam、wave，并回放入场、离场、highlight、live chat → comment。两者共用 28px SVG 几何与 .8px 描边，Wenjia 额外使用位于光标右下方、带间距的 name tag。访客电光绿、Wenjia 亮粉，颜色见 `--ds-cursor-*`；I-beam 路径相同。comment icon 使用可替换的子节点，展开容器左边与 icon 左边对齐。项目正文暂不接入 chat/comment。
 
-Google、Rokid、Moncler 高亮由 `CursorExperience.startHighlights()` 驱动；各案例底色沿用原值。文字到达阅读窗口下方 1/3 的边界时入队，同一批已触发的高亮共用一个 Wenjia cursor，从目标左侧曲线入场，完成后转回圆形并向右渐隐离场；续移动不重复淡入。跨行依实际文字行框扫入，行间提笔弧线连接；绘制时长按行宽调整，I-beam 与扫入末端同步。下方 1/3 的触发规则暂未重构。高亮期间滚动不再强制结束划线；cursor 与扫入进度绑定阅读内容坐标，快速滚动、跨行及反向滚动时仍跟随原文字，移出视口后自然不可见。字体/视口变化和减少动效仍保留完整高亮。首页在开场和问候内容稳定后播放一次 Wenjia 以手掌形态从右侧入场、在个人物件焦点展示区域挥手、预览可见个人物件、划过 Scroll to explore、变为下箭头轻晃两次、沿较长的右侧曲线渐隐离场；访客在物件上的悬停、点击和聚焦不取消演出；引导物件预览优先于访客状态，释放后恢复访客当前选择。离开首页或滚动等明确导航操作仍可中断，物件展示使用既有状态接口。
+Google、Rokid、Moncler 高亮由 `CursorExperience.startHighlights()` 驱动；各案例底色沿用原值。文字到达阅读窗口下方 1/3 的边界时入队，同一批已触发的高亮共用一个 Wenjia cursor，从目标左侧曲线入场，完成后转回圆形并向右渐隐离场；续移动不重复淡入。跨行依实际文字行框扫入，行间提笔弧线连接；绘制时长按行宽调整，I-beam 与扫入末端同步。常规触发线仍为阅读窗口的 2/3 高度；位于文末、无法滚过此线的高亮在完整进入视口时触发，避免永久停留在 pending 状态。高亮期间滚动不再强制结束划线；cursor 与扫入进度绑定阅读内容坐标，快速滚动、跨行及反向滚动时仍跟随原文字，移出视口后自然不可见。字体/视口变化和减少动效仍保留完整高亮。首页在开场和问候内容稳定后播放一次 Wenjia 以手掌形态从右侧入场、在个人物件焦点展示区域挥手、预览可见个人物件、划过 Scroll to explore、变为下箭头轻晃两次、沿较长的右侧曲线渐隐离场；访客在物件上的悬停、点击和聚焦不取消演出；引导物件预览优先于访客状态，释放后恢复访客当前选择。离开首页或滚动等明确导航操作仍可中断，物件展示使用既有状态接口。
 
 `wenjia-annotations.css/js` 的 box/ellipse/underline 注释功能继续保留，但共用新 cursor 形状与 Wenjia 色 token。CSS 与 JS 的时长、颜色、尺寸、描边均读取 `tokens.css`。细节参考附上的原型，组件实现依据本站布局与路由。
 
@@ -129,3 +132,9 @@ Google case text highlights use inline `mark` elements. The shared I-beam and ov
 React Bits Pro reference for a React and shadcn project with the Starter registry configured: `npx shadcn@latest add @reactbits-starter/blur-highlight-tw` and `<BlurHighlight />`. [Blur Highlight documentation](https://pro.reactbits.dev/docs/components/blur-highlight)
 
 纯图片默认采用静态展示，不绑定点击放大；仅经明确确认的单张图片通过 opt-in 放大按钮启用。演示稿分页、左右滑动、原图展开区及视频可见区域自动播放保持独立。
+
+### Case study migration order
+
+Required sequence: Project opening (Tags above Title, Description, Metadata, existing cover placement) → Context (including My Contribution) → optional NDA → Main Story → optional Deliverables / Outcome → Reflection. Preserve existing project-specific covers, visualizations, highlight text and cursor behavior; missing cover assets can be reviewed during migration. Moncler and Google use the new shared template. Other cases retain their current narrative until their content is reviewed.
+
+Moncler Product Discovery retains its aperture reveal. On desktop the row is pinned with native sticky positioning inside a clipped extended rail; there are no per-scroll JS transforms. Mobile and reduced-motion views retain the static grid.

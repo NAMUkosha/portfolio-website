@@ -1224,3 +1224,13 @@ ul, ol { padding: 0; list-style: none; }
 .d-flip-card{width:120px;max-height:200px}.d-flip-card .interest-back{padding:var(--ds-space-4);gap:var(--ds-space-2)}.d-flip-card .interest-back strong,.d-flip-card .interest-back span{font-size:var(--ds-type-caption)}
 
 .d-selected-controls { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-2); font-size: var(--ds-type-caption); }
+
+/* Keep the actual media component visible within the catalogue's fixed-height specimen. */
+[data-id="case-media"] .c-stage .case-media {
+  margin:0; padding:var(--ds-space-8); gap:var(--ds-space-8);
+}
+[data-id="case-media"] .c-stage .case-media img {
+  width:auto; max-width:100%; max-height:150px; object-fit:contain; margin-inline:auto;
+}
+[data-id="case-context"] .c-stage { height:auto; min-height:300px; }
+[data-id="case-context"] .case-contribution { margin-block-start:var(--ds-space-8); }

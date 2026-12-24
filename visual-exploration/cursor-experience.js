@@ -203,11 +203,16 @@
     function scan() {
       if(signal.aborted)return;
       const viewport=reader.getBoundingClientRect(),trigger=viewport.top+viewport.height*(2/3);
+      const remaining=Math.max(0,reader.scrollHeight-reader.clientHeight-reader.scrollTop);
+      const visibleBottom=viewport.top+reader.clientHeight;
       marks.forEach(mark=>{
         if(mark===activeMark||played.has(mark)||queued.has(mark))return;
         const box=mark.getBoundingClientRect();
         if(box.bottom<=viewport.top){complete(mark);return;}
-        if(box.top<=trigger && box.bottom>viewport.top)queued.add(mark);
+        // Near the article end a mark may never reach the usual trigger line.
+        // Once fully visible, let it play rather than keeping it pending forever.
+        const endOfArticle=box.top-remaining>trigger && box.bottom<=visibleBottom;
+        if(box.top<=trigger || endOfArticle)queued.add(mark);
       });
       run();
     }

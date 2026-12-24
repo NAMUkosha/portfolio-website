@@ -130,17 +130,8 @@
   letter-spacing:-.015em;
 }
 
-.google-retrospective > section + section { margin-block-start:var(--ds-space-16); }
-.google-retrospective :is(.case-metrics,.case-body) { max-inline-size:var(--ds-copy-width); }
-.google-retrospective .case-body + .case-body { margin-block-start:var(--ds-space-10); }
-.google-retrospective h2 { margin-block:0 var(--ds-space-8); }
-.google-retrospective :is(.google-process,#google-reflection > div) { margin-block-start:var(--ds-space-12); }
-.google-retrospective #google-reflection > div + div { margin-block-start:var(--ds-space-14); }
-.google-retrospective :is(.google-process,#google-reflection) h3 { margin-block:0 var(--ds-space-6); }
-.google-retrospective .google-diagram {
-  max-inline-size:var(--ds-copy-width);
-  margin-block:var(--ds-space-10) var(--ds-space-12);
-}
+.google-retrospective .case-metrics { max-inline-size:var(--ds-copy-width); }
+.google-retrospective .google-process { margin-block-start:var(--ds-space-12); }
 .google-diagram-frame, .google-diagram-open {
   display:block;
   width:100%;
@@ -161,21 +152,9 @@
 #note-reading-content > .google-banner.editorial-cover { width:100%; }
 #note-reading-content > .google-banner img { max-height:none; }
 
-#note-reading-content .google-retrospective .case-nda {
-  display:grid;
-  grid-template-columns:minmax(0, 1.8fr) minmax(0, 1fr);
-  gap:var(--ds-space-14);
-  align-items:start;
-  padding-block:var(--ds-space-13) 0;
-}
-.google-nda-copy { min-width:0; }
 .google-retrospective .google-team {
-  grid-column:1 / -1;
   width:min(100%,calc(var(--ds-copy-width) - var(--ds-space-16)));
-  margin:0;
 }
-.google-team img { display:block; width:100%; height:auto; }
-.google-retrospective #google-research { margin-block-start:var(--ds-space-16); }
 .google-retrospective .case-metrics {
   width:100%;
   gap:var(--ds-space-4);
@@ -211,10 +190,5 @@
 }
 
 @media (max-width:760px) {
-  #note-reading-content .google-retrospective .case-nda {
-    grid-template-columns:minmax(0,1fr);
-    gap:var(--ds-space-10);
-    padding-block-start:var(--ds-space-8);
-  }
   .google-retrospective .google-diagram { inline-size:100%; }
 }

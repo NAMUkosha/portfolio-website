@@ -15,11 +15,11 @@ function monclerMarkup() {
     </figure>`;
   const placeholder = (caption) => `
     <figure>
-      <div class="moncler-placeholder" aria-hidden="true"></div>
+      <div class="moncler-placeholder case-media-placeholder" aria-hidden="true"></div>
       <figcaption>${caption} · Image pending</figcaption>
     </figure>`;
 
-  return `<article class="case-story moncler-case">
+  return `<article class="case-story case-template moncler-case">
     <header id="moncler-overview" data-project-index="Overview">
       <h1>${monclerProject.title}</h1>
       <p class="case-intro">${monclerProject.description}</p>
@@ -29,38 +29,32 @@ function monclerMarkup() {
         <div><dt>Duration</dt><dd>5 months <small class="moncler-period">Second half of 2026</small></dd></div>
       </dl>
     </header>
-    <section id="moncler-about" data-project-index="About the Project">
-      <h2>About the Project</h2>
+    <section class="case-context" id="moncler-about" data-project-index="Context">
+      ${CaseComponents.sectionHeading("Context", "One brand, multiple digital shopping channels")}
       <p class="case-body">Founded in the French Alps in 1952, Moncler brings its mountain-sports heritage to luxury fashion. In China, customers shop across Moncler’s .cn website, its WeChat and JD Mini Programs, and its Tmall flagship store.</p>
       <p class="case-body">Through workshops with Moncler’s global and regional teams, our agency <mark>identified ways to improve the shopping experience across these channels.</mark></p>
-      <figure class="moncler-editorial">
+      ${CaseComponents.contribution("I joined during the design phase to design interfaces and build prototypes. I prepared the handover documentation and worked with the development agency on design QA.")}
+      <figure class="moncler-editorial case-media-image">
         <img src="assets/moncler/grenoble-editorial.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Models wearing Moncler Grenoble stand on snow mounds in a nighttime Aspen runway show">
         <figcaption><a href="https://www.gqjapan.jp/article/20260202-moncler-grenoble-2026-fall-winter-news" target="_blank" rel="noopener noreferrer">Moncler Grenoble Fall/Winter 2026, Aspen · GQ Japan</a></figcaption>
       </figure>
     </section>
-    <section id="moncler-contribution" data-project-index="My Contribution">
-      <h2>My Contribution</h2>
-      <p class="case-body">I joined during the design phase to design interfaces and build prototypes. I prepared the handover documentation and worked with the development agency on design QA.</p>
-    </section>
-    <aside class="case-nda moncler-nda" aria-labelledby="moncler-nda-heading">
-      <p class="case-section-label">Thanks for visiting</p>
-      <h2 id="moncler-nda-heading" class="case-section-heading">This project is covered by an NDA</h2>
-      <p class="case-body">Research materials and business data have been redacted or anonymized.</p>
-    </aside>
+    ${CaseComponents.ndaMarkup("Research materials and business data have been redacted or anonymized.")}
 
     <section class="moncler-feature" id="moncler-membership" data-project-index="A Shorter Path to Membership">
-      <h2>A Shorter Path to Membership</h2>
+      ${CaseComponents.sectionHeading("Membership", "A Shorter Path to Membership")}
       <p class="case-body">We combined several Moncler Peaks registration pages into one form so customers could sign up in fewer steps. The revised flow accommodates platform-specific requirements and promotional campaigns, including gift-with-purchase offers.</p>
-      <div class="moncler-visuals">
+      <div class="case-media case-media--pair">
         ${figure('membership-form', 375, 610, 'Top of the Tmall registration form with the campaign benefit above the form fields', 'Tmall · Consolidated registration form')}
         ${figure('membership-benefit', 375, 610, 'An explanation of how members qualify for the Tmall lucky draw', 'Tmall · Membership campaign details')}
       </div>
     </section>
     <section class="moncler-feature" id="moncler-product-blocks" data-project-index="Refreshing Interactive Product Blocks">
-      <h2>Refreshing Interactive Product Blocks</h2>
+      ${CaseComponents.sectionHeading("Product discovery", "Refreshing Interactive Product Blocks")}
       <p class="case-body">We redesigned existing modules to align with Moncler’s design system and introduced new ways to explore collections. Shoppers could discover product details and shop the pieces featured in editorial imagery.</p>
       <div class="moncler-block-viewport" aria-label="Interactive product block designs">
-        <div class="moncler-block-stage">
+        <div class="moncler-block-rail">
+          <div class="moncler-block-stage">
           <img src="assets/moncler/interactive-1.png" width="726" height="1404" loading="lazy" alt="Interactive product block design 1">
           <img src="assets/moncler/interactive-2.png" width="750" height="1766" loading="lazy" alt="Interactive product block design 2">
           <img src="assets/moncler/interactive-3.png" width="726" height="2192" loading="lazy" alt="Interactive product block design 3">
@@ -68,27 +62,31 @@ function monclerMarkup() {
           <img src="assets/moncler/interactive-5.png" width="726" height="1574" loading="lazy" alt="Interactive product block design 5">
           <img src="assets/moncler/interactive-6.png" width="726" height="1608" loading="lazy" alt="Interactive product block design 6">
           </div>
+        </div>
       </div>
     </section>
     <section class="moncler-feature" id="moncler-shopping" data-project-index="Shopping Details">
-      <h2>Shopping Details</h2>
+      ${CaseComponents.sectionHeading("Product information", "Shopping Details")}
       <p class="case-body">Smaller changes made it easier to find a piece in search, see it as part of a styled look, or check fit information before choosing a size.</p>
-      <figure class="moncler-shopping-detail"><img src="assets/moncler/shopping-details-mobile.png" width="5088" height="2944" loading="lazy" alt="JD product sizing, Moncler search and shopping recommendations shown together"></figure>
-      <figure class="moncler-shopping-detail"><img src="assets/moncler/shopping-details-fit.png" width="5186" height="3442" loading="lazy" alt="Moncler product page with model reference and size selection"></figure>
+      <div class="case-media case-media--stack">
+        <figure><img src="assets/moncler/shopping-details-mobile.png" width="5088" height="2944" loading="lazy" alt="JD product sizing, Moncler search and shopping recommendations shown together"></figure>
+        <figure><img src="assets/moncler/shopping-details-fit.png" width="5186" height="3442" loading="lazy" alt="Moncler product page with model reference and size selection"></figure>
+      </div>
     </section>
     <section class="moncler-feature" id="moncler-gifting" data-project-index="Making Digital Gifting More Personal">
-      <h2>Making Digital Gifting More Personal</h2>
+      ${CaseComponents.sectionHeading("Digital gifting", "Making Digital Gifting More Personal")}
       <p class="case-body">We expanded the digital gift card experience so customers could choose a theme and write a personal message. The design supported seasonal campaigns and made gift cards easy to share, giving recipients a way to discover Moncler.</p>
-      <div class="moncler-visuals">
+      <div class="case-media case-media--pair">
         ${figure('gift-card', 375, 650, 'Controls for choosing a gift card theme and adding a personal message', 'Personalize a digital gift card')}
         ${placeholder('Recipient preview')}
       </div>
     </section>
-    <dl class="case-metadata moncler-deliverables">
-      <div><dt>Project Deliverables</dt><dd>Research insights, design proposal, Figma designs, and developer handover documentation</dd></div>
-    </dl>
+    <section id="moncler-deliverables" data-project-index="Deliverables">
+      ${CaseComponents.sectionHeading("Outcome", "Project Deliverables")}
+      <p class="case-body">Research insights, design proposal, Figma designs, and developer handover documentation.</p>
+    </section>
     <section id="moncler-reflection" class="case-reflection" data-project-index="Reflection">
-      <h2>Reflection</h2>
+      ${CaseComponents.sectionHeading("Looking Back", "Reflection")}
       <div>
         <h3>Learning the design language first</h3>
         <p class="case-body">This was my first agency project. Learning Moncler’s design system early helped me make more confident decisions about which patterns to carry forward and where to adapt them.</p>
@@ -111,29 +109,21 @@ function startMonclerHighlights(article) {
   const stopHighlights = window.CursorExperience.startHighlights(article, '.case-body mark', article.closest('#note-reading'));
   const reader = article.closest('#note-reading');
   const viewport = article.querySelector('.moncler-block-viewport');
-  let blocksFrame = 0;
-  const positionBlocks = () => {
-    blocksFrame = 0;
-    const readerBounds = reader.getBoundingClientRect();
-    const apertureTop = viewport.getBoundingClientRect().top - readerBounds.top;
-    const rowTop = reader.clientHeight * .38;
-    viewport.style.setProperty('--moncler-block-offset', `${rowTop - apertureTop}px`);
-  };
-  const queueBlocks = () => {
-    if (!blocksFrame) blocksFrame = requestAnimationFrame(positionBlocks);
-  };
+  // Native sticky positioning keeps the image row in the compositor's scroll
+  // coordinate space. Only size changes need JS; scroll events no longer move it.
   const resizeBlocks = () => {
     viewport.style.setProperty('--moncler-reader-width', `${reader.clientWidth}px`);
-    queueBlocks();
+    const paddingTop = parseFloat(getComputedStyle(reader).paddingTop) || 0;
+    viewport.style.setProperty('--moncler-stage-top', `${reader.clientHeight * .38 - paddingTop}px`);
   };
+  const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resizeBlocks) : null;
+  resize?.observe(reader);
   viewport.classList.add('is-scroll-reveal');
-  reader.addEventListener('scroll', queueBlocks, {passive: true});
   window.addEventListener('resize', resizeBlocks);
   resizeBlocks();
   return () => {
     stopHighlights();
-    cancelAnimationFrame(blocksFrame);
-    reader.removeEventListener('scroll', queueBlocks);
+    resize?.disconnect();
     window.removeEventListener('resize', resizeBlocks);
   };
 }
