@@ -53,15 +53,17 @@
   // Each move has its own continuous cubic path. Only entry/exit changes opacity.
   function travel(node, start, end, duration, signal, options = {}) {
     if(typeof options==='boolean')options={exit:options};
+    const source=typeof start==='function'?start:()=>start;
     const target=typeof end==='function'?end:()=>end;
-    const first=target(), distance=Math.hypot(first.x-start.x,first.y-start.y);
+    const first=target(), initial=source(), distance=Math.hypot(first.x-initial.x,first.y-initial.y);
+    const apply=pos=>{move(node,pos.x,pos.y);options.onPosition?.(pos);};
     const entering=options.enter ?? !node._cxTravelled, exiting=!!options.exit;
     const initialOpacity=entering?0:parseFloat(node.style.opacity||'1');
     // Entrance and departure use the full cinematic token; short in-scene moves stay responsive.
     const time=options.fixedDuration||entering||exiting?duration:Math.min(duration,Math.max(190,170+distance*1.45));
     node._cxTravelled=true;
     if(signal?.aborted)return Promise.resolve(false);
-    if(reduced.matches||time<=0){move(node,first.x,first.y);options.onProgress?.(1);node.style.opacity=exiting?'0':'1';return Promise.resolve(true);}
+    if(reduced.matches||time<=0){apply(first);options.onProgress?.(1);node.style.opacity=exiting?'0':'1';return Promise.resolve(true);}
     return new Promise(resolve=>{
       let frame=0,done=false;
       const started=performance.now();
@@ -71,12 +73,12 @@
       const tick=now=>{
         if(signal?.aborted||!node.isConnected){finish(false);return;}
         const t=clamp((now-started)/time,0,1),p=smooth(t);
-        const pos=point(start,target(),p,options.bend??1);
-        move(node,pos.x,pos.y);options.onProgress?.(p);
+        const pos=point(source(),target(),p,options.bend??1);
+        apply(pos);options.onProgress?.(p);
         node.style.opacity=String(exiting?initialOpacity*(1-smooth(clamp((t-.23)/.77,0,1))):initialOpacity+(1-initialOpacity)*smooth(clamp(t/.76,0,1)));
         if(t<1)frame=requestAnimationFrame(tick);else finish(true);
       };
-      move(node,start.x,start.y);node.style.opacity=String(initialOpacity);frame=requestAnimationFrame(tick);
+      apply(initial);node.style.opacity=String(initialOpacity);frame=requestAnimationFrame(tick);
     });
   }
   const entryPoint=(target,width=innerWidth)=>({
@@ -94,11 +96,26 @@
     const played = new Set(), queued = new Set();
     if(!reduced.matches)marks.forEach(mark=>mark.classList.add('cx-highlight-pending'));
     const controller = new AbortController(), {signal} = controller;
-    let cursor = null, busy = false, currentFinish = null, lastEnd = null;
-    let lastScroll = reader.scrollTop, raf = 0;
+    let cursor = null, busy = false, currentFinish = null, activeMark = null, lastAnchor = null;
+    let raf = 0;
     const center = rect => ({x:rect.left-14,y:rect.top+rect.height/2-14});
-    const stopCursor = () => {cursor?.remove();cursor=null;lastEnd=null;};
-    const visible = rect => rect.bottom > reader.getBoundingClientRect().top && rect.top < reader.getBoundingClientRect().bottom;
+    // Store each cursor position in the reader's scrollable coordinate space.
+    // A scroll can move the whole stroke without changing its progress.
+    const toContent = pos => {
+      const bounds=reader.getBoundingClientRect();
+      return {x:pos.x-bounds.left+reader.scrollLeft,y:pos.y-bounds.top+reader.scrollTop};
+    };
+    const toViewport = pos => {
+      const bounds=reader.getBoundingClientRect();
+      return {x:pos.x+bounds.left-reader.scrollLeft,y:pos.y+bounds.top-reader.scrollTop};
+    };
+    const remember = pos => {lastAnchor=toContent(pos);};
+    const place = (actor,pos) => {move(actor,pos.x,pos.y);remember(pos);};
+    const syncCursor = () => {
+      if(!cursor||!lastAnchor)return;
+      const pos=toViewport(lastAnchor);move(cursor,pos.x,pos.y);
+    };
+    const stopCursor = () => {cursor?.remove();cursor=null;lastAnchor=null;};
     const complete = mark => {played.add(mark);queued.delete(mark);mark.classList.remove('cx-highlight-running','cx-highlight-pending');};
     async function draw(mark) {
       if (signal.aborted || reduced.matches || !mark.isConnected) {complete(mark);return;}
@@ -111,7 +128,11 @@
       }
       const actor=cursor;
       shape(actor,'default');
-      const arrived=await travel(actor,fresh?entryPoint(start):lastEnd||start,()=>center(rects()[0]||first),ms(fresh?'highlight-enter':'highlight-travel',actor),signal,{enter:fresh});
+      const sourceAnchor=fresh?toContent(entryPoint(start)):lastAnchor||toContent(start);
+      const fallbackAnchor=toContent(start);
+      const arrived=await travel(actor,()=>toViewport(sourceAnchor),()=>{
+        const box=rects()[0];return box?center(box):toViewport(fallbackAnchor);
+      },ms(fresh?'highlight-enter':'highlight-travel',actor),signal,{enter:fresh,onPosition:remember});
       if(!arrived||signal.aborted){complete(mark);return;}
       shape(actor,'beam');
       const parent=mark.parentElement,origin=parent.getBoundingClientRect(),boxes=rects();
@@ -135,13 +156,13 @@
           if(phase==='lift'){
             const prev=live[line-1],from={x:prev.right-14,y:prev.top+prev.height/2-14},to=center(box);
             const t=clamp((now-begin)/clamp(140+Math.hypot(to.x-from.x,to.y-from.y)*.62,170,380),0,1);
-            const pos=point(from,to,smooth(t),-.65);move(actor,pos.x,pos.y);lastEnd=pos;
+            const pos=point(from,to,smooth(t),-.65);place(actor,pos);
             if(t>=1){phase='draw';begin=now;shape(actor,'beam');}
           }else{
             const t=clamp((now-begin)/duration(box),0,1),progress=smooth(t);
             pieces[line].style.clipPath=`inset(0 ${100*(1-progress)}% 0 0)`;
             const pos={x:box.left+box.width*progress-14,y:box.top+box.height/2-14};
-            move(actor,pos.x,pos.y);lastEnd=pos;
+            place(actor,pos);
             if(t>=1){
               if(line===pieces.length-1){finish();return;}
               line++;phase='lift';begin=now;shape(actor,'default');
@@ -153,7 +174,7 @@
       });
       if(!signal.aborted&&cursor===actor){
         const end=rects().at(-1);
-        if(end){lastEnd={x:end.right-14,y:end.top+end.height/2-14};move(actor,lastEnd.x,lastEnd.y);}
+        if(end)place(actor,{x:end.right-14,y:end.top+end.height/2-14});
       }
     }
     async function run() {
@@ -162,15 +183,18 @@
       while(queued.size && !signal.aborted){
         const mark=marks.find(item=>queued.has(item));queued.delete(mark);
         if(!mark || played.has(mark))continue;
+        activeMark=mark;
         await draw(mark);
+        activeMark=null;
         if(signal.aborted)break;
         await sleep(Math.min(ms('hold',article),200),signal);
       }
       if(signal.aborted){busy=false;return;}
       if(cursor){
-        const actor=cursor,from=lastEnd||{x:innerWidth/2,y:innerHeight/2};
+        const actor=cursor,fromAnchor=lastAnchor||toContent({x:innerWidth/2,y:innerHeight/2});
+        const destinationAnchor=toContent(exitPoint(toViewport(fromAnchor)));
         shape(actor,'default');
-        await travel(actor,from,exitPoint(from),ms('exit',actor),signal,{exit:true,bend:-.8});
+        await travel(actor,()=>toViewport(fromAnchor),()=>toViewport(destinationAnchor),ms('exit',actor),signal,{exit:true,bend:-.8,onPosition:remember});
         if(cursor===actor)stopCursor();
       }
       busy=false;
@@ -180,7 +204,7 @@
       if(signal.aborted)return;
       const viewport=reader.getBoundingClientRect(),trigger=viewport.top+viewport.height*(2/3);
       marks.forEach(mark=>{
-        if(played.has(mark)||queued.has(mark))return;
+        if(mark===activeMark||played.has(mark)||queued.has(mark))return;
         const box=mark.getBoundingClientRect();
         if(box.bottom<=viewport.top){complete(mark);return;}
         if(box.top<=trigger && box.bottom>viewport.top)queued.add(mark);
@@ -188,14 +212,10 @@
       run();
     }
     const onScroll=()=>{
-      const delta=Math.abs(reader.scrollTop-lastScroll);lastScroll=reader.scrollTop;
-      if(delta>180)currentFinish?.();
+      // Keep the actor attached to the running stroke, including between lines
+      // and during its hold/entry/exit. Do not finish a mark on fast scroll.
+      syncCursor();
       cancelAnimationFrame(raf);raf=requestAnimationFrame(scan);
-      if(!busy && cursor && lastEnd){
-        const last=[...played].at(-1)?.getClientRects();
-        const box=last?.[last.length-1];
-        if(box){lastEnd={x:box.right-14,y:box.top+box.height/2-14};move(cursor,lastEnd.x,lastEnd.y);cursor.style.opacity=visible(box)?'1':'0';}
-      }
     };
     const onResize=()=>{currentFinish?.();scan();};
     const onReduced=()=>{if(reduced.matches){marks.forEach(complete);currentFinish?.();stopCursor();}};
@@ -253,8 +273,11 @@
       const hero=root.querySelector('.personal-hero'),title=hero?.querySelector('h1');
       if(!valid(title))return stop();
       started=true;
-      ['wheel','pointerdown','touchstart','keydown','hashchange','resize'].forEach(name=>window.addEventListener(name,stop,{once:true,passive:true,signal}));
-      hero.addEventListener('pointerover',event=>{if(event.target.closest('.hero-object'))stop();},{signal});
+      ['wheel','hashchange','resize'].forEach(name=>window.addEventListener(name,stop,{once:true,passive:true,signal}));
+      // Object interactions never cancel Wenjia's guided preview. Explicit
+      // navigation, scrolling away or interaction elsewhere still can.
+      const interrupt=event=>{if(!event.target.closest?.('.hero-object'))stop();};
+      ['pointerdown','touchstart','keydown'].forEach(name=>window.addEventListener(name,interrupt,{passive:true,signal}));
       // The focus exhibition has real layout bounds even before a personal object is selected.
       const focus=hero.querySelector('.hero-display');
       const greeting=valid(focus)?position(focus):{

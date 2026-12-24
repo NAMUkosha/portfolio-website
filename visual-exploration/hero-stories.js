@@ -78,7 +78,8 @@
     copy.querySelector('h2').textContent = objects.find(item => item.id === id)?.title || '';
   }
   let hovered=null, focused=null, touchSelected=null, guided=null;
-  const refresh=()=>select(hovered||focused||touchSelected||guided);
+  // The scripted preview owns the exhibition until Wenjia releases it.
+  const refresh=()=>select(guided||hovered||focused||touchSelected);
   root.addEventListener('wenjia:preview-object',event=>{guided=objects.some(item=>item.id===event.detail)?event.detail:null;refresh();});
   buttons.forEach(button=>{
     button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=button.dataset.object;refresh();}});

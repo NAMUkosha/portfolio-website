@@ -107,7 +107,7 @@ Cross-view cards now move directly from their current geometry using the existin
 
 Cursor 以 `cursor-experience.css/js` 为共用实现，组件库 Cursor 卡可切换访客的圆形/可点击星形，以及 Wenjia 的 default、I-beam、wave，并回放入场、离场、highlight、live chat → comment。两者共用 28px SVG 几何与 .8px 描边，Wenjia 额外使用位于光标右下方、带间距的 name tag。访客电光绿、Wenjia 亮粉，颜色见 `--ds-cursor-*`；I-beam 路径相同。comment icon 使用可替换的子节点，展开容器左边与 icon 左边对齐。项目正文暂不接入 chat/comment。
 
-Google、Rokid、Moncler 高亮由 `CursorExperience.startHighlights()` 驱动；各案例底色沿用原值。文字到达阅读窗口下方 1/3 的边界时入队，同一批已触发的高亮共用一个 Wenjia cursor，从目标左侧曲线入场，完成后转回圆形并向右渐隐离场；续移动不重复淡入。跨行依实际文字行框扫入，行间提笔弧线连接；绘制时长按行宽调整，I-beam 与扫入末端同步。下方 1/3 的触发规则暂未重构。快速滚动、页面隐藏、字体/视口变化和减少动效保留完整高亮。首页在开场和问候内容稳定后播放一次 Wenjia 以手掌形态从右侧入场、在个人物件焦点展示区域挥手、预览可见个人物件、划过 Scroll to explore、变为下箭头轻晃两次、沿较长的右侧曲线渐隐离场；访客操作可中断，物件展示使用既有状态接口。
+Google、Rokid、Moncler 高亮由 `CursorExperience.startHighlights()` 驱动；各案例底色沿用原值。文字到达阅读窗口下方 1/3 的边界时入队，同一批已触发的高亮共用一个 Wenjia cursor，从目标左侧曲线入场，完成后转回圆形并向右渐隐离场；续移动不重复淡入。跨行依实际文字行框扫入，行间提笔弧线连接；绘制时长按行宽调整，I-beam 与扫入末端同步。下方 1/3 的触发规则暂未重构。高亮期间滚动不再强制结束划线；cursor 与扫入进度绑定阅读内容坐标，快速滚动、跨行及反向滚动时仍跟随原文字，移出视口后自然不可见。字体/视口变化和减少动效仍保留完整高亮。首页在开场和问候内容稳定后播放一次 Wenjia 以手掌形态从右侧入场、在个人物件焦点展示区域挥手、预览可见个人物件、划过 Scroll to explore、变为下箭头轻晃两次、沿较长的右侧曲线渐隐离场；访客在物件上的悬停、点击和聚焦不取消演出；引导物件预览优先于访客状态，释放后恢复访客当前选择。离开首页或滚动等明确导航操作仍可中断，物件展示使用既有状态接口。
 
 `wenjia-annotations.css/js` 的 box/ellipse/underline 注释功能继续保留，但共用新 cursor 形状与 Wenjia 色 token。CSS 与 JS 的时长、颜色、尺寸、描边均读取 `tokens.css`。细节参考附上的原型，组件实现依据本站布局与路由。
 

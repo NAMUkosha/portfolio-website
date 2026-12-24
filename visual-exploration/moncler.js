@@ -31,8 +31,8 @@ function monclerMarkup() {
     </header>
     <section id="moncler-about" data-project-index="About the Project">
       <h2>About the Project</h2>
-      <p class="case-body">Founded in the French Alps in 1952, Moncler brings its mountain-sports heritage to luxury fashion. In China, customers shop across <mark>Moncler’s .cn website, its WeChat and JD Mini Programs, and its Tmall flagship store</mark>.</p>
-      <p class="case-body">Through workshops with Moncler’s global and regional teams, our agency identified ways to improve the shopping experience across these channels.</p>
+      <p class="case-body">Founded in the French Alps in 1952, Moncler brings its mountain-sports heritage to luxury fashion. In China, customers shop across Moncler’s .cn website, its WeChat and JD Mini Programs, and its Tmall flagship store.</p>
+      <p class="case-body">Through workshops with Moncler’s global and regional teams, our agency <mark>identified ways to improve the shopping experience across these channels.</mark></p>
       <figure class="moncler-editorial">
         <img src="assets/moncler/grenoble-editorial.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Models wearing Moncler Grenoble stand on snow mounds in a nighttime Aspen runway show">
         <figcaption><a href="https://www.gqjapan.jp/article/20260202-moncler-grenoble-2026-fall-winter-news" target="_blank" rel="noopener noreferrer">Moncler Grenoble Fall/Winter 2026, Aspen · GQ Japan</a></figcaption>
@@ -40,7 +40,7 @@ function monclerMarkup() {
     </section>
     <section id="moncler-contribution" data-project-index="My Contribution">
       <h2>My Contribution</h2>
-      <p class="case-body">I joined during the design phase to <mark>design interfaces and build prototypes</mark>. I prepared the handover documentation and worked with the development agency on design QA.</p>
+      <p class="case-body">I joined during the design phase to design interfaces and build prototypes. I prepared the handover documentation and worked with the development agency on design QA.</p>
     </section>
     <aside class="case-nda moncler-nda" aria-labelledby="moncler-nda-heading">
       <p class="case-section-label">Thanks for visiting</p>
@@ -50,7 +50,7 @@ function monclerMarkup() {
 
     <section class="moncler-feature" id="moncler-membership" data-project-index="A Shorter Path to Membership">
       <h2>A Shorter Path to Membership</h2>
-      <p class="case-body">We <mark>combined several Moncler Peaks registration pages into one form</mark> so customers could sign up in fewer steps. The revised flow accommodates platform-specific requirements and promotional campaigns, including gift-with-purchase offers.</p>
+      <p class="case-body">We combined several Moncler Peaks registration pages into one form so customers could sign up in fewer steps. The revised flow accommodates platform-specific requirements and promotional campaigns, including gift-with-purchase offers.</p>
       <div class="moncler-visuals">
         ${figure('membership-form', 375, 610, 'Top of the Tmall registration form with the campaign benefit above the form fields', 'Tmall · Consolidated registration form')}
         ${figure('membership-benefit', 375, 610, 'An explanation of how members qualify for the Tmall lucky draw', 'Tmall · Membership campaign details')}
@@ -58,7 +58,7 @@ function monclerMarkup() {
     </section>
     <section class="moncler-feature" id="moncler-product-blocks" data-project-index="Refreshing Interactive Product Blocks">
       <h2>Refreshing Interactive Product Blocks</h2>
-      <p class="case-body">We redesigned existing modules to align with Moncler’s design system and introduced new ways to explore collections. Shoppers could discover product details and <mark>shop the pieces featured in editorial imagery</mark>.</p>
+      <p class="case-body">We redesigned existing modules to align with Moncler’s design system and introduced new ways to explore collections. Shoppers could discover product details and shop the pieces featured in editorial imagery.</p>
       <div class="moncler-block-viewport" aria-label="Interactive product block designs">
         <div class="moncler-block-stage">
           <img src="assets/moncler/interactive-1.png" width="726" height="1404" loading="lazy" alt="Interactive product block design 1">
@@ -78,7 +78,7 @@ function monclerMarkup() {
     </section>
     <section class="moncler-feature" id="moncler-gifting" data-project-index="Making Digital Gifting More Personal">
       <h2>Making Digital Gifting More Personal</h2>
-      <p class="case-body">We expanded the digital gift card experience so customers could <mark>choose a theme and write a personal message</mark>. The design supported seasonal campaigns and made gift cards easy to share, giving recipients a way to discover Moncler.</p>
+      <p class="case-body">We expanded the digital gift card experience so customers could choose a theme and write a personal message. The design supported seasonal campaigns and made gift cards easy to share, giving recipients a way to discover Moncler.</p>
       <div class="moncler-visuals">
         ${figure('gift-card', 375, 650, 'Controls for choosing a gift card theme and adding a personal message', 'Personalize a digital gift card')}
         ${placeholder('Recipient preview')}
@@ -95,7 +95,7 @@ function monclerMarkup() {
       </div>
       <div>
         <h3>Choosing the right benchmarks</h3>
-        <p class="case-body">Luxury brands balance storytelling, product discovery, and conversion differently. I became more selective about the brands I studied and started asking what each interface choice was trying to achieve.</p>
+        <p class="case-body">Luxury brands balance storytelling, product discovery, and conversion differently. <mark>I became more selective about the brands I studied and started asking what each interface choice was trying to achieve.</mark></p>
       </div>
       <div>
         <h3>Designing through implementation</h3>

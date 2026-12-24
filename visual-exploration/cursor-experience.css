@@ -4,14 +4,14 @@
 .cx-cursor path{fill:currentColor;stroke:var(--ds-cursor-visitor-stroke);stroke-width:var(--ds-cursor-stroke);stroke-linejoin:round}
 .cx-cursor--wenjia path{stroke:var(--ds-cursor-wenjia-stroke)}
 .cx-name{position:absolute;top:var(--ds-cursor-label-offset);left:var(--ds-cursor-label-offset);background:var(--cx-color);color:var(--ds-paper);border-radius:var(--ds-radius-xl);padding:var(--ds-space-1) var(--ds-space-4);font:var(--ds-type-caption)/1 var(--ds-font-sans);white-space:nowrap}
-.cx-home-wave{z-index:80}
+
 .cx-is-waving::before{animation:cx-wave var(--ds-cursor-wave) ease-in-out 3;transform-origin:74% 88%}
 @keyframes cx-wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(25deg)}75%{transform:rotate(-23deg)}}
 .cx-highlight-host{position:relative}
 .cx-highlight-piece{position:absolute;z-index:0;pointer-events:none}
 .cx-highlight-pending{background-size:0 100%!important}
 .cx-highlight-running{position:relative;z-index:1;background:none!important}
-.cx-highlight-cursor{z-index:1000}
+
 .cx-library-stage{display:block;overflow:hidden}
 .cx-library-copy{position:absolute;left:var(--ds-space-8);top:var(--ds-space-8);right:var(--ds-space-8);font-size:var(--ds-type-body-s);line-height:var(--ds-leading-body)}
 .cx-library-copy p{max-width:26em}
@@ -26,6 +26,7 @@
 
 @media(hover:hover) and (pointer:fine){body.cx-visitor-active,body.cx-visitor-active *{cursor:none!important}}
 .cx-cursor--visitor{z-index:2147483000}
+.cx-home-wave,.cx-highlight-cursor{z-index:2147483001}
 .cx-is-hand svg,.cx-is-waving svg{display:none}
 .cx-is-hand::before,.cx-is-waving::before{content:"👋";display:block;font-size:var(--ds-cursor-wave-size);line-height:1}
 .cx-is-hand .cx-name,.cx-is-waving .cx-name{top:var(--ds-cursor-wave-label-top);left:var(--ds-cursor-wave-label-left)}
